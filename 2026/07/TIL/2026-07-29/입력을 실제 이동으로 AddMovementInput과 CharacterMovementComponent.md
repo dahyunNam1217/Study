@@ -377,7 +377,7 @@ Client가 Transform을 직접 Server에 전송
 - Vector
 - MaxWalkSpeed
 - MovementMode
-- [Collision](../2026-08-10/Unreal%20Collision%20System.md)
+- [Collision](../../../08/TIL/2026-08-10/Unreal%20Collision%20System.md)
 - DeltaTime
 
 ## 추가로 확인할 내용

@@ -301,7 +301,7 @@ Network 코드에서 다음 순서로 확인한다.
 ## 관련 개념
 
 - [Gameplay Framework](../2026-07-24/Unreal%20Gameplay%20Framework.md)
-- [Actor Lifecycle](../2026-08-24/Actor%20Lifecycle.md)
+- [Actor Lifecycle](../../../08/TIL/2026-08-24/Actor%20Lifecycle.md)
 - PlayerController
 - PlayerState
 - Listen Server

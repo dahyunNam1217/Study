@@ -26,7 +26,7 @@ FRotator CharacterRotation = GetActorRotation();
 
 ## 다른 학습 내용과 연결
 
-[SpringArm과 Camera 회전 관계](SpringArm과%20Camera%20회전%20관계.md) 및 [CharacterMovement 회전 옵션](CharacterMovement%20회전%20옵션.md)과 직접 연결된다.
+[SpringArm과 Camera 회전 관계](SpringArm과%20Camera%20회전%20관계.md) 및 [CharacterMovement 회전 옵션](../2026-09-26/CharacterMovement%20%ED%9A%8C%EC%A0%84%20%EC%98%B5%EC%85%98.md)과 직접 연결된다.
 
 ## 주의할 점
 

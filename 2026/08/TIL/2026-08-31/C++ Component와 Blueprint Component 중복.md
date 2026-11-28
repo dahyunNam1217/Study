@@ -226,10 +226,10 @@ Weapon Logic Component
 ## 관련 개념
 
 - [CreateDefaultSubobject와 Native Component](../2026-08-28/CreateDefaultSubobject와%20Native%20Component.md)
-- [C++ 클래스와 Blueprint 상속 구조](../2026-07-22/C++%20클래스와%20Blueprint%20상속%20구조.md)
-- [C++와 Blueprint의 역할 분리](../2026-07-22/C++와%20Blueprint의%20역할%20분리.md)
-- [UPROPERTY와 Property System](../2026-07-27/UPROPERTY와%20Property%20System.md)
-- [CDO와 Class Defaults](../2026-07-28/CDO와%20Class%20Defaults.md)
+- [C++ 클래스와 Blueprint 상속 구조](../../../07/TIL/2026-07-22/C++%20%ED%81%B4%EB%9E%98%EC%8A%A4%EC%99%80%20Blueprint%20%EC%83%81%EC%86%8D%20%EA%B5%AC%EC%A1%B0.md)
+- [C++와 Blueprint의 역할 분리](../../../07/TIL/2026-07-22/C++%EC%99%80%20Blueprint%EC%9D%98%20%EC%97%AD%ED%95%A0%20%EB%B6%84%EB%A6%AC.md)
+- [UPROPERTY와 Property System](../../../07/TIL/2026-07-27/UPROPERTY%EC%99%80%20Property%20System.md)
+- [CDO와 Class Defaults](../../../07/TIL/2026-07-28/CDO%EC%99%80%20Class%20Defaults.md)
 - Component Ownership
 - RootComponent
 

@@ -386,7 +386,7 @@ Blueprint Graph를 C++로 옮기기 전에 다음 순서로 분석한다.
 
 ## 관련 개념
 
-- [Actor Lifecycle](../2026-08-24/Actor%20Lifecycle.md)
+- [Actor Lifecycle](../../../08/TIL/2026-08-24/Actor%20Lifecycle.md)
 - [이벤트와 함수의 차이](../2026-07-31/이벤트와%20함수의%20차이.md)
 - [Unreal Delegate](../2026-07-31/Unreal%20Delegate의%20기본%20구조.md)
 - [UPROPERTY와 Property System](../2026-07-27/UPROPERTY와%20Property%20System.md)

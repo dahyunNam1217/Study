@@ -19,7 +19,7 @@ AnimGraph는 **최종 포즈를 계산하는 곳**이다. 공격 성공 여부�
 
 ## 다른 학습 내용과 연결
 
-[UAnimInstance 생명주기](UAnimInstance%20생명주기.md)는 AnimGraph가 참조할 데이터를 C++에서 만드는 방법과 연결된다. 그래프 안의 상태 전이는 [Animation State Machine](Animation%20State%20Machine.md)에서 다룬다.
+[UAnimInstance 생명주기](UAnimInstance%20생명주기.md)는 AnimGraph가 참조할 데이터를 C++에서 만드는 방법과 연결된다. 그래프 안의 상태 전이는 [Animation State Machine](../../../10/TIL/2026-10-01/Animation%20State%20Machine.md)에서 다룬다.
 
 ## 구분할 부분
 

@@ -31,7 +31,7 @@ TSoftClassPtr<AActor> DeferredClass;
 
 ## 관련 개념
 
-[Hard Reference와 Soft Reference](Hard%20Reference와%20Soft%20Reference.md)의 로딩 차이와 이어진다. `TSubclassOf`는 UObject 인스턴스를 가리키는 포인터가 아니다.
+[Hard Reference와 Soft Reference](../2026-09-21/Hard%20Reference%EC%99%80%20Soft%20Reference.md)의 로딩 차이와 이어진다. `TSubclassOf`는 UObject 인스턴스를 가리키는 포인터가 아니다.
 
 ## 주의할 점
 

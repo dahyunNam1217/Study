@@ -32,7 +32,7 @@ if (GetWorld()->LineTraceSingleByChannel(
 
 ## 다른 학습 내용과 연결
 
-[Line Trace와 Sweep과 Overlap](Line%20Trace와%20Sweep과%20Overlap.md)의 결과 해석 단계다. 공간상에서 결과가 맞는지 확인할 때는 [Unreal 디버그 출력](../01_프로젝트와_개발환경/Unreal%20디버그%20출력.md)을 이용할 수 있다.
+[Line Trace와 Sweep과 Overlap](Line%20Trace와%20Sweep과%20Overlap.md)의 결과 해석 단계다. 공간상에서 결과가 맞는지 확인할 때는 [Unreal 디버그 출력](../../../09/TIL/2026-09-07/Unreal%20%EB%94%94%EB%B2%84%EA%B7%B8%20%EC%B6%9C%EB%A0%A5.md)을 이용할 수 있다.
 
 ## 구분할 부분
 

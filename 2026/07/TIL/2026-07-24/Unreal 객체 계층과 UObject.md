@@ -426,10 +426,10 @@ Character
 
 ## 관련 개념
 
-- [UObject](../2026-08-04/AddUObject와%20FDelegateHandle.md)
+- [UObject](../../../08/TIL/2026-08-04/AddUObject%EC%99%80%20FDelegateHandle.md)
 - Class Prefix
 - C++ Inheritance
-- [ActorComponent](../2026-08-26/ActorComponent와%20Component%20Architecture.md)
+- [ActorComponent](../../../08/TIL/2026-08-26/ActorComponent%EC%99%80%20Component%20Architecture.md)
 - SceneComponent
 - Controller / Pawn
 

@@ -467,7 +467,7 @@ Delegate Unbind
 - UPROPERTY / BindWidget
 - Class Reference / Object Reference
 - UObject GC
-- [Delegate](../2026-07-31/Unreal%20Delegate의%20기본%20구조.md)
+- [Delegate](../../../07/TIL/2026-07-31/Unreal%20Delegate%EC%9D%98%20%EA%B8%B0%EB%B3%B8%20%EA%B5%AC%EC%A1%B0.md)
 - NativeOnInitialized
 - AddToPlayerScreen
 - RemoveFromParent

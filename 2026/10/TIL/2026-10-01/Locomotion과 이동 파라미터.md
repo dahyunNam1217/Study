@@ -26,7 +26,7 @@ bIsInAir = Character->GetCharacterMovement()->IsFalling();
 
 ## 관련 개념
 
-[UAnimInstance 생명주기](UAnimInstance%20생명주기.md), [Blend Space](Blend%20Space.md)에서 사용하는 데이터가 여기서 나온다.
+[UAnimInstance 생명주기](../../../09/TIL/2026-09-30/UAnimInstance%20%EC%83%9D%EB%AA%85%EC%A3%BC%EA%B8%B0.md), [Blend Space](../2026-10-02/Blend%20Space.md)에서 사용하는 데이터가 여기서 나온다.
 
 ## 정리하면서 확인할 점
 

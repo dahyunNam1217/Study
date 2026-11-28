@@ -19,7 +19,7 @@ Branching Point는 Montage 처리 도중 필요한 시점에 이벤트를 전달
 
 ## 함께 보면 좋은 내용
 
-[AnimNotify](AnimNotify.md), [Montage Section](Montage%20Section.md)의 연관 주제다. 종료 이벤트와 특정 시점 Notify는 역할이 다르다.
+[AnimNotify](../2026-10-02/AnimNotify.md), [Montage Section](Montage%20Section.md)의 연관 주제다. 종료 이벤트와 특정 시점 Notify는 역할이 다르다.
 
 ## 주의할 점
 

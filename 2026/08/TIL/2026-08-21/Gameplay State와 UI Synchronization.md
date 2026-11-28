@@ -444,10 +444,10 @@ Bind
 
 ## 관련 개념
 
-- [Unreal Damage System](../2026-07-29/Unreal%20Damage%20System.md)
+- [Unreal Damage System](../../../07/TIL/2026-07-29/Unreal%20Damage%20System.md)
 - [Component 기반 책임 분리](../2026-08-31/Component%20기반%20책임%20분리%20Composition%20over%20Inheritance.md)
-- [Replication](../2026-07-14/Replication%20기본%20구조.md)
-- [Delegate](../2026-07-31/Unreal%20Delegate의%20기본%20구조.md)
+- [Replication](../../../07/TIL/2026-07-14/Replication%20%EA%B8%B0%EB%B3%B8%20%EA%B5%AC%EC%A1%B0.md)
+- [Delegate](../../../07/TIL/2026-07-31/Unreal%20Delegate%EC%9D%98%20%EA%B8%B0%EB%B3%B8%20%EA%B5%AC%EC%A1%B0.md)
 - ReplicatedUsing
 - OnRep
 - HealthComponent

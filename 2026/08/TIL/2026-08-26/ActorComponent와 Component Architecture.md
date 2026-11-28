@@ -244,9 +244,9 @@ AComponent → BComponent → CComponent → DComponent
 
 ## 관련 개념
 
-- [Unreal 객체 계층과 UObject](../2026-07-24/Unreal%20객체%20계층과%20UObject.md)
+- [Unreal 객체 계층과 UObject](../../../07/TIL/2026-07-24/Unreal%20%EA%B0%9D%EC%B2%B4%20%EA%B3%84%EC%B8%B5%EA%B3%BC%20UObject.md)
 - [Actor Lifecycle](../2026-08-24/Actor%20Lifecycle.md)
-- [Scope와 접근 제어](../2026-07-13/Scope와%20접근%20제어.md)
+- [Scope와 접근 제어](../../../07/TIL/2026-07-13/Scope%EC%99%80%20%EC%A0%91%EA%B7%BC%20%EC%A0%9C%EC%96%B4.md)
 - [CreateDefaultSubobject](../2026-08-28/CreateDefaultSubobject와%20Native%20Component.md)
 - RegisterComponent
 - GetOwner

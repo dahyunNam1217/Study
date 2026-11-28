@@ -32,7 +32,7 @@ T ClampToPositive(T Value)
 
 ## 관련 개념
 
-[TSubclassOf와 TSoftClassPtr](TSubclassOf와%20TSoftClassPtr.md)처럼 템플릿 인자를 이용한 타입 제한이 실제 Unreal API에 적용돼 있다.
+[TSubclassOf와 TSoftClassPtr](../2026-09-18/TSubclassOf%EC%99%80%20TSoftClassPtr.md)처럼 템플릿 인자를 이용한 타입 제한이 실제 Unreal API에 적용돼 있다.
 
 ## 정리하면서 확인할 점
 

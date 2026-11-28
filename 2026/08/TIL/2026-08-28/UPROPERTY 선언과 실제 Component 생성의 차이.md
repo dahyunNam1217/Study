@@ -84,7 +84,7 @@ Runtime Component는 생성만으로 끝나지 않는 경우가 많다. `Registe
 ## 관련 문서
 
 - [CreateDefaultSubobject와 Native Component](CreateDefaultSubobject와%20Native%20Component.md)
-- [Pointer와 Reference](../2026-07-13/Pointer와%20Reference.md)
+- [Pointer와 Reference](../../../07/TIL/2026-07-13/Pointer%EC%99%80%20Reference.md)
 
 ## 참고 자료
 

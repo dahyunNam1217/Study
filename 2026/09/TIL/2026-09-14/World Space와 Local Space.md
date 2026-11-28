@@ -29,7 +29,7 @@ FVector Relative = Mesh->GetRelativeLocation();
 
 ## 다른 학습 내용과 연결
 
-[FVector FRotator FTransform](FVector%20FRotator%20FTransform.md)과 함께 공부하면 좋다. `GetActorLocation`과 `GetRelativeLocation`을 같은 기준의 값으로 비교하지 않는 것이 중요하다.
+[FVector FRotator FTransform](../2026-09-11/FVector%20FRotator%20FTransform.md)과 함께 공부하면 좋다. `GetActorLocation`과 `GetRelativeLocation`을 같은 기준의 값으로 비교하지 않는 것이 중요하다.
 
 ## 주의할 점
 

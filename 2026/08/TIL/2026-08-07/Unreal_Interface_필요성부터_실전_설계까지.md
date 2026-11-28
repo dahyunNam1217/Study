@@ -241,9 +241,9 @@ for (AActor* Actor : SavableActors)
 
 ## 관련 개념
 
-- [C++ 상속과 다형성 (Pure Virtual Function, Abstract Class)](../2026-07-17/C++%20상속과%20다형성.md)
+- [C++ 상속과 다형성 (Pure Virtual Function, Abstract Class)](../../../07/TIL/2026-07-17/C++%20%EC%83%81%EC%86%8D%EA%B3%BC%20%EB%8B%A4%ED%98%95%EC%84%B1.md)
 - Reflection System / UHT
-- [UFUNCTION과 함수 Reflection (BlueprintNativeEvent, _Implementation)](../2026-07-28/UFUNCTION과%20함수%20Reflection.md)
+- [UFUNCTION과 함수 Reflection (BlueprintNativeEvent, _Implementation)](../../../07/TIL/2026-07-28/UFUNCTION%EA%B3%BC%20%ED%95%A8%EC%88%98%20Reflection.md)
 - Circular Dependency (인터페이스-구현체 의존 방향)
 - C3668 override 오류 (_Implementation 오타 실제 사례)
 - [Interface 기반 Actor 탐색 (ImplementsInterface, GetAllActorsWithInterface)](../2026-08-05/Interface%20기반%20Actor%20탐색.md)

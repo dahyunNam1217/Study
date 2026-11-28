@@ -32,7 +32,7 @@ void UMyAnimInstance::NativeUpdateAnimation(float DeltaSeconds)
 
 ## 다른 학습 내용과 연결
 
-[Animation Blueprint와 AnimGraph](Animation%20Blueprint와%20AnimGraph.md), [Locomotion과 이동 파라미터](Locomotion과%20이동%20파라미터.md)와 연관된다.
+[Animation Blueprint와 AnimGraph](Animation%20Blueprint와%20AnimGraph.md), [Locomotion과 이동 파라미터](../../../10/TIL/2026-10-01/Locomotion%EA%B3%BC%20%EC%9D%B4%EB%8F%99%20%ED%8C%8C%EB%9D%BC%EB%AF%B8%ED%84%B0.md)와 연관된다.
 
 ## 정리하면서 확인할 점
 

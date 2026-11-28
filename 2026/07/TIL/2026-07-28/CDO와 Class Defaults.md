@@ -382,7 +382,7 @@ BP_MyCharacter?
 - UClass
 - [Class Reference](Class%20Reference와%20Object%20Reference.md)
 - Native Parent / Blueprint Child
-- [CreateDefaultSubobject](../2026-08-28/CreateDefaultSubobject와%20Native%20Component.md)
+- [CreateDefaultSubobject](../../../08/TIL/2026-08-28/CreateDefaultSubobject%EC%99%80%20Native%20Component.md)
 - Blueprint CDO
 - Archetype
 

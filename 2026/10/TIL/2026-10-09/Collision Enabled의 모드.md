@@ -23,7 +23,7 @@ Collision Enabled는 해당 컴포넌트가 Query·Physics 중 어디에 참여�
 
 ## 함께 보면 좋은 내용
 
-[Physics Asset과 Ragdoll](Physics%20Asset과%20Ragdoll.md), [Line Trace와 Sweep과 Overlap](Line%20Trace와%20Sweep과%20Overlap.md)의 기초 설정이다.
+[Physics Asset과 Ragdoll](../2026-10-08/Physics%20Asset%EA%B3%BC%20Ragdoll.md), [Line Trace와 Sweep과 Overlap](Line%20Trace와%20Sweep과%20Overlap.md)의 기초 설정이다.
 
 ## 헷갈리기 쉬운 점
 

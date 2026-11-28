@@ -308,5 +308,8 @@ C/
 
 특히 포인터, 구조체, 동적 메모리와 같이 이후 C++ 학습에서도 중요하게 사용되는 개념을 그림으로 그려보고, 직접 코드로 작성하며 학습했습니다.
 
+## 소스 찾아보기
 
-
+- 전체 예제 [C](C/C/) (.cpp 19개)
+- 대표 예제 [Study06(배열).cpp](C/C/Study06%28%EB%B0%B0%EC%97%B4%29.cpp) · [Study13(함수).cpp](C/C/Study13%28%ED%95%A8%EC%88%98%29.cpp) · [Study14(포인터).cpp](C/C/Study14%28%ED%8F%AC%EC%9D%B8%ED%84%B0%29.cpp) · [Study16(동적메모리).cpp](C/C/Study16%28%EB%8F%99%EC%A0%81%EB%A9%94%EB%AA%A8%EB%A6%AC%29.cpp)
+- 학습 흐름 [연간 목차](../README.md) · [09월](../09/README.md)

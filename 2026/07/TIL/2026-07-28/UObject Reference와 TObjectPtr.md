@@ -363,7 +363,7 @@ Asset을 Load 전부터 Path로 참조?
 - UObject Lifecycle
 - [UPROPERTY](../2026-07-27/UPROPERTY와%20Property%20System.md)
 - GC
-- [IsValid](../2026-08-12/IsValid,%20nullptr,%20Guard%20Clause.md)
+- [IsValid](../../../08/TIL/2026-08-12/IsValid,%20nullptr,%20Guard%20Clause.md)
 - Asset Loading
 
 ## 추가로 확인할 내용

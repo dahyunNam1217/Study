@@ -300,8 +300,8 @@ Component 분리는 **파일 개수를 늘리는 리팩터링**이 아니다.
 
 - [ActorComponent와 Component Architecture](../2026-08-26/ActorComponent와%20Component%20Architecture.md)
 - [FindComponentByClass를 통한 Component 탐색](../2026-08-28/FindComponentByClass를%20통한%20Component%20탐색.md)
-- [C++ 상속과 다형성](../2026-07-17/C++%20상속과%20다형성.md)
-- [Scope와 접근 제어](../2026-07-13/Scope와%20접근%20제어.md)
+- [C++ 상속과 다형성](../../../07/TIL/2026-07-17/C++%20%EC%83%81%EC%86%8D%EA%B3%BC%20%EB%8B%A4%ED%98%95%EC%84%B1.md)
+- [Scope와 접근 제어](../../../07/TIL/2026-07-13/Scope%EC%99%80%20%EC%A0%91%EA%B7%BC%20%EC%A0%9C%EC%96%B4.md)
 - HealthComponent
 - StateComponent
 - WeaponComponent

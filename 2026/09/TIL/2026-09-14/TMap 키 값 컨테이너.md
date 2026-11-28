@@ -30,7 +30,7 @@ if (const int32* Count = ItemCounts.Find(TEXT("Relic")))
 
 ## 함께 보면 좋은 내용
 
-[TArray](TArray%20동적%20배열.md)·[TSet](TSet%20집합%20컨테이너.md)과 용도가 다르다. 컨테이너 선택 기준은 [컨테이너 선택과 복잡도](컨테이너%20선택과%20복잡도.md)에서 이어서 비교한다.
+[TArray](../2026-09-11/TArray%20%EB%8F%99%EC%A0%81%20%EB%B0%B0%EC%97%B4.md)·[TSet](TSet%20집합%20컨테이너.md)과 용도가 다르다. 컨테이너 선택 기준은 [컨테이너 선택과 복잡도](../2026-09-11/%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%20%EC%84%A0%ED%83%9D%EA%B3%BC%20%EB%B3%B5%EC%9E%A1%EB%8F%84.md)에서 이어서 비교한다.
 
 ## 정리하면서 확인할 점
 

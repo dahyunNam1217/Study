@@ -78,8 +78,8 @@ Dynamic Delegate라고 해서 반드시 `BlueprintAssignable`을 붙여야 하�
 
 ## 관련 문서
 
-- [Unreal Delegate의 기본 구조](../2026-07-31/Unreal%20Delegate의%20기본%20구조.md)
-- [UFUNCTION과 함수 Reflection](../2026-07-28/UFUNCTION과%20함수%20Reflection.md)
+- [Unreal Delegate의 기본 구조](../../../07/TIL/2026-07-31/Unreal%20Delegate%EC%9D%98%20%EA%B8%B0%EB%B3%B8%20%EA%B5%AC%EC%A1%B0.md)
+- [UFUNCTION과 함수 Reflection](../../../07/TIL/2026-07-28/UFUNCTION%EA%B3%BC%20%ED%95%A8%EC%88%98%20Reflection.md)
 
 ## 참고 자료
 

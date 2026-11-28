@@ -61,7 +61,7 @@ if (Character)
 ## 관련 개념
 
 - [OnComponentBeginOverlap과 Overlap Delegate](../2026-08-10/OnComponentBeginOverlap과%20Overlap%20Delegate.md)
-- [C++ 상속과 다형성](../2026-07-17/C++%20상속과%20다형성.md)
-- [Pointer와 Reference (nullptr)](../2026-07-13/Pointer와%20Reference.md)
+- [C++ 상속과 다형성](../../../07/TIL/2026-07-17/C++%20%EC%83%81%EC%86%8D%EA%B3%BC%20%EB%8B%A4%ED%98%95%EC%84%B1.md)
+- [Pointer와 Reference (nullptr)](../../../07/TIL/2026-07-13/Pointer%EC%99%80%20Reference.md)
 - Reflection System (Cast가 활용하는 타입 정보)
 - FindComponentByClass (기능 기반 탐색과의 대조)

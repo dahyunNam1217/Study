@@ -22,7 +22,7 @@ Overlap은 이미 정해진 영역에 누가 들어와 있는지 확인하기 �
 
 ## 함께 보면 좋은 내용
 
-[Single Multi ByChannel ByObjectType](Single%20Multi%20ByChannel%20ByObjectType.md)은 이 질의에 어떤 채널·객체 타입을 사용할지 구분한다. [FHitResult와 쿼리 파라미터](FHitResult와%20쿼리%20파라미터.md)는 반환값을 다룬다.
+[Single Multi ByChannel ByObjectType](../2026-10-10/Single%20Multi%20ByChannel%20ByObjectType.md)은 이 질의에 어떤 채널·객체 타입을 사용할지 구분한다. [FHitResult와 쿼리 파라미터](FHitResult와%20쿼리%20파라미터.md)는 반환값을 다룬다.
 
 ## 정리하면서 확인할 점
 

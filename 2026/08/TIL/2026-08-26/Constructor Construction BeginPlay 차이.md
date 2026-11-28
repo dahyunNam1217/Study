@@ -74,7 +74,7 @@ Constructor는 이 흐름이 시작되기 전, CDO 또는 Instance가 만들어�
 ## 관련 문서
 
 - [Actor Lifecycle](../2026-08-24/Actor%20Lifecycle.md)
-- [Unreal Gameplay Framework](../2026-07-24/Unreal%20Gameplay%20Framework.md)
+- [Unreal Gameplay Framework](../../../07/TIL/2026-07-24/Unreal%20Gameplay%20Framework.md)
 
 ## 참고 자료
 

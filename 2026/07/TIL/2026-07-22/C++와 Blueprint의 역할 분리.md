@@ -396,7 +396,7 @@ Team Workflow
 ## 관련 개념
 
 - Native Parent / Blueprint Child
-- [Component Architecture](../2026-08-26/ActorComponent와%20Component%20Architecture.md)
+- [Component Architecture](../../../08/TIL/2026-08-26/ActorComponent%EC%99%80%20Component%20Architecture.md)
 - [Reflection](../2026-07-27/Unreal%20Reflection%20System.md)
 - State Ownership
 - BlueprintNativeEvent

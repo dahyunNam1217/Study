@@ -14,12 +14,13 @@
 | 08-04 | [AddUObject와 FDelegateHandle](TIL/2026-08-04/AddUObject와%20FDelegateHandle.md) | Native Delegate 등록과 Handle로 해제 |
 | 08-04 | [Unreal Timer System: FTimerManager / FTimerHandle / FTimerDelegate / One-shot / Repeating](TIL/2026-08-04/Unreal%20Timer%20System.md) | FTimerManager, One-shot·Repeating Timer |
 | 08-04 | [Blueprint Delay → C++ Timer](TIL/2026-08-04/Blueprint%20Delay%20to%20C++%20Timer.md) | Delay 노드를 Timer로 옮기기 |
+| 08-04 | [Timer Helper와 공통 Delay Utility](TIL/2026-08-04/Timer%20Helper%EC%99%80%20%EA%B3%B5%ED%86%B5%20Delay%20Utility.md) | 반복되는 타이머 등록을 공통 함수로 묶는 기준 |
 
 ## Interface와 Actor 탐색
 
 | 날짜 | 문서 | 내용 |
 |---|---|---|
-| 08-07 | [Unreal Interface: 필요성부터 실전 설계까지](TIL/2026-08-07/Unreal%20Interface%20필요성부터%20실전%20설계까지.md) | Cast 분기를 Interface로 바꾸는 기준과 설계 |
+| 08-07 | [Unreal Interface: 필요성부터 실전 설계까지](TIL/2026-08-07/Unreal_Interface_%ED%95%84%EC%9A%94%EC%84%B1%EB%B6%80%ED%84%B0_%EC%8B%A4%EC%A0%84_%EC%84%A4%EA%B3%84%EA%B9%8C%EC%A7%80.md) | Cast 분기를 Interface로 바꾸는 기준과 설계 |
 | 08-05 | [Interface 기반 Actor 탐색](TIL/2026-08-05/Interface%20기반%20Actor%20탐색.md) | `GetAllActorsWithInterface`의 실제 비용과 대안 |
 | 08-12 | [Cast<>를 통한 Actor 타입 검사](TIL/2026-08-12/Cast를%20통한%20Actor%20타입%20검사.md) | Cast를 쓸 때와 다른 방법을 쓸 때 |
 | 08-12 | [GetAllActorsOfClass](TIL/2026-08-12/GetAllActorsOfClass.md) | World 전체 검색의 비용 |
@@ -61,3 +62,7 @@
 | 08-31 | [C++ Component와 Blueprint Component 중복](TIL/2026-08-31/C++%20Component와%20Blueprint%20Component%20중복.md) | C++로 옮길 때 Component가 두 개 남는 문제 |
 
 [← 전체 학습 기록](../README.md)
+
+원본 29개 · 대표 27개. 같은 제목의 별도 판본 2개가 원본 수에 포함됩니다.
+
+관련 월 · [7월](../07/README.md) · [9월](../09/README.md)

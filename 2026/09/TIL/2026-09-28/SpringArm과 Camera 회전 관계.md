@@ -26,7 +26,7 @@ Camera->bUsePawnControlRotation = false;
 
 ## 함께 보면 좋은 내용
 
-[ControlRotation과 ActorRotation](ControlRotation과%20ActorRotation.md) 및 [FPS TPS Quarter View](FPS%20TPS%20Quarter%20View.md)와 연결되는 카메라 구성 요소다.
+[ControlRotation과 ActorRotation](ControlRotation과%20ActorRotation.md) 및 [FPS TPS Quarter View](../2026-09-26/FPS%20TPS%20Quarter%20View.md)와 연결되는 카메라 구성 요소다.
 
 ## 헷갈리기 쉬운 점
 

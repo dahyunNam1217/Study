@@ -1,14 +1,35 @@
-# Unreal C++ 학습 기록 (2026.07 – 2026.10)
+# 2026 — Unreal Engine 실습과 TIL
 
-멀티플레이 게임 **Don't Melt**를 Unreal Engine 5 C++로 만들면서 공부한 내용을 정리한 TIL이다. 개념 정리에서 끝내지 않고, 프로젝트에서 실제로 부딪힌 문제와 그때 확인한 로그·코드를 해당 개념 문서에 함께 남겼다.
+Blueprint 프로젝트와 멀티플레이 실습에서 출발해 Actor·입력·UI 같은 기능을 C++로 구현하며 학습했습니다. 7~10월의 날짜별 TIL에는 Unreal 개념과 함께 프로젝트 개발 중 관찰한 문제, 로그, 시행착오를 기록했습니다.
 
-- 기간: 2026년 7월 13일 – 10월 10일
-- 문서: 132개 (7월 51, 8월 26, 9월 39, 10월 16)
-- 중심 주제: 서버 권한 기반 멀티플레이, Delegate와 객체 수명, Actor·Component 구조, 애니메이션과 충돌 판정
+## 월별 실습
+
+| 기간 | 학습 내용 | 자료 |
+| --- | --- | --- |
+| 02~03월 | Blueprint 기반의 방·캐릭터·무기·상태, 아이템 습득·AI·몹 실습 | [2월](02/README.md) · [3월](03/README.md) |
+| 04월 | `NetworkStudy`, `LastManStanding` 멀티플레이 실습 | [4월](04/README.md) · [MP 프로젝트](04/MP/) |
+| 05월 | C/C++ 콘솔 복습과 Actor·타이머·카메라·입력·충돌·UMG·레벨 이동 등의 기능별 실습 | [5월](05/README.md) · [타이머 소스](05/U02_Timer/Source/U02_Timer/Countdown.cpp) |
+| 06월 | 이동·문·상호작용·Notify·Blueprint Interface·UI와 TPS 체력 복제 | [6월](06/README.md) · [TPS 체력 복제 소스](06/M07_TPS/Source/M07_TPS/M07_TPSCharacter.cpp) |
+| 07월 | M08 멀티플레이 후속 실습, Paper2D 및 TIL | [7월](07/README.md) · [MultiPlay](07/MultiPlay/) · [Platform](07/Platform/) |
+| 08~10월 | Delegate·저장·UI에서 객체·입력·카메라, 애니메이션 및 충돌로 이어지는 기술 노트 | [8월](08/README.md) · [9월](09/README.md) · [10월](10/README.md) |
+
+`.uproject`의 `EngineAssociation` 기준으로 [LastManStanding](04/MP/LastManStanding/LastManStanding.uproject)은 **5.6**, [NetworkStudy](04/MP/NetworkStudy/NetworkStudy.uproject)를 포함한 나머지 프로젝트 41개는 **5.3**입니다.
+
+## 날짜별 TIL
+
+원본 수는 각 월 `TIL`의 날짜 폴더에 있는 Markdown 파일을 세며, 동일 제목 판본을 포함합니다. 대표 수는 월별 README에서 실제 원본으로 연결되는 고유 TIL 문서 수입니다.
+
+| 월 | 학습 주제 | 원본 파일 | 대표 문서 |
+| --- | --- | ---: | ---: |
+| [7월](07/README.md) | C++ 기초, 서버 권한·복제·RPC, Blueprint에서 C++로, 빌드·모듈·Reflection | 53 | 51 |
+| [8월](08/README.md) | Delegate·Timer, Interface, 충돌, SaveGame, UMG, Actor·Component 수명 | 29 | 27 |
+| [9월](09/README.md) | 디버깅·Config, 타입·컨테이너, 객체 참조, Pawn·입력·카메라·AnimInstance | 41 | 39 |
+| [10월](10/README.md) | State Machine·Montage·Notify, Ragdoll, Collision 질의 | 16 | 16 |
+| 합계 | | 139 | 133 |
 
 ## 먼저 볼 문서
 
-프로젝트에서 직접 문제를 겪고 원인을 좁혀 해결한 기록이 들어 있는 문서다.
+다음은 개념을 실제 사례와 함께 정리한 기록입니다. 네트워크 실패나 로비 상태 동기화처럼 *Don’t Melt* 개발 중 다룬 사례는 TIL에서 읽을 수 있고, 위의 월별 표에는 Study에서 직접 확인할 수 있는 실습 경로를 연결했습니다.
 
 | 문서 | 내용 |
 |---|---|
@@ -26,49 +47,4 @@
 | [Physics Asset과 Ragdoll](10/TIL/2026-10-08/Physics%20Asset과%20Ragdoll.md) | 사망 Ragdoll 전환 시 충돌 설정 순서와, 포즈가 아닌 "시작 사건"을 동기화하는 이유 |
 | [Component 기반 책임 분리](08/TIL/2026-08-31/Component%20기반%20책임%20분리%20Composition%20over%20Inheritance.md) | 상속과 조합의 기준, 8천 줄이 넘은 GameMode에서 리스폰 책임을 분리한 기준 |
 
-## 월별 기록
-
-| 월 | 주제 | 문서 수 |
-|---|---|---|
-| [7월](07/README.md) | C++ 기초, Replication·RPC, ServerTravel, 네트워크 실패 처리, Blueprint → C++, 모듈과 빌드, Gameplay Framework, Reflection | 51 |
-| [8월](08/README.md) | Delegate와 Timer, Interface, Collision, SaveGame, UMG와 상태 동기화, Actor·Component 생명주기 | 26 |
-| [9월](09/README.md) | 로그·Config, Unreal 타입과 컨테이너, 객체 생성과 참조, Pawn·Controller·입력, 카메라와 회전, AnimInstance | 39 |
-| [10월](10/README.md) | State Machine, Montage와 Notify, Ragdoll, Collision 질의 | 16 |
-
-학습 순서는 대체로 다음과 같이 이어진다.
-
-```text
-7월  C++ 기초 → 네트워크(서버 권한, 복제, RPC) → Blueprint를 C++로 → 빌드 구조 → Gameplay Framework → Reflection
-8월  Delegate·Timer → Interface → Collision → SaveGame → UMG·상태 동기화 → Actor·Component 생명주기
-9월  디버깅 도구 → 타입·컨테이너 → 객체 생성과 참조 → Pawn·입력 → 카메라·회전 → AnimInstance
-10월 State Machine → Montage·Notify → Ragdoll → Collision 질의
-```
-
-## 문서 구성
-
-문서는 대체로 같은 순서로 작성했다. 짧은 개념 정리는 일부 항목을 생략했다.
-
-1. **공부하게 된 이유**: 어떤 문제나 의문에서 시작했는지
-2. 본문: 개념, 동작 방식, 코드 예시
-3. **주의할 점**: 헷갈렸던 부분
-4. **정리**: 핵심만 다시
-5. **관련 문서**, **참고 자료**: 이어서 볼 TIL과 Epic Games 공식 문서
-
-Unreal의 클래스·함수·개념 이름(Replication, Authority, Delegate 등)은 공식 문서와 같은 영어 표기를 그대로 썼다.
-
-## 폴더 구조
-
-```text
-Study/
-├─ README.md          ← 이 문서
-├─ 07/
-│  ├─ README.md       ← 7월 문서 목록
-│  └─ TIL/
-│     ├─ 2026-07-13/
-│     └─ ...
-├─ 08/
-├─ 09/
-└─ 10/
-```
-
-날짜 폴더는 공부한 날짜이고, 같은 날 공부한 주제는 한 폴더에 들어 있다.
+날짜 폴더는 학습일을 나타냅니다. 개념 설명과 함께 당시의 재현 조건, 로그나 코드, 헷갈렸던 부분과 관련 문서가 있는 경우 본문에 남겨 두었습니다.

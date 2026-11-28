@@ -522,5 +522,8 @@ C 언어의 기본 문법에서 한 단계 더 나아가 \*\*파일 처리, 메�
 
 \* Function Pointer
 
+## 소스 찾아보기
 
-
+- 전체 예제 [C(add)](C/C%28add%29/) (.cpp 7개)
+- 대표 예제 [1_파일입출력.cpp](C/C%28add%29/1_%ED%8C%8C%EC%9D%BC%EC%9E%85%EC%B6%9C%EB%A0%A5.cpp) · [3_변수의생존여건.cpp](C/C%28add%29/3_%EB%B3%80%EC%88%98%EC%9D%98%EC%83%9D%EC%A1%B4%EC%97%AC%EA%B1%B4.cpp) · [5_전처리기_선행처리문.cpp](C/C%28add%29/5_%EC%A0%84%EC%B2%98%EB%A6%AC%EA%B8%B0_%EC%84%A0%ED%96%89%EC%B2%98%EB%A6%AC%EB%AC%B8.cpp)
+- 학습 흐름 [연간 목차](../README.md) · [08월](../08/README.md) · [10월](../10/README.md)

@@ -19,7 +19,7 @@ Soft Reference는 **참조 방식**이지 자동 비동기 로더는 아니다. 
 
 ## 관련 개념
 
-`TSoftObjectPtr`, `TSoftClassPtr`, `FSoftObjectPath`가 관련 타입이다. 클래스 참조와 일반 객체 참조의 차이는 [TSubclassOf와 TSoftClassPtr](TSubclassOf와%20TSoftClassPtr.md)에 정리했다.
+`TSoftObjectPtr`, `TSoftClassPtr`, `FSoftObjectPath`가 관련 타입이다. 클래스 참조와 일반 객체 참조의 차이는 [TSubclassOf와 TSoftClassPtr](../2026-09-18/TSubclassOf%EC%99%80%20TSoftClassPtr.md)에 정리했다.
 
 ## 구분할 부분
 

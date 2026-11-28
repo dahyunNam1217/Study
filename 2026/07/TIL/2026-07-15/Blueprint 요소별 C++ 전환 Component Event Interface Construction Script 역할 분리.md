@@ -442,11 +442,11 @@ Blueprint에 남길 Content/Tuning을 다시 나눈다.
 
 - [Blueprint를 C++로 변환하는 사고방식](Blueprint를%20C++로%20변환하는%20사고방식.md)
 - [Blueprint 실행 흐름 → C++ Control Flow](Blueprint%20실행%20흐름%20to%20C++%20Control%20Flow.md)
-- [CreateDefaultSubobject](../2026-08-28/CreateDefaultSubobject와%20Native%20Component.md)
-- [C++ Component와 Blueprint Component 중복](../2026-08-31/C++%20Component와%20Blueprint%20Component%20중복.md)
+- [CreateDefaultSubobject](../../../08/TIL/2026-08-28/CreateDefaultSubobject%EC%99%80%20Native%20Component.md)
+- [C++ Component와 Blueprint Component 중복](../../../08/TIL/2026-08-31/C++%20Component%EC%99%80%20Blueprint%20Component%20%EC%A4%91%EB%B3%B5.md)
 - [Unreal Delegate](../2026-07-31/Unreal%20Delegate의%20기본%20구조.md)
-- [Unreal Interface](../2026-08-07/Unreal_Interface_필요성부터_실전_설계까지.md)
-- [Actor Lifecycle](../2026-08-24/Actor%20Lifecycle.md)
+- [Unreal Interface](../../../08/TIL/2026-08-07/Unreal_Interface_%ED%95%84%EC%9A%94%EC%84%B1%EB%B6%80%ED%84%B0_%EC%8B%A4%EC%A0%84_%EC%84%A4%EA%B3%84%EA%B9%8C%EC%A7%80.md)
+- [Actor Lifecycle](../../../08/TIL/2026-08-24/Actor%20Lifecycle.md)
 - RPC
 
 ## 추가로 확인할 내용

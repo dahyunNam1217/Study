@@ -19,7 +19,7 @@
 
 ## 관련 개념
 
-[GameMode PostLogin StartPlay Logout](GameMode%20PostLogin%20StartPlay%20Logout.md), [Possess UnPossess OnPossess](Possess%20UnPossess%20OnPossess.md)와 함께 보면 흐름을 연결하기 쉽다.
+[GameMode PostLogin StartPlay Logout](GameMode%20PostLogin%20StartPlay%20Logout.md), [Possess UnPossess OnPossess](../2026-09-23/Possess%20UnPossess%20OnPossess.md)와 함께 보면 흐름을 연결하기 쉽다.
 
 ## 구분할 부분
 

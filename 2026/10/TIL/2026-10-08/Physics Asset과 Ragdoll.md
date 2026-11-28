@@ -21,7 +21,7 @@ Skeletal Mesh를 사용하는 캐릭터라도 적절한 Physics Asset과 물리 
 
 ## 다른 학습 내용과 연결
 
-[Collision Enabled의 모드](Collision%20Enabled의%20모드.md)와 연결된다. 움직임을 물리로 전환할 때는 기존 Capsule과 Mesh의 충돌 관계도 함께 확인해야 한다.
+[Collision Enabled의 모드](../2026-10-09/Collision%20Enabled%EC%9D%98%20%EB%AA%A8%EB%93%9C.md)와 연결된다. 움직임을 물리로 전환할 때는 기존 Capsule과 Mesh의 충돌 관계도 함께 확인해야 한다.
 
 ## 주의할 점
 

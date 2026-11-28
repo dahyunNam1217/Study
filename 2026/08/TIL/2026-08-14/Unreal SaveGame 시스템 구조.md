@@ -173,7 +173,7 @@ Custom Archive(B) 방식의 실제 구현/검증, `SaveGame` Flag가 있는/없�
 
 - SaveGame 실전 (Slot/UserIndex API, Sync/Async 사용법)
 - [Interface 기반 Actor 탐색 (Savable Actor를 찾는 방법)](../2026-08-05/Interface%20기반%20Actor%20탐색.md)
-- [UPROPERTY와 Property System (SaveGame/Transient Specifier)](../2026-07-27/UPROPERTY와%20Property%20System.md)
+- [UPROPERTY와 Property System (SaveGame/Transient Specifier)](../../../07/TIL/2026-07-27/UPROPERTY%EC%99%80%20Property%20System.md)
 
 ## 참고 자료
 

@@ -27,7 +27,7 @@ FQuat Halfway = FQuat::Slerp(Start, Target, 0.5f);
 
 ## 함께 보면 좋은 내용
 
-[FVector FRotator FTransform](FVector%20FRotator%20FTransform.md)의 회전 부분을 확장한 개념이다. Slerp는 Quaternion 사이를 구면 보간하는 방법으로 함께 공부할 만하다.
+[FVector FRotator FTransform](../2026-09-11/FVector%20FRotator%20FTransform.md)의 회전 부분을 확장한 개념이다. Slerp는 Quaternion 사이를 구면 보간하는 방법으로 함께 공부할 만하다.
 
 ## 주의할 점
 

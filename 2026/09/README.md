@@ -74,3 +74,7 @@
 | 09-30 | [UAnimInstance 생명주기](TIL/2026-09-30/UAnimInstance%20생명주기.md) | `NativeInitializeAnimation`과 `NativeUpdateAnimation` |
 
 [← 전체 학습 기록](../README.md)
+
+원본 41개 · 대표 39개. 같은 제목의 별도 판본 2개가 원본 수에 포함됩니다.
+
+관련 월 · [8월](../08/README.md) · [10월](../10/README.md)

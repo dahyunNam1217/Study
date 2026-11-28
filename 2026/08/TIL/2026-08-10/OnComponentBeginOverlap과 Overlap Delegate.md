@@ -147,7 +147,7 @@ Callback 코드부터 의심하기 전에 Collision Pipeline을 앞에서부터 
 ## 관련 문서
 
 - [Unreal Collision System](Unreal%20Collision%20System.md)
-- [UFUNCTION과 함수 Reflection](../2026-07-28/UFUNCTION과%20함수%20Reflection.md)
+- [UFUNCTION과 함수 Reflection](../../../07/TIL/2026-07-28/UFUNCTION%EA%B3%BC%20%ED%95%A8%EC%88%98%20Reflection.md)
 - [AddDynamic과 Dynamic Delegate](../2026-08-03/AddDynamic과%20Dynamic%20Delegate.md)
 
 ## 참고 자료

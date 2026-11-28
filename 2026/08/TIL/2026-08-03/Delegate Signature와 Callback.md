@@ -68,7 +68,7 @@ Callback 등록 (Bind/Add)
 
 ## 관련 개념
 
-- [Unreal Delegate의 기본 구조](../2026-07-31/Unreal%20Delegate의%20기본%20구조.md)
-- [함수의 선언 · 정의 · 호출 (시그니처 일치 원칙)](../2026-07-13/함수의%20선언%20·%20정의%20·%20호출.md)
-- [이벤트와 함수의 차이 (Callback)](../2026-07-31/이벤트와%20함수의%20차이.md)
+- [Unreal Delegate의 기본 구조](../../../07/TIL/2026-07-31/Unreal%20Delegate%EC%9D%98%20%EA%B8%B0%EB%B3%B8%20%EA%B5%AC%EC%A1%B0.md)
+- [함수의 선언 · 정의 · 호출 (시그니처 일치 원칙)](../../../07/TIL/2026-07-13/%ED%95%A8%EC%88%98%EC%9D%98%20%EC%84%A0%EC%96%B8%20%C2%B7%20%EC%A0%95%EC%9D%98%20%C2%B7%20%ED%98%B8%EC%B6%9C.md)
+- [이벤트와 함수의 차이 (Callback)](../../../07/TIL/2026-07-31/%EC%9D%B4%EB%B2%A4%ED%8A%B8%EC%99%80%20%ED%95%A8%EC%88%98%EC%9D%98%20%EC%B0%A8%EC%9D%B4.md)
 - DECLARE_DELEGATE_XxxParam 매크로 계열

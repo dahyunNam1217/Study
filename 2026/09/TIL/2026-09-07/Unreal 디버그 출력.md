@@ -32,7 +32,7 @@ DrawDebugLine(GetWorld(), Start, End, FColor::Green, false, 2.f);
 
 ## 관련 개념
 
-`UE_LOG`는 기록을 남기기 좋지만, 디버그 도형은 공간적 오류를 파악할 때 더 직접적이다. [Line Trace와 Sweep과 Overlap](../06_Collision과_Physics/Line%20Trace와%20Sweep과%20Overlap.md)와 함께 보면 좋다.
+`UE_LOG`는 기록을 남기기 좋지만, 디버그 도형은 공간적 오류를 파악할 때 더 직접적이다. [Line Trace와 Sweep과 Overlap](../../../10/TIL/2026-10-09/Line%20Trace%EC%99%80%20Sweep%EA%B3%BC%20Overlap.md)와 함께 보면 좋다.
 
 ## 헷갈리기 쉬운 점
 

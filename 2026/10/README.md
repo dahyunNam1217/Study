@@ -36,3 +36,7 @@
 | 10-10 | [Custom Collision Channel과 Preset](TIL/2026-10-10/Custom%20Collision%20Channel과%20Preset.md) | 채널 추가 시 직접 설정해야 하는 것 |
 
 [← 전체 학습 기록](../README.md)
+
+원본 16개 · 대표 16개.
+
+관련 월 · [9월](../09/README.md)

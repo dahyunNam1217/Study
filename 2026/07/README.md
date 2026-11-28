@@ -1,5 +1,32 @@
 # 7월: C++ 기초, 네트워크, Gameplay Framework, Reflection
 
+## 실습 프로젝트
+
+프로젝트 구성은 .uproject의 게임 모듈 선언을 기준으로 구분합니다. 학습 주제는 기존 목차와 실습 구분을 따릅니다.
+
+### MultiPlay — 멀티플레이
+
+| 실습 폴더 | 프로젝트 파일 | 학습 주제 | 구성 · UE |
+| --- | --- | --- | --- |
+| M08_3_PlayUI | [M08_3_PlayUI.uproject](MultiPlay/M08_3_PlayUI/M08_3_PlayUI.uproject) | 플레이 UI | Blueprint 중심 · 5.3 |
+| M08_4_Respawn | [M08_4_Respawn.uproject](MultiPlay/M08_4_Respawn/M08_4_Respawn.uproject) | 리스폰 | Blueprint 중심 · 5.3 |
+| M08_5_Etc | [M08_5_Etc.uproject](MultiPlay/M08_5_Etc/M08_5_Etc.uproject) | 추가 실습 | Blueprint 중심 · 5.3 |
+| M08_6_Inven | [M08_6_Inven.uproject](MultiPlay/M08_6_Inven/M08_6_Inven.uproject) | 인벤토리 | Blueprint 중심 · 5.3 |
+
+폴더 번호를 따라 6월의 [M08_0~M08_2 실습](../06/README.md)에서 이어서 볼 수 있습니다.
+
+### Platform — Paper2D
+
+| 실습 폴더 | 프로젝트 파일 | 학습 주제 | 구성 · UE |
+| --- | --- | --- | --- |
+| P01_2D | [P01_2D.uproject](Platform/P01_2D/P01_2D.uproject) | Paper2D 기초 | Blueprint 중심 · 5.3 |
+| P02_2D_Topdown | [P02_2D_Topdown.uproject](Platform/P02_2D_Topdown/P02_2D_Topdown.uproject) | 2D 탑다운 | Blueprint 중심 · 5.3 |
+| P03_Paper2D3D | [P03_Paper2D3D.uproject](Platform/P03_Paper2D3D/P03_Paper2D3D.uproject) | 3D 공간의 Paper2D | Blueprint 중심 · 5.3 |
+
+## TIL — 날짜별 기술 기록
+
+[7월 TIL 안내](TIL/README.md)에서 날짜별 기록을 찾거나, 아래 주제별 목차에서 문서를 고를 수 있습니다.
+
 C++ 문법을 다시 정리하고, Blueprint로 만들던 기능을 C++로 옮기면서 Unreal의 네트워크·빌드·Reflection 구조를 공부했다.
 
 ✅ 표시는 Don't Melt 프로젝트에 적용한 내용이 함께 정리된 문서다.
@@ -91,3 +118,5 @@ C++ 문법을 다시 정리하고, Blueprint로 만들던 기능을 C++로 옮�
 | 07-31 | [이벤트와 함수의 차이](TIL/2026-07-31/이벤트와%20함수의%20차이.md) | 호출하는 쪽과 받는 쪽의 결합 |
 
 [← 전체 학습 기록](../README.md)
+
+원본 53개 · 대표 51개. 같은 제목의 별도 판본 2개가 원본 수에 포함됩니다.

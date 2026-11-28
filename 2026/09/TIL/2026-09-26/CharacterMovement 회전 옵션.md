@@ -30,7 +30,7 @@ GetCharacterMovement()->RotationRate = FRotator(0.f, 540.f, 0.f);
 
 ## 관련 개념
 
-[ControlRotation과 ActorRotation](ControlRotation과%20ActorRotation.md)을 이해해야 옵션의 의미가 분명해진다. `RotationRate`는 실제 회전 속도를 조절하는 값이다.
+[ControlRotation과 ActorRotation](../2026-09-28/ControlRotation%EA%B3%BC%20ActorRotation.md)을 이해해야 옵션의 의미가 분명해진다. `RotationRate`는 실제 회전 속도를 조절하는 값이다.
 
 ## 헷갈리기 쉬운 점
 

@@ -70,7 +70,7 @@ Handle을 따로 보관하지 않았더라도, 특정 Object가 등록한 모든
 
 ## 관련 문서
 
-- [Unreal Delegate의 기본 구조](../2026-07-31/Unreal%20Delegate의%20기본%20구조.md)
+- [Unreal Delegate의 기본 구조](../../../07/TIL/2026-07-31/Unreal%20Delegate%EC%9D%98%20%EA%B8%B0%EB%B3%B8%20%EA%B5%AC%EC%A1%B0.md)
 - [AddDynamic과 Dynamic Delegate](../2026-08-03/AddDynamic과%20Dynamic%20Delegate.md)
 
 ## 참고 자료
