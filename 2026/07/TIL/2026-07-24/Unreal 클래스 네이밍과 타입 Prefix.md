@@ -36,7 +36,7 @@ class MYGAME_API APlayerCharacter : public ACharacter // OK
 
 ## 언제 사용하는가
 
-- 새 `UCLASS`/`USTRUCT`/`UENUM`을 만들 때, Prefix를 상속 트리 전체가 아니라 "Actor인가 아닌가" 한 가지 기준으로 결정한다.
+- 새 `UCLASS`/`USTRUCT`/`UENUM`을 만들 때, `A`와 `U`의 구분에만 Actor 상속 여부를 쓴다. 값 타입·구조체는 `F`, 열거형은 `E`, 인터페이스 구현 타입은 `I`, 템플릿 타입에는 관례상 `T`를 쓴다.
 - 구분: `DONTMELT_API` 같은 Module API Macro와 타입 Prefix(`A`/`U`/`F`)는 완전히 다른 것이다 — 전자는 모듈 경계를 넘는 Symbol 노출 여부, 후자는 클래스 계열 표시다. 둘이 선언부에 나란히 붙어 있어서(`class DONTMELT_API APlayerCharacter`) 혼동하기 쉽다.
 - 주의: `UObject` 파생이라고 무조건 `U`를 붙이지 않고 `AActor` 여부를 먼저 확인하지 않는 것.
 

@@ -171,7 +171,7 @@ Conditional Property Replication
 
 ## Owning Connection
 
-Actor의 Owner Chain을 따라가 최종적으로 PlayerController에 연결되면, 그 PlayerController에 대응하는 Network Connection이 Actor의 **Owning Connection**이 된다.
+Actor의 Owner Chain을 따라가 최종적으로 PlayerController에 연결되면, 그 PlayerController에 실제 원격 연결이 있는 경우 그에 대응하는 Network Connection이 Actor의 **Owning Connection**이 된다.
 
 개념:
 

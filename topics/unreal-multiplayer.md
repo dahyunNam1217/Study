@@ -29,8 +29,7 @@ Authority·Ownership·Gameplay Framework → 프로퍼티 복제와 RPC → TPS 
 
 - **TPS 체력 복제** · AM07_TPSCharacter::GetLifetimeReplicatedProps에서 DOREPLIFETIME으로 CurrentHealth를 등록합니다. OnRep_CurrentHealth와 서버 측 SetCurrentHealth는 OnHealthUpdate를 호출합니다. RepNotify 문서의 상태 전달과 후속 처리 분리를 코드로 볼 수 있습니다. [M07_TPS.uproject](../2026/06/M07_TPS/M07_TPS.uproject) · [M07_TPSCharacter.cpp](../2026/06/M07_TPS/Source/M07_TPS/M07_TPSCharacter.cpp) · [Replication 기본 구조](../2026/07/TIL/2026-07-14/Replication%20%EA%B8%B0%EB%B3%B8%20%EA%B5%AC%EC%A1%B0.md)
 
-직접 실습은 로컬 소스·설정·에셋 경로 기준입니다. Blueprint 그래프와 에디터 실행은 검증 범위 밖입니다.
-개발 사례는 TIL에 기록된 관찰입니다. Don’t Melt 구현 원본은 Study에 없으며 기록된 결과는 이번 작업에서 재현하지 않았습니다.
+Study 실습은 링크된 소스·설정·에셋에서 확인할 수 있습니다. Don’t Melt 사례는 날짜별 TIL에 기록한 관찰이며, 프로젝트 구현 원본은 별도 저장소에 있습니다.
 
 ## 관련 주제
 

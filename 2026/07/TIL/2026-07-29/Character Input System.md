@@ -49,7 +49,11 @@ void AMyCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCompone
 
     EnhancedInput->BindAction(MoveAction, ETriggerEvent::Triggered, this, &AMyCharacter::Move);
     EnhancedInput->BindAction(JumpAction, ETriggerEvent::Started, this, &ACharacter::Jump);
+    EnhancedInput->BindAction(JumpAction, ETriggerEvent::Completed, this, &ACharacter::StopJumping);
+    EnhancedInput->BindAction(JumpAction, ETriggerEvent::Canceled, this, &ACharacter::StopJumping);
 }
+
+이 바인딩은 버튼을 놓거나 입력 평가가 취소될 때 점프 유지 입력을 끊는 예다. 실제 액션의 Trigger 구성에서 `Completed`·`Canceled` 발생을 확인한다. `JumpMaxHoldTime`이 0보다 큰 경우 해제 처리가 특히 중요하다.
 
 void AMyCharacter::Move(const FInputActionValue& Value)
 {

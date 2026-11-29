@@ -32,7 +32,10 @@ void UDMWeaponComponent::BeginPlay()
 
 ```cpp
 ADMPlayerCharacter* Character = Cast<ADMPlayerCharacter>(GetOwner());
-StateComponent = Character->GetStateComponent(); // ADMPlayerCharacter 전용이 됨
+if (Character)
+{
+    StateComponent = Character->GetStateComponent(); // ADMPlayerCharacter 전용
+}
 ```
 
 ## 판단 기준: 멤버 참조와의 차이
@@ -45,7 +48,9 @@ HealthComponent->ApplyDamage(10.0f); // 이미 멤버로 들고 있다면 그대
 
 `FindComponentByClass`가 적합한 상황: Component 내부에서 Owner의 다른 Component를 처음 찾을 때, 외부 Actor가 Target의 기능 보유 여부만 확인할 때, C++ 멤버로 직접 보관하지 않은 Component를 탐색할 때. 반대로 "이 Component가 반드시 존재하고, Owner 구조가 이미 명확하며, 자주 접근한다"면 직접 참조가 더 명확하다.
 
-같은 타입 Component가 여러 개 있을 수 있다면 이 API 하나만으로는 어떤 것을 골랐는지 의도가 불명확해진다. 이 경우 `GetComponents<T>()`(전부 조회), 명시적 Property 참조, Tag/Identifier 중 하나를 검토한다.
+같은 타입 Component가 여러 개 있을 수 있다면 이 API 하나만으로는 어떤 것을 골랐는지 의도가 불명확해진다. 이 경우 `GetComponents(OutComponents)`(전부 조회), 명시적 Property 참조, Tag/Identifier 중 하나를 검토한다.
+
+타입별 조회에는 예를 들어 `TArray<UDMStateComponent*> Components;`를 준비하고 `Owner->GetComponents(Components);`를 호출한다. 인자가 없는 `GetComponents()`는 Actor의 컴포넌트 집합을 반환한다.
 
 ## Repeated Search 비용
 
@@ -55,7 +60,9 @@ HealthComponent->ApplyDamage(10.0f); // 이미 멤버로 들고 있다면 그대
 void UDMWeaponComponent::BeginPlay()
 {
     Super::BeginPlay();
-    StateComponent = GetOwner()->FindComponentByClass<UDMStateComponent>(); // 한 번만 탐색
+    AActor* Owner = GetOwner();
+    StateComponent = Owner ? Owner->FindComponentByClass<UDMStateComponent>() : nullptr;
+    if (!ensureMsgf(StateComponent, TEXT("StateComponent is required"))) return;
 }
 ```
 
@@ -63,13 +70,14 @@ void UDMWeaponComponent::BeginPlay()
 
 1. 이미 직접 참조가 있는가? → Yes면 그것을 쓴다.
 2. 정확한 Actor 타입보다 특정 기능 보유 여부가 중요한가? → Yes면 `FindComponentByClass` 후보.
-3. 같은 타입이 여러 개 존재할 수 있는가? → Yes면 `GetComponents<T>()`나 Tag 등 다른 방법을 검토.
+3. 같은 타입이 여러 개 존재할 수 있는가? → Yes면 `GetComponents(OutComponents)`나 Tag 등 다른 방법을 검토.
 4. 반복적으로 쓰는가? → Yes면 초기화 시 한 번 찾아 캐싱.
-5. 필수 의존성인가? → Yes면 `ensureMsgf`로 누락을 드러내고, 선택적이라면 `nullptr`을 정상 상태로 처리한다.
+5. 필수 의존성인가? → Yes면 `ensureMsgf`로 누락을 드러낸 뒤 실패 분기에서 반환한다. `ensureMsgf` 자체가 실행을 중단하지는 않는다, 선택적이라면 `nullptr`을 정상 상태로 처리한다.
 
 ```cpp
-StateComponent = GetOwner()->FindComponentByClass<UDMStateComponent>();
-ensureMsgf(StateComponent, TEXT("WeaponComponent requires StateComponent"));
+AActor* Owner = GetOwner();
+StateComponent = Owner ? Owner->FindComponentByClass<UDMStateComponent>() : nullptr;
+if (!ensureMsgf(StateComponent, TEXT("WeaponComponent requires StateComponent"))) return;
 ```
 
 ## 정리

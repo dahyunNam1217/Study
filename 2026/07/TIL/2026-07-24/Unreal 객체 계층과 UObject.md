@@ -426,7 +426,7 @@ Character
 
 ## 관련 개념
 
-- [UObject](../../../08/TIL/2026-08-04/AddUObject%EC%99%80%20FDelegateHandle.md)
+- [AddUObject와 FDelegateHandle](../../../08/TIL/2026-08-04/AddUObject%EC%99%80%20FDelegateHandle.md)
 - Class Prefix
 - C++ Inheritance
 - [ActorComponent](../../../08/TIL/2026-08-26/ActorComponent%EC%99%80%20Component%20Architecture.md)

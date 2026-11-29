@@ -100,16 +100,18 @@ Native 쪽에서 기본 동작을 반드시 제공해야 하고 Blueprint가 필
 UFUNCTION(Server, Reliable)
 void ServerFire();
 ```
-RPC도 UFUNCTION Metadata/Generated Code를 통해 Networking System에 등록된다. 다만 "`UFUNCTION(Server)`면 Client가 어디서 호출하든 Server에서 실행된다"고 단순화하면 안 된다 — 실제 실행은 RPC Type뿐 아니라 Calling Machine, Actor Ownership, Owning Connection, Relevancy 같은 Network 규칙의 영향을 받는다.
+클라이언트가 Server RPC를 호출할 때는 복제 대상 Actor의 소유 연결이 호출 클라이언트와 일치해야 한다. Relevancy는 서버가 어떤 클라이언트에 Actor를 복제하는지에 관한 조건이며, 호출자의 소유 연결을 대신하지 않는다.
 
 ### Dynamic Delegate와 연결하는 경우
 ```cpp
 UFUNCTION()
-void HandleOverlap(...);
+void HandleOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,
+                   UPrimitiveComponent* OtherComp, int32 OtherBodyIndex,
+                   bool bFromSweep, const FHitResult& SweepResult);
 
 OverlapBox->OnComponentBeginOverlap.AddDynamic(this, &AMyActor::HandleOverlap);
 ```
-Dynamic Delegate의 `AddDynamic()`은 `UFUNCTION` 기반 reflected member function을 요구한다. Native Delegate의 `AddUObject`/`AddLambda`와는 별도 Binding 방식으로 구분한다.
+콜백 선언과 바인딩을 보여 주는 발췌다. Dynamic Delegate의 `AddDynamic()`은 `UFUNCTION` 기반 reflected member function을 요구한다. Native Delegate의 `AddUObject`/`AddLambda`와는 별도 Binding 방식으로 구분한다.
 
 ### UFUNCTION을 붙일지 판단하는 기준
 - 필요할 수 있음: Blueprint 호출/Override, RPC, Dynamic Delegate Callback, Reflection 기반 Invoke/Metadata가 필요한 경우.

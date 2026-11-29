@@ -16,7 +16,7 @@ class DONTMELT_API ADMPlayerCharacter : public ACharacter
 
 `DONTMELT_API`는 Build Configuration에 따라 Symbol Export/Import 의미를 제공한다. 핵심 질문은 "이 Class/Function을 다른 Module의 Native C++ Code에서 직접 참조해야 하는가"이다.
 
-"Module 하나 = DLL 하나"는 절대 규칙이 아니다. Modular Build에서는 API Macro가 `__declspec(dllexport)`/`__declspec(dllimport)` 역할을 하지만, Monolithic Build에서는 모든 Code가 하나의 실행 파일로 합쳐지며 API Macro가 Empty가 될 수 있다. 즉 Module은 Compile/Dependency/Load의 논리적 경계이고, Binary 배치는 Platform/Build Configuration에 따라 달라진다.
+"Module 하나 = DLL 하나"는 절대 규칙이 아니다. Windows의 DLL 기반 Modular Build에서는 API Macro가 `__declspec(dllexport)`/`__declspec(dllimport)` 역할을 하지만, Monolithic Build에서는 모든 Code가 하나의 실행 파일로 합쳐지며 API Macro가 Empty가 될 수 있다. 다른 플랫폼에서는 각 플랫폼과 빌드 방식의 심볼 가시성 규칙이 적용된다. Module은 Compile/Dependency/Load의 논리적 경계이고, Binary 배치는 Platform/Build Configuration에 따라 달라진다.
 
 Build.cs Dependency와 `_API` Macro는 다른 역할이다.
 

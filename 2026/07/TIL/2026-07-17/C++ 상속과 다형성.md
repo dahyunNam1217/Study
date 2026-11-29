@@ -54,19 +54,19 @@ public:
 
 ```cpp
 // Unreal: U클래스(Reflection 등록) + I클래스(실제 함수) 이중 구조
-UINTERFACE(BlueprintType)
+UINTERFACE(BlueprintType, Blueprintable)
 class USavable : public UInterface { GENERATED_BODY() };
 
 class ISavable
 {
     GENERATED_BODY()
 public:
-    UFUNCTION(BlueprintNativeEvent)
+    UFUNCTION(BlueprintNativeEvent, BlueprintCallable)
     void Save();
 };
 ```
 
-Unreal Interface는 Reflection에 등록되어야 Blueprint에서 구현/호출이 가능하므로, U클래스라는 껍데기가 추가로 필요하다. 일반 C++ Interface에는 이 등록 과정이 없다.
+`BlueprintType`은 타입 노출, `Blueprintable`은 Blueprint 구현 허용, `BlueprintCallable`은 함수 호출 노출을 맡는다. Blueprint 구현을 포함해 C++에서 호출할 때는 `ISavable::Execute_Save`를 쓴다. 일반 C++ Interface에는 이 Reflection 등록 과정이 없다.
 
 ## 언제 사용하는가
 

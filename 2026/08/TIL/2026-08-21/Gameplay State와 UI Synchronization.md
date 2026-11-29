@@ -140,6 +140,8 @@ UPROPERTY(
 float CurrentHealth = 100.0f;
 ```
 
+이 예시는 모든 머신이 같은 고정 `MaxHealth`를 쓰는 경우다. 서버가 런타임에 최대값을 변경한다면 최대값도 동기화하고, 두 속성의 RepNotify 순서에 기대지 않는 갱신 경로를 둔다.
+
 ```cpp
 UFUNCTION()
 void OnRep_CurrentHealth(

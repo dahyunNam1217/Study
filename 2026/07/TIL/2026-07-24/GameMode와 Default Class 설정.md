@@ -13,16 +13,16 @@
 
 ### 1단계: GameMode 선택
 
-GameMode 지정은 낮은 우선순위 → 높은 우선순위 순서로 여러 단계가 있다.
+유효한 URL의 `?game=` 클래스가 World Settings보다 우선한다. 둘 다 클래스를 정하지 못했다면 맵 접두사를 시도한 뒤 전역 기본값을 사용한다. URL alias는 URL의 이름을 클래스로 해석하는 데 쓰인다.
 
 ```text
-Global Default GameMode (Project Settings → Maps & Modes)
+유효한 URL ?game= Option
         ↓
 Per-map World Settings Override
         ↓
-URL ?game= Option
+Map Prefix
         ↓
-Map Prefix / Alias Rule
+Global Default GameMode (Project Settings → Maps & Modes)
 ```
 
 일반 Editor 프로젝트에서는 Project Settings와 해당 Map의 World Settings Override 두 곳만 확인해도 대부분 문제를 좁힐 수 있다. Network Travel이나 Command-line URL Option(`?game=`)을 쓴다면 이 값이 추가로 개입할 수 있다는 것도 알고 있어야 한다.

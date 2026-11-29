@@ -15,6 +15,8 @@ SpawnActor → PostActorCreated → ExecuteConstruction(OnConstruction)
 → PreInitializeComponents → InitializeComponent → PostInitializeComponents → BeginPlay
 ```
 
+PIE에서 에디터 월드를 복제하는 경로는 디스크 로드와 다르다. 해당 Actor는 `PostDuplicate`를 거친 뒤 게임용 초기화·컴포넌트 초기화를 거쳐 `BeginPlay`에 들어간다.
+
 | | 배치한 Actor | Spawn한 Actor |
 |---|---|---|
 | 로드 | `PostLoad` | 없음 |

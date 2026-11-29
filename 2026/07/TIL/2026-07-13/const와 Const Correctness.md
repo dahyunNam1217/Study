@@ -8,7 +8,7 @@
 
 - `const` 변수는 선언 이후 재대입을 컴파일 단계에서 차단한다.
 - `const&`는 원본을 참조하되, 그 참조를 통해서는 값을 수정할 수 없게 만든다. 원본 자체가 항상 상수라는 뜻은 아니다.
-- 멤버 함수 뒤에 `const`를 붙이면, 그 함수 안에서 멤버 변수를 수정할 수 없다.
+- 멤버 함수 뒤에 `const`를 붙이면, 그 함수 안에서 `this`로 접근하는 일반 비정적 멤버를 수정할 수 없다. `mutable` 멤버는 예외다.
 - `const` 객체(`const Player&` 등)에서는 `const`가 붙은 멤버 함수만 호출할 수 있다.
 - Getter는 기본적으로 `const`로 선언해야, `const&`로 전달된 객체에서도 그 Getter를 호출할 수 있다.
 - Const Correctness: "수정하지 않을 것이라면 코드에서 명시적으로 const로 표현한다"는 원칙.
@@ -22,7 +22,7 @@ public:
     int GetHP() const { return HP; } // const 없으면 const Player&에서 호출 불가
 
 private:
-    int HP;
+    int HP = 100;
 };
 
 void PrintHP(const Player& player)

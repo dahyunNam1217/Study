@@ -1,8 +1,8 @@
-\# C++ Additional Study
+# C++ Additional Study
 
 
 
-C++ 기본 문법과 객체지향 프로그래밍 학습 이후, \*\*STL과 C++의 추가적인 언어 기능 및 활용 방법\*\*을 학습하며 작성한 예제 코드를 정리한 학습 기록입니다.
+C++ 기본 문법과 객체지향 프로그래밍 학습 이후, **STL과 C++의 추가적인 언어 기능 및 활용 방법**을 학습하며 작성한 예제 코드를 정리한 학습 기록입니다.
 
 
 
@@ -10,41 +10,32 @@ C++ 기본 문법과 객체지향 프로그래밍 학습 이후, \*\*STL과 C++�
 
 
 
-\---
+---
 
 
 
-\## 📚 학습 내용
+## 📚 학습 내용
 
 
 
 | 파일                 | 주제           | 주요 학습 내용                                          |
-
 | ------------------ | ------------ | ------------------------------------------------- |
-
-| `01\_Sort알고리즘.cpp`  | STL Sort     | `std::sort`, 배열/Vector 정렬, 비교 함수, 연산자 오버로딩        |
-
-| `02\_String클래스.cpp` | std::string  | 문자열 생성·검색·수정·비교 및 주요 멤버 함수                        |
-
-| `03\_숫자문자변환함수.cpp`  | 문자열 ↔ 숫자 변환  | 문자열과 숫자 자료형 간 변환                                  |
-
-| `04\_반올림\_버림.cpp`    | 수학 함수        | 반올림, 올림, 버림 등의 실수 처리                              |
-
-| `05\_Auto.cpp`      | auto         | 타입 추론, Iterator, Reference, Range-based for       |
-
-| `06\_바인딩.cpp`       | Binding      | Static Binding, Dynamic Binding, Virtual Function |
-
-| `07\_델리게이트.cpp`     | Delegate     | 위임 개념, Delegator / Delegate 구조                    |
-
-| `08\_파일입출력.cpp`     | C++ File I/O | `ifstream`, `ofstream`, `getline`, 파일 읽기/쓰기       |
+| `01_Sort알고리즘.cpp`  | STL Sort     | `std::sort`, 배열/Vector 정렬, 비교 함수, 연산자 오버로딩        |
+| `02_String클래스.cpp` | std::string  | 문자열 생성·검색·수정·비교 및 주요 멤버 함수                        |
+| `03_숫자문자변환함수.cpp`  | 문자열 ↔ 숫자 변환  | 문자열과 숫자 자료형 간 변환                                  |
+| `04_반올림_버림.cpp`    | 수학 함수        | 반올림, 올림, 버림 등의 실수 처리                              |
+| `05_Auto.cpp`      | auto         | 타입 추론, Iterator, Reference, Range-based for       |
+| `06_바인딩.cpp`       | Binding      | Static Binding, Dynamic Binding, Virtual Function |
+| `07_델리게이트.cpp`     | Delegate     | 위임 개념, Delegator / Delegate 구조                    |
+| `08_파일입출력.cpp`     | C++ File I/O | `ifstream`, `ofstream`, `getline`, 파일 읽기/쓰기       |
 
 
 
-\---
+---
 
 
 
-\# 🔢 01. STL Sort Algorithm
+# 🔢 01. STL Sort Algorithm
 
 
 
@@ -56,7 +47,7 @@ C++ STL `<algorithm>`에서 제공하는 `std::sort()`를 이용하여 데이터
 
 
 
-\### 기본 정렬
+### 기본 정렬
 
 
 
@@ -72,7 +63,7 @@ sort(arr, arr + 10);
 
 
 
-\### 내림차순 정렬
+### 내림차순 정렬
 
 
 
@@ -84,7 +75,7 @@ sort(v.begin(), v.end(), greater<int>());
 
 
 
-\### 사용자 정의 비교 함수
+### 사용자 정의 비교 함수
 
 
 
@@ -94,13 +85,13 @@ bool compare(Student a, Student b)
 
 {
 
-&#x20;   if (a.name == b.name)
+    if (a.name == b.name)
 
-&#x20;       return a.age < b.age;
+        return a.age < b.age;
 
 
 
-&#x20;   return a.name < b.name;
+    return a.name < b.name;
 
 }
 
@@ -108,11 +99,11 @@ bool compare(Student a, Student b)
 
 
 
-이름이 동일하면 나이를 기준으로, 이름이 다르면 이름을 기준으로 정렬하는 등 \*\*정렬 기준을 직접 정의하는 방법\*\*을 실습했습니다.
+이름이 동일하면 나이를 기준으로, 이름이 다르면 이름을 기준으로 정렬하는 등 **정렬 기준을 직접 정의하는 방법**을 실습했습니다.
 
 
 
-\### Operator Overloading을 이용한 정렬
+### Operator Overloading을 이용한 정렬
 
 
 
@@ -122,13 +113,13 @@ bool operator<(Student s) const
 
 {
 
-&#x20;   if (name == s.name)
+    if (name == s.name)
 
-&#x20;       return age < s.age;
+        return age < s.age;
 
 
 
-&#x20;   return name < s.name;
+    return name < s.name;
 
 }
 
@@ -140,11 +131,11 @@ bool operator<(Student s) const
 
 
 
-\---
+---
 
 
 
-\# 🔤 02. std::string
+# 🔤 02. std::string
 
 
 
@@ -152,7 +143,7 @@ C 스타일의 문자 배열뿐만 아니라 C++ 표준 라이브러리의 `std:
 
 
 
-\### 주요 함수
+### 주요 함수
 
 
 
@@ -212,7 +203,7 @@ end()
 
 
 
-\### 문자열 검색
+### 문자열 검색
 
 
 
@@ -222,7 +213,7 @@ if (str.find("cdef") != string::npos)
 
 {
 
-&#x20;   cout << "문자열을 찾았습니다." << endl;
+    cout << "문자열을 찾았습니다." << endl;
 
 }
 
@@ -234,7 +225,7 @@ if (str.find("cdef") != string::npos)
 
 
 
-\### 문자열 추출
+### 문자열 추출
 
 
 
@@ -250,7 +241,7 @@ cout << str.substr(3, 2);
 
 
 
-\### 문자열 수정
+### 문자열 수정
 
 
 
@@ -266,15 +257,15 @@ str.replace(3, 2, "Example");
 
 
 
-\---
+---
 
 
 
-\# 🔄 03. Number \& String Conversion
+# 🔄 03. Number \& String Conversion
 
 
 
-프로그램에서 입력받은 문자열을 숫자로 사용하거나 숫자를 문자열 형태로 출력해야 하는 상황을 고려하여 \*\*숫자와 문자열 간 자료형 변환 방법\*\*을 학습했습니다.
+프로그램에서 입력받은 문자열을 숫자로 사용하거나 숫자를 문자열 형태로 출력해야 하는 상황을 고려하여 **숫자와 문자열 간 자료형 변환 방법**을 학습했습니다.
 
 
 
@@ -286,15 +277,15 @@ str.replace(3, 2, "Example");
 
 
 
-\---
+---
 
 
 
-\# 📐 04. Rounding \& Truncation
+# 📐 04. Rounding \& Truncation
 
 
 
-실수 연산 과정에서 필요한 \*\*반올림, 올림, 버림 처리\*\*를 학습했습니다.
+실수 연산 과정에서 필요한 **반올림, 올림, 버림 처리**를 학습했습니다.
 
 
 
@@ -306,11 +297,11 @@ str.replace(3, 2, "Example");
 
 
 
-\---
+---
 
 
 
-\# 🧩 05. auto \& Range-based for
+# 🧩 05. auto \& Range-based for
 
 
 
@@ -340,7 +331,7 @@ for (auto iter = v.begin(); iter != v.end(); iter++)
 
 {
 
-&#x20;   cout << \*iter << endl;
+    cout << *iter << endl;
 
 }
 
@@ -348,7 +339,7 @@ for (auto iter = v.begin(); iter != v.end(); iter++)
 
 
 
-\## Range-based for
+## Range-based for
 
 
 
@@ -362,7 +353,7 @@ for (auto elem : v)
 
 {
 
-&#x20;   cout << elem << endl;
+    cout << elem << endl;
 
 }
 
@@ -376,11 +367,11 @@ for (auto elem : v)
 
 ```cpp
 
-for (auto\& elem : v)
+for (auto& elem : v)
 
 {
 
-&#x20;   elem \*= 2;
+    elem *= 2;
 
 }
 
@@ -402,19 +393,19 @@ auto\& elem  → 원본 요소를 참조
 
 
 
-\---
+---
 
 
 
-\# 🔗 06. Static \& Dynamic Binding
+# 🔗 06. Static \& Dynamic Binding
 
 
 
-함수 호출과 실제 실행될 함수가 연결되는 \*\*Binding\*\*의 개념을 학습했습니다.
+함수 호출과 실제 실행될 함수가 연결되는 **Binding**의 개념을 학습했습니다.
 
 
 
-\## Static Binding
+## Static Binding
 
 
 
@@ -434,7 +425,7 @@ p.func();
 
 
 
-\## Dynamic Binding
+## Dynamic Binding
 
 
 
@@ -444,7 +435,7 @@ p.func();
 
 ```cpp
 
-Parents\* p = new Child;
+Parents* p = new Child;
 
 
 
@@ -458,19 +449,19 @@ p->func();
 
 
 
-이를 통해 앞서 학습한 \*\*상속, Virtual Function, Polymorphism이 실제 함수 호출 과정에서 어떻게 연결되는지\*\* 추가적으로 학습했습니다.
+이를 통해 앞서 학습한 **상속, Virtual Function, Polymorphism이 실제 함수 호출 과정에서 어떻게 연결되는지** 추가적으로 학습했습니다.
 
 
 
-\---
+---
 
 
 
-\# 📡 07. Delegate
+# 📡 07. Delegate
 
 
 
-특정 객체가 작업을 직접 수행하는 대신 다른 객체에게 처리를 위임하는 \*\*Delegate 개념\*\*을 학습했습니다.
+특정 객체가 작업을 직접 수행하는 대신 다른 객체에게 처리를 위임하는 **Delegate 개념**을 학습했습니다.
 
 
 
@@ -486,7 +477,7 @@ class Car
 
 public:
 
-&#x20;   virtual void Info() = 0;
+    virtual void Info() = 0;
 
 };
 
@@ -506,7 +497,7 @@ class Delegator : public Car
 
 private:
 
-&#x20;   Car\* m\_instance;
+    Car* m_instance;
 
 };
 
@@ -522,31 +513,31 @@ private:
 
 Delegator
 
-&#x20;   │
+    │
 
-&#x20;   └─ Car\*
+    └─ Car\*
 
-&#x20;       │
+        │
 
-&#x20;       ├─ carOne
+        ├─ carOne
 
-&#x20;       │
+        │
 
-&#x20;       └─ carTwo
+        └─ carTwo
 
 ```
 
 
 
-이를 통해 \*\*공통 인터페이스를 통해 실제 동작 객체를 교체하고 호출을 위임하는 구조\*\*를 확인했습니다.
+이를 통해 **공통 인터페이스를 통해 실제 동작 객체를 교체하고 호출을 위임하는 구조**를 확인했습니다.
 
 
 
-\---
+---
 
 
 
-\# 📁 08. C++ File I/O
+# 📁 08. C++ File I/O
 
 
 
@@ -554,7 +545,7 @@ C에서 사용했던 `FILE\*`, `fopen()`, `fclose()` 방식에 이어 C++의 `<f
 
 
 
-\## ifstream
+## ifstream
 
 
 
@@ -580,11 +571,11 @@ readFile.open("words.txt");
 
 ```cpp
 
-if (readFile.is\_open())
+if (readFile.is_open())
 
 {
 
-&#x20;   // File Read
+    // File Read
 
 }
 
@@ -592,7 +583,7 @@ if (readFile.is\_open())
 
 
 
-\### getline
+### getline
 
 
 
@@ -612,11 +603,11 @@ getline(readFile, str);
 
 
 
-\---
+---
 
 
 
-\## ofstream
+## ofstream
 
 
 
@@ -642,17 +633,17 @@ writeFile.open("write.txt");
 
 ```cpp
 
-writeFile.write(str.c\_str(), str.size());
+writeFile.write(str.c_str(), str.size());
 
 ```
 
 
 
-\---
+---
 
 
 
-\## 파일 존재 여부에 따른 처리
+## 파일 존재 여부에 따른 처리
 
 
 
@@ -664,47 +655,47 @@ writeFile.write(str.c\_str(), str.size());
 
 words2.txt
 
-&#x20;    │
+     │
 
-&#x20;    ├─ 파일 존재
+     ├─ 파일 존재
 
-&#x20;    │     ↓
+     │     ↓
 
-&#x20;    │   ifstream
+     │   ifstream
 
-&#x20;    │     ↓
+     │     ↓
 
-&#x20;    │   getline()
+     │   getline()
 
-&#x20;    │     ↓
+     │     ↓
 
-&#x20;    │   vector<string>
+     │   vector<string>
 
-&#x20;    │
+     │
 
-&#x20;    └─ 파일 없음
+     └─ 파일 없음
 
-&#x20;          ↓
+           ↓
 
-&#x20;       ofstream
+        ofstream
 
-&#x20;          ↓
+           ↓
 
-&#x20;      기본 데이터 저장
+       기본 데이터 저장
 
 ```
 
 
 
-이를 통해 \*\*파일 읽기와 쓰기를 하나의 프로그램 흐름 안에서 함께 사용하는 방법\*\*을 실습했습니다.
+이를 통해 **파일 읽기와 쓰기를 하나의 프로그램 흐름 안에서 함께 사용하는 방법**을 실습했습니다.
 
 
 
-\---
+---
 
 
 
-\# 🧠 학습 흐름
+# 🧠 학습 흐름
 
 
 
@@ -712,89 +703,89 @@ words2.txt
 
 C++ Basic / OOP
 
-&#x20;       │
+        │
 
-&#x20;       ▼
+        ▼
 
 STL Algorithm
 
-&#x20;└─ std::sort
+ └─ std::sort
 
-&#x20;       │
+        │
 
-&#x20;       ▼
+        ▼
 
 std::string
 
-&#x20;       │
+        │
 
-&#x20;       ├─ 검색
+        ├─ 검색
 
-&#x20;       ├─ 수정
+        ├─ 수정
 
-&#x20;       ├─ 비교
+        ├─ 비교
 
-&#x20;       └─ 변환
+        └─ 변환
 
-&#x20;       │
+        │
 
-&#x20;       ▼
+        ▼
 
 Number / String Conversion
 
-&#x20;       │
+        │
 
-&#x20;       ▼
+        ▼
 
 Numeric Processing
 
-&#x20;       │
+        │
 
-&#x20;       ▼
+        ▼
 
 auto
 
-&#x20;├─ Iterator
+ ├─ Iterator
 
-&#x20;├─ Reference
+ ├─ Reference
 
-&#x20;└─ Range-based for
+ └─ Range-based for
 
-&#x20;       │
+        │
 
-&#x20;       ▼
+        ▼
 
 Binding
 
-&#x20;├─ Static Binding
+ ├─ Static Binding
 
-&#x20;└─ Dynamic Binding
+ └─ Dynamic Binding
 
-&#x20;       │
+        │
 
-&#x20;       ▼
+        ▼
 
 Delegate
 
-&#x20;       │
+        │
 
-&#x20;       ▼
+        ▼
 
 C++ File Stream
 
-&#x20;├─ ifstream
+ ├─ ifstream
 
-&#x20;└─ ofstream
+ └─ ofstream
 
 ```
 
 
 
-\---
+---
 
 
 
-\# 📁 File Structure
+# 📁 File Structure
 
 
 
@@ -828,35 +819,35 @@ CPP(z\_add)/
 
 
 
-\---
+---
 
 
 
-\# 🛠 Development Environment
+# 🛠 Development Environment
 
 
 
-\* \*\*Language\*\* : C++
+* **Language** : C++
 
-\* \*\*IDE\*\* : Visual Studio
+* **IDE** : Visual Studio
 
-\* \*\*Platform\*\* : Windows
+* **Platform** : Windows
 
-\* \*\*Type\*\* : Console Application
+* **Type** : Console Application
 
-\* \*\*Standard Library\*\* : C++ STL
-
-
-
-\---
+* **Standard Library** : C++ STL
 
 
 
-\# 🎯 학습 목표
+---
 
 
 
-C++ 기본 문법과 객체지향 프로그래밍 학습 이후 실제 프로그램 작성에 활용되는 \*\*C++ 표준 라이브러리와 추가적인 언어 기능을 익히는 것\*\*을 목표로 학습했습니다.
+# 🎯 학습 목표
+
+
+
+C++ 기본 문법과 객체지향 프로그래밍 학습 이후 실제 프로그램 작성에 활용되는 **C++ 표준 라이브러리와 추가적인 언어 기능을 익히는 것**을 목표로 학습했습니다.
 
 
 
@@ -864,29 +855,29 @@ C++ 기본 문법과 객체지향 프로그래밍 학습 이후 실제 프로그
 
 
 
-\* STL Algorithm 활용
+* STL Algorithm 활용
 
-\* `std::string`을 이용한 문자열 처리
+* `std::string`을 이용한 문자열 처리
 
-\* 문자열과 숫자 자료형 간 변환
+* 문자열과 숫자 자료형 간 변환
 
-\* 실수 값 처리
+* 실수 값 처리
 
-\* `auto`와 타입 추론
+* `auto`와 타입 추론
 
-\* Iterator와 Range-based for
+* Iterator와 Range-based for
 
-\* Static / Dynamic Binding
+* Static / Dynamic Binding
 
-\* Virtual Function을 이용한 다형성
+* Virtual Function을 이용한 다형성
 
-\* 객체 간 동작 위임
+* 객체 간 동작 위임
 
-\* `ifstream` / `ofstream`을 이용한 파일 입출력
+* `ifstream` / `ofstream`을 이용한 파일 입출력
 
 
 
-기존에 학습한 \*\*클래스, 상속, 가상 함수, 연산자 오버로딩 등의 C++ 문법을 STL 및 실제 데이터 처리 방식과 연결하여 활용하는 과정\*\*을 학습했습니다.
+기존에 학습한 **클래스, 상속, 가상 함수, 연산자 오버로딩 등의 C++ 문법을 STL 및 실제 데이터 처리 방식과 연결하여 활용하는 과정**을 학습했습니다.
 
 ## 소스 찾아보기
 

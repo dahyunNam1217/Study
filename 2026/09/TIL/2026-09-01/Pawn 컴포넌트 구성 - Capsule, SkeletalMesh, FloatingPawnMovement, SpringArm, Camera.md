@@ -75,7 +75,7 @@ SpringArmComponent->SetupAttachment(CapsuleComponent);
 
 CameraComponent =
     CreateDefaultSubobject<UCameraComponent>(TEXT("Camera"));
-CameraComponent->SetupAttachment(SpringArmComponent);
+CameraComponent->SetupAttachment(SpringArmComponent, USpringArmComponent::SocketName);
 ```
 
 SpringArm은 자식을 일정 거리 떨어뜨리는 Camera Boom 역할을 하며, Collision Test가 활성화되어 있으면 장애물 충돌 시 Arm을 줄일 수 있다.

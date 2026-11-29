@@ -1,8 +1,8 @@
-\# C++ Programming Study
+# C++ Programming Study
 
 
 
-C 언어 학습 이후 \*\*C++의 기본 문법과 객체지향 프로그래밍(Object-Oriented Programming)\*\*을 학습하며 작성한 예제 코드를 정리한 학습 기록입니다.
+C 언어 학습 이후 <strong>C++의 기본 문법과 객체지향 프로그래밍(Object-Oriented Programming)</strong>을 학습하며 작성한 예제 코드를 정리한 학습 기록입니다.
 
 
 
@@ -10,67 +10,49 @@ C++의 입출력과 `namespace`부터 시작하여 클래스, 생성자/소멸�
 
 
 
-마지막에는 학습한 기본 문법을 활용하여 간단한 \*\*로또 번호 생성 프로그램\*\*을 구현했습니다.
+마지막에는 학습한 기본 문법을 활용하여 간단한 **로또 번호 생성 프로그램**을 구현했습니다.
 
 
 
-\---
+---
 
 
 
-\## 📚 학습 내용
+## 📚 학습 내용
 
 
 
 | Study | 주제                   | 주요 학습 내용                                         |
-
 | ----- | -------------------- | ------------------------------------------------ |
-
 | 00    | C++ 기본 입출력           | `iostream`, `std::cout`, `std::cin`, `std::endl` |
-
 | 01    | Namespace            | 이름 공간, 이름 충돌 방지, `using namespace`               |
-
 | 02    | 함수 오버로딩              | 동일한 함수명과 서로 다른 매개변수를 이용한 함수 정의                   |
-
 | 03    | New / Delete         | C++ 동적 메모리 할당과 해제                                |
-
 | 04    | 구조체                  | C와 C++ 구조체 비교 및 데이터 관리                           |
-
 | 05    | 클래스                  | Class, Object, Instance, 접근 지정자, 캡슐화             |
-
 | 06    | 생성자 / 소멸자            | 객체 생성과 소멸 과정, 초기화                                |
-
 | 07    | 참조자                  | Reference, 주소 공유, 참조 전달                          |
-
 | 08    | Bool                 | `bool`, `true`, `false`, 논리값 처리                  |
-
 | 09    | Friend               | `friend class`, 클래스 간 private 멤버 접근              |
-
 | 10    | 상속                   | 부모/자식 클래스, 멤버 초기화 리스트, 접근 제어                     |
-
 | 11    | 객체 배열                | 객체 배열 생성 및 객체 단위 데이터 관리                          |
-
 | 12    | Overriding / Virtual | 함수 오버라이딩, 가상 함수, 다형성                             |
-
 | 13    | 연산자 오버로딩             | 객체에 대한 연산자 동작 재정의                                |
-
 | 14    | Template             | 함수 템플릿, 클래스 템플릿                                  |
-
 | 15    | 예외 처리                | `try`, `throw`, `catch`를 이용한 예외 처리               |
-
 | 16    | 로또 프로그램              | 배열, 난수, 반복문 등을 활용한 응용 프로그램                       |
 
 
 
-\---
+---
 
 
 
-\# 🧩 주요 학습 내용
+# 🧩 주요 학습 내용
 
 
 
-\## 01. C++ 기본 입출력
+## 01. C++ 기본 입출력
 
 
 
@@ -94,27 +76,27 @@ std::cin >> name >> age;
 
 
 
-\* `<iostream>`
+* `<iostream>`
 
-\* `std::cout`
+* `std::cout`
 
-\* `std::cin`
+* `std::cin`
 
-\* `std::endl`
+* `std::endl`
 
-\* 스트림 연산자 `<<`, `>>`
-
-
-
-\---
+* 스트림 연산자 `<<`, `>>`
 
 
 
-\## 02. Namespace
+---
 
 
 
-여러 함수나 클래스에서 동일한 이름을 사용할 때 발생할 수 있는 \*\*이름 충돌을 방지하기 위한 Namespace\*\*를 학습했습니다.
+## 02. Namespace
+
+
+
+여러 함수나 클래스에서 동일한 이름을 사용할 때 발생할 수 있는 **이름 충돌을 방지하기 위한 Namespace**를 학습했습니다.
 
 
 
@@ -124,7 +106,7 @@ namespace A
 
 {
 
-&#x20;   void Print();
+    void Print();
 
 }
 
@@ -134,7 +116,7 @@ namespace B
 
 {
 
-&#x20;   void Print();
+    void Print();
 
 }
 
@@ -146,15 +128,15 @@ namespace B
 
 
 
-\---
+---
 
 
 
-\## 03. Function Overloading
+## 03. Function Overloading
 
 
 
-C++에서는 함수의 이름이 동일하더라도 \*\*매개변수의 개수 또는 자료형이 다르면 서로 다른 함수로 정의할 수 있음\*\*을 학습했습니다.
+C++에서는 함수의 이름이 동일하더라도 **매개변수의 개수 또는 자료형이 다르면 서로 다른 함수로 정의할 수 있음**을 학습했습니다.
 
 
 
@@ -176,11 +158,11 @@ int add(int a, int b, int c);
 
 
 
-\---
+---
 
 
 
-\## 04. Dynamic Memory - new / delete
+## 04. Dynamic Memory - new / delete
 
 
 
@@ -190,7 +172,7 @@ C에서 사용했던 `malloc()` / `free()`와 C++의 `new` / `delete`를 비교�
 
 ```cpp
 
-int\* ptr = new int;
+int* ptr = new int;
 
 
 
@@ -206,25 +188,25 @@ delete ptr;
 
 ```cpp
 
-int\* arr = new int\[size];
+int* arr = new int[size];
 
 
 
-delete\[] arr;
+delete[] arr;
 
 ```
 
 
 
-이를 통해 \*\*Heap 영역에 필요한 만큼 메모리를 동적으로 할당하고 직접 해제하는 기본 원리\*\*를 학습했습니다.
+이를 통해 **Heap 영역에 필요한 만큼 메모리를 동적으로 할당하고 직접 해제하는 기본 원리**를 학습했습니다.
 
 
 
-\---
+---
 
 
 
-\## 05. Struct
+## 05. Struct
 
 
 
@@ -238,13 +220,13 @@ struct StudentData
 
 {
 
-&#x20;   char name\[15];
+    char name[15];
 
-&#x20;   int id;
+    int id;
 
-&#x20;   int age;
+    int age;
 
-&#x20;   char phoneNumber\[14];
+    char phoneNumber[14];
 
 };
 
@@ -256,19 +238,19 @@ struct StudentData
 
 
 
-\---
+---
 
 
 
-\# 🏗 Object-Oriented Programming
+# 🏗 Object-Oriented Programming
 
 
 
-\## 06. Class
+## 06. Class
 
 
 
-C++의 핵심인 \*\*객체지향 프로그래밍(OOP)\*\*의 기본 개념과 클래스를 학습했습니다.
+C++의 핵심인 <strong>객체지향 프로그래밍(OOP)</strong>의 기본 개념과 클래스를 학습했습니다.
 
 
 
@@ -280,17 +262,17 @@ class Student
 
 private:
 
-&#x20;   int id;
+    int id;
 
-&#x20;   int age;
+    int age;
 
 
 
 public:
 
-&#x20;   void SetInfo();
+    void SetInfo();
 
-&#x20;   void ShowInfo();
+    void ShowInfo();
 
 };
 
@@ -302,21 +284,21 @@ public:
 
 
 
-\* Class
+* Class
 
-\* Object
+* Object
 
-\* Instance
+* Instance
 
-\* Member Variable
+* Member Variable
 
-\* Member Function
+* Member Function
 
-\* `private`
+* `private`
 
-\* `public`
+* `public`
 
-\* Encapsulation
+* Encapsulation
 
 
 
@@ -324,15 +306,15 @@ public:
 
 
 
-\---
+---
 
 
 
-\## 07. Constructor / Destructor
+## 07. Constructor / Destructor
 
 
 
-객체가 생성되고 소멸되는 과정에서 자동으로 호출되는 \*\*생성자와 소멸자\*\*를 학습했습니다.
+객체가 생성되고 소멸되는 과정에서 자동으로 호출되는 **생성자와 소멸자**를 학습했습니다.
 
 
 
@@ -344,9 +326,9 @@ class Student
 
 public:
 
-&#x20;   Student();
+    Student();
 
-&#x20;   \~Student();
+    ~Student();
 
 };
 
@@ -358,15 +340,15 @@ public:
 
 
 
-\---
+---
 
 
 
-\## 08. Reference
+## 08. Reference
 
 
 
-기존 변수의 별칭으로 사용할 수 있는 \*\*참조자(Reference)\*\*를 학습했습니다.
+기존 변수의 별칭으로 사용할 수 있는 <strong>참조자(Reference)</strong>를 학습했습니다.
 
 
 
@@ -374,7 +356,7 @@ public:
 
 int num1 = 50;
 
-int\& num2 = num1;
+int& num2 = num1;
 
 ```
 
@@ -384,15 +366,15 @@ int\& num2 = num1;
 
 
 
-또한 함수 호출 과정에서 참조자를 이용하여 원본 데이터를 수정하는 \*\*Call by Reference\*\* 방식도 학습했습니다.
+또한 함수 호출 과정에서 참조자를 이용하여 원본 데이터를 수정하는 **Call by Reference** 방식도 학습했습니다.
 
 
 
-\---
+---
 
 
 
-\## 09. Bool
+## 09. Bool
 
 
 
@@ -414,11 +396,11 @@ bool isDead = false;
 
 
 
-\---
+---
 
 
 
-\## 10. Friend
+## 10. Friend
 
 
 
@@ -432,13 +414,13 @@ class A
 
 {
 
-&#x20;   friend class B;
+    friend class B;
 
 
 
 private:
 
-&#x20;   int data;
+    int data;
 
 };
 
@@ -450,19 +432,19 @@ private:
 
 
 
-\---
+---
 
 
 
-\# 🧬 Inheritance \& Polymorphism
+# 🧬 Inheritance \& Polymorphism
 
 
 
-\## 11. Inheritance
+## 11. Inheritance
 
 
 
-기존 클래스의 데이터와 기능을 새로운 클래스가 물려받는 \*\*상속(Inheritance)\*\*을 학습했습니다.
+기존 클래스의 데이터와 기능을 새로운 클래스가 물려받는 <strong>상속(Inheritance)</strong>을 학습했습니다.
 
 
 
@@ -490,11 +472,11 @@ class Child : public Parent
 
 
 
-\### Member Initializer
+### Member Initializer
 
 
 
-생성자에서 멤버 변수를 초기화하는 \*\*멤버 초기화 리스트(Member Initializer List)\*\*도 함께 학습했습니다.
+생성자에서 멤버 변수를 초기화하는 <strong>멤버 초기화 리스트(Member Initializer List)</strong>도 함께 학습했습니다.
 
 
 
@@ -502,7 +484,7 @@ class Child : public Parent
 
 Student(int id, int age)
 
-&#x20;   : id(id), age(age)
+    : id(id), age(age)
 
 {
 
@@ -512,11 +494,11 @@ Student(int id, int age)
 
 
 
-\---
+---
 
 
 
-\## 12. Object Array
+## 12. Object Array
 
 
 
@@ -526,7 +508,7 @@ Student(int id, int age)
 
 ```cpp
 
-Student students\[3];
+Student students[3];
 
 ```
 
@@ -536,15 +518,15 @@ Student students\[3];
 
 
 
-\---
+---
 
 
 
-\## 13. Overriding \& Virtual Function
+## 13. Overriding \& Virtual Function
 
 
 
-상속받은 부모 클래스의 함수를 자식 클래스에서 다시 정의하는 \*\*함수 오버라이딩(Overriding)\*\*을 학습했습니다.
+상속받은 부모 클래스의 함수를 자식 클래스에서 다시 정의하는 <strong>함수 오버라이딩(Overriding)</strong>을 학습했습니다.
 
 
 
@@ -556,7 +538,7 @@ class A
 
 public:
 
-&#x20;   virtual void Print();
+    virtual void Print();
 
 };
 
@@ -568,7 +550,7 @@ class B : public A
 
 public:
 
-&#x20;   void Print() override;
+    void Print() override;
 
 };
 
@@ -576,29 +558,29 @@ public:
 
 
 
-특히 `virtual` 함수를 통해 \*\*부모 클래스 포인터/참조를 이용하면서 실제 객체 타입에 맞는 함수가 실행되는 런타임 다형성\*\*의 기본 원리를 학습했습니다.
+특히 `virtual` 함수를 통해 **부모 클래스 포인터/참조를 이용하면서 실제 객체 타입에 맞는 함수가 실행되는 런타임 다형성**의 기본 원리를 학습했습니다.
 
 
 
-\---
+---
 
 
 
-\# ⚙️ Advanced C++ Basics
+# ⚙️ Advanced C++ Basics
 
 
 
-\## 14. Operator Overloading
+## 14. Operator Overloading
 
 
 
-기본 자료형에서 사용하는 연산자를 사용자 정의 클래스에서도 사용할 수 있도록 \*\*연산자의 동작을 재정의하는 방법\*\*을 학습했습니다.
+기본 자료형에서 사용하는 연산자를 사용자 정의 클래스에서도 사용할 수 있도록 **연산자의 동작을 재정의하는 방법**을 학습했습니다.
 
 
 
 ```cpp
 
-NUMBOX operator+(const NUMBOX\& other);
+NUMBOX operator+(const NUMBOX& other);
 
 ```
 
@@ -616,19 +598,19 @@ NUMBOX result = nb1 + nb2;
 
 
 
-\---
+---
 
 
 
-\## 15. Template
+## 15. Template
 
 
 
-자료형에 따라 동일한 함수를 반복해서 작성하지 않고 하나의 코드로 여러 자료형을 처리할 수 있는 \*\*Template\*\*을 학습했습니다.
+자료형에 따라 동일한 함수를 반복해서 작성하지 않고 하나의 코드로 여러 자료형을 처리할 수 있는 **Template**을 학습했습니다.
 
 
 
-\### Function Template
+### Function Template
 
 
 
@@ -636,15 +618,15 @@ NUMBOX result = nb1 + nb2;
 
 template <typename T>
 
-void Swap(T\& a, T\& b)
+void Swap(T& a, T& b)
 
 {
 
-&#x20;   T temp = a;
+    T temp = a;
 
-&#x20;   a = b;
+    a = b;
 
-&#x20;   b = temp;
+    b = temp;
 
 }
 
@@ -656,15 +638,15 @@ void Swap(T\& a, T\& b)
 
 
 
-함수 템플릿뿐만 아니라 \*\*클래스 템플릿의 기본 구조\*\*도 함께 학습했습니다.
+함수 템플릿뿐만 아니라 **클래스 템플릿의 기본 구조**도 함께 학습했습니다.
 
 
 
-\---
+---
 
 
 
-\## 16. Exception Handling
+## 16. Exception Handling
 
 
 
@@ -678,7 +660,7 @@ try
 
 {
 
-&#x20;   // 예외가 발생할 수 있는 코드
+    // 예외가 발생할 수 있는 코드
 
 }
 
@@ -686,7 +668,7 @@ catch (...)
 
 {
 
-&#x20;   // 예외 처리
+    // 예외 처리
 
 }
 
@@ -698,11 +680,11 @@ catch (...)
 
 
 
-\* `try`
+* `try`
 
-\* `throw`
+* `throw`
 
-\* `catch`
+* `catch`
 
 
 
@@ -710,15 +692,15 @@ catch (...)
 
 
 
-\---
+---
 
 
 
-\# 🎰 Mini Project - Lotto Number Generator
+# 🎰 Mini Project - Lotto Number Generator
 
 
 
-학습한 C/C++ 기본 문법을 활용하여 \*\*로또 번호 생성 콘솔 프로그램\*\*을 구현했습니다.
+학습한 C/C++ 기본 문법을 활용하여 **로또 번호 생성 콘솔 프로그램**을 구현했습니다.
 
 
 
@@ -726,25 +708,25 @@ catch (...)
 
 
 
-\* 배열
+* 배열
 
-\* 반복문
+* 반복문
 
-\* 조건문
+* 조건문
 
-\* 난수 생성
+* 난수 생성
 
-\* 중복 검사
+* 중복 검사
 
-\* 콘솔 출력
+* 콘솔 출력
 
-\* Windows Console API
+* Windows Console API
 
 
 
 ```cpp
 
-int lotto\[6] = { 1, 2, 3, 4, 5, 6 };
+int lotto[6] = { 1, 2, 3, 4, 5, 6 };
 
 ```
 
@@ -754,11 +736,11 @@ int lotto\[6] = { 1, 2, 3, 4, 5, 6 };
 
 
 
-\---
+---
 
 
 
-\# 🧠 학습 흐름
+# 🧠 학습 흐름
 
 
 
@@ -766,121 +748,121 @@ int lotto\[6] = { 1, 2, 3, 4, 5, 6 };
 
 C Programming
 
-&#x20;     │
+      │
 
-&#x20;     ▼
+      ▼
 
 C++ 기본 입출력
 
-&#x20;     │
+      │
 
-&#x20;     ▼
+      ▼
 
 Namespace
 
-&#x20;     │
+      │
 
-&#x20;     ▼
+      ▼
 
 Function Overloading
 
-&#x20;     │
+      │
 
-&#x20;     ▼
+      ▼
 
 new / delete
 
-&#x20;     │
+      │
 
-&#x20;     ▼
+      ▼
 
 Struct
 
-&#x20;     │
+      │
 
-&#x20;     ▼
+      ▼
 
 Class
 
-&#x20;     │
+      │
 
-&#x20;     ├─ Constructor / Destructor
+      ├─ Constructor / Destructor
 
-&#x20;     ├─ Reference
+      ├─ Reference
 
-&#x20;     └─ Friend
+      └─ Friend
 
-&#x20;     │
+      │
 
-&#x20;     ▼
+      ▼
 
 Inheritance
 
-&#x20;     │
+      │
 
-&#x20;     ├─ Object Array
+      ├─ Object Array
 
-&#x20;     ├─ Overriding
+      ├─ Overriding
 
-&#x20;     └─ Virtual Function
+      └─ Virtual Function
 
-&#x20;     │
+      │
 
-&#x20;     ▼
+      ▼
 
 Operator Overloading
 
-&#x20;     │
+      │
 
-&#x20;     ▼
+      ▼
 
 Template
 
-&#x20;     │
+      │
 
-&#x20;     ▼
+      ▼
 
 Exception Handling
 
-&#x20;     │
+      │
 
-&#x20;     ▼
+      ▼
 
 Mini Project
 
-&#x20;  └─ Lotto Number Generator
+   └─ Lotto Number Generator
 
 ```
 
 
 
-\---
+---
 
 
 
-\# 🛠 Development Environment
+# 🛠 Development Environment
 
 
 
-\* \*\*Language\*\* : C++
+* **Language** : C++
 
-\* \*\*IDE\*\* : Visual Studio
+* **IDE** : Visual Studio
 
-\* \*\*Platform\*\* : Windows
+* **Platform** : Windows
 
-\* \*\*Type\*\* : Console Application
-
-
-
-\---
+* **Type** : Console Application
 
 
 
-\# 🎯 학습 목표
+---
 
 
 
-C 언어에서 학습한 절차적 프로그래밍과 메모리 개념을 기반으로 C++의 기능을 익히고, \*\*객체지향 프로그래밍의 기본 구조를 이해하는 것\*\*을 목표로 학습했습니다.
+# 🎯 학습 목표
+
+
+
+C 언어에서 학습한 절차적 프로그래밍과 메모리 개념을 기반으로 C++의 기능을 익히고, **객체지향 프로그래밍의 기본 구조를 이해하는 것**을 목표로 학습했습니다.
 
 
 
@@ -888,31 +870,31 @@ C 언어에서 학습한 절차적 프로그래밍과 메모리 개념을 기반
 
 
 
-\* Class / Object
+* Class / Object
 
-\* Encapsulation
+* Encapsulation
 
-\* Constructor / Destructor
+* Constructor / Destructor
 
-\* Reference
+* Reference
 
-\* Inheritance
+* Inheritance
 
-\* Function Overriding
+* Function Overriding
 
-\* Virtual Function
+* Virtual Function
 
-\* Polymorphism
+* Polymorphism
 
-\* Operator Overloading
+* Operator Overloading
 
-\* Template
+* Template
 
-\* Exception Handling
+* Exception Handling
 
 
 
-이를 통해 단순한 문법 사용에서 나아가 \*\*데이터와 기능을 객체 단위로 구성하고 클래스 간 관계를 설계하는 C++ 프로그래밍의 기초\*\*를 학습했습니다.
+이를 통해 단순한 문법 사용에서 나아가 **데이터와 기능을 객체 단위로 구성하고 클래스 간 관계를 설계하는 C++ 프로그래밍의 기초**를 학습했습니다.
 
 ## 소스 찾아보기
 

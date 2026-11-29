@@ -35,7 +35,7 @@ TArray<int32> Values = BuildValues();
 SetData(MoveTemp(Values));
 ```
 
-`const` 객체에는 `MoveTemp`를 쓰기 어렵다는 것도 코드로 보면 명확하다.
+`MoveTemp`는 `const` lvalue를 거부한다. `std::move`는 `const T&&`로 변환할 수 있지만, 일반적인 `T&&` 이동 생성자에는 바인딩할 수 없어 복사가 선택될 수 있다.
 
 ```cpp
 const TArray<int32> Data = {1, 2, 3};
@@ -83,4 +83,4 @@ Move Semantics는 "복사하지 않는 문법"이 아니라 lvalue를 xvalue로 
 
 ## 참고 자료
 
-- https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Core/Templates/MoveTemp
+- [Epic Games - MoveTemp](https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Core/Templates/MoveTemp)

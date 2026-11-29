@@ -12,16 +12,18 @@
 
 | 부분 | 의미 |
 |---|---|
-| Test | 맞았는지 bool만 반환 |
-| Single | 첫 번째 Block Hit 하나 |
-| Multi | 여러 Hit |
+| Test | 함수가 정의한 조건을 만족하는지 bool로 반환. 예를 들어 `LineTraceTestByChannel`은 차단 여부를 검사 |
+| Single | 한 결과를 반환. `LineTraceSingleByChannel`은 가장 가까운 차단 Hit를 반환 |
+| Multi | 결과를 배열로 반환. 어떤 Hit를 포함하는지와 반환 bool의 의미는 함수별로 확인 |
 | ByChannel | Trace 채널에 대한 대상의 Response로 판단 |
 | ByObjectType | 대상의 Object Type으로 판단 |
 | ByProfile | Collision Profile에 정의된 채널·응답으로 판단 |
 
 ## Multi는 모두 관통하지 않는다
 
-ByChannel의 `Multi`는 경로상의 Overlap Hit들을 모으다가 **첫 Block Hit에서 멈춘다**. Multi로 바꿨다고 벽 뒤까지 모두 검사하지 않는다. 모든 대상을 모으려면 대상들의 응답을 Overlap으로 두거나, ByObjectType 질의를 쓴다.
+`LineTraceMultiByChannel`과 `SweepMultiByChannel`은 경로를 검사해 첫 Blocking Hit가 있으면 그 지점까지만 결과에 포함한다. 이 규칙을 이름에 `Multi`가 붙은 모든 함수에 적용할 수는 없다.
+
+`OverlapMultiByChannel`과 `OverlapMultiByObjectType`은 지정 위치에 둔 형상과 겹치는 대상을 조사한다. 시작점에서 끝점까지 이동하는 경로가 없으므로 첫 차단 지점에서 멈추는 질의가 아니다. 범위 안의 Pawn 후보를 모을 때는 `OverlapMultiByObjectType`에 Pawn Object Type을 지정한다. Line Trace나 Sweep에서 Object Type으로 필터링할 때도 결과와 종료 조건은 해당 API를 확인한다.
 
 ## 상황별 선택
 
@@ -36,7 +38,7 @@ Don't Melt의 공격 판정은 범위 안 후보 수집에 `OverlapMultiByObject
 ## 정리
 
 - 함수 이름은 형태·결과 개수·판단 기준의 조합이다.
-- ByChannel Multi는 첫 Block에서 멈춘다.
+- `LineTraceMultiByChannel`과 `SweepMultiByChannel`은 첫 Blocking Hit까지 검사한다. Overlap은 지정 위치에서 형상과 겹치는 대상을 조사한다.
 - 필요한 결과가 bool이면 Test를 쓴다.
 
 ## 관련 문서

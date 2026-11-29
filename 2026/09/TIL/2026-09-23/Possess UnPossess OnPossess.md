@@ -22,7 +22,11 @@ UnPossess 이후 기존 Pawn을 더 이상 현재 조작 대상으로 가정하�
 ```cpp
 // 서버 권한이 있는 코드에서 제어 대상 변경
 Controller->Possess(NewPawn);
-// 연결 해제
+```
+
+제어를 해제해야 하는 별도 상황에서는 다음 호출을 사용한다.
+
+```cpp
 Controller->UnPossess();
 ```
 

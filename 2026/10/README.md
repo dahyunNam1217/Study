@@ -19,7 +19,7 @@
 | 날짜 | 문서 | 내용 |
 |---|---|---|
 | 10-02 | [Animation Montage](TIL/2026-10-02/Animation%20Montage.md) ✅ | 예측 재생, 서버 거부 시 정지, 복제 상태 기반 연출 복구 |
-| 10-02 | [AnimNotify](TIL/2026-10-02/AnimNotify.md) ✅ | Notify는 모든 머신에서 실행된다. 공격 판정은 서버에서만 |
+| 10-02 | [AnimNotify](TIL/2026-10-02/AnimNotify.md) ✅ | 애니메이션 평가와 Notify 조건을 충족한 머신에서 로컬 호출. 서버의 공격 판정은 권한을 확인 |
 | 10-07 | [Montage Section](TIL/2026-10-07/Montage%20Section.md) | Section 이동과 콤보 |
 | 10-07 | [Montage 종료 이벤트와 Branching Point](TIL/2026-10-07/Montage%20종료%20이벤트와%20Branching%20Point.md) ✅ | 중단돼도 상태가 남지 않게 종료 콜백에서 정리 |
 
@@ -37,6 +37,6 @@
 
 [← 전체 학습 기록](../README.md)
 
-원본 16개 · 대표 16개.
+날짜별 TIL 16개.
 
 관련 월 · [9월](../09/README.md)

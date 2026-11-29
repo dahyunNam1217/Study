@@ -25,7 +25,7 @@ UHT (Reflection Macro 처리)
 
 ```cpp
 int Arr[3] = {1, 2, 3};
-int Value = Arr[5]; // 컴파일 O, 링크 O, 그런데도 동작이 보장되지 않음
+int Value = Arr[5]; // 범위 밖 접근을 보여 주는 예시. 실행하지 않는다.
 ```
 
 "실행됐다"가 "정의된 올바른 C++ 동작이다"를 의미하지는 않는다. Dangling Pointer 역참조, Lifetime이 끝난 객체 접근, Signed Integer Overflow 등이 UB로 이어질 수 있으며, Crash할 수도, 우연히 동작할 수도, 최적화 옵션에 따라 다른 결과가 나올 수도 있다.
@@ -40,7 +40,7 @@ void BegnPlay() override; // Base에 대응하는 virtual이 없어 오류
 void Attack(); // Header
 Attack();      // 호출은 컴파일되지만, 정의가 없으면 Link 단계에서 실패
 
-// Undefined Behavior: 컴파일도 링크도 성공
+// Undefined Behavior: 빌드에 성공하더라도 동작이 정의되지 않음
 int* Ptr = nullptr;
 *Ptr = 10;
 ```
@@ -93,7 +93,7 @@ Build 실패
 
 - Error 개수를 문제 개수로 착각하는 것 — 세미콜론 누락 한 줄이 Parser 상태를 깨뜨려 여러 연쇄 Error를 만들 수 있다.
 - "출력의 첫 줄이 항상 Root Cause"라고 단정하는 것 — 병렬 Compile Job으로 로그 순서가 섞이거나, UBT/MSBuild 메시지가 먼저/나중에 보일 수 있다. 첫 번째로 구체적인 파일/라인/에러 코드가 있는 Actionable Error를 찾는 것이 더 안전하다.
-- UB를 "Compile Error의 한 종류"로 취급하는 것 — UB는 컴파일도 링크도 성공한 뒤에 드러나는 별개의 범주다.
+- UB를 "Compile Error의 한 종류"로 취급하는 것 — UB는 표준이 동작을 규정하지 않는 경우다. 빌드 성공이나 런타임 증상이 보장되지 않는다.
 - 여러 Error 메시지를 하나씩 순서대로 다 고치려는 것 — 최초의 구체적인 Error 하나를 먼저 해결하고 재빌드해서 나머지가 연쇄 Error였는지 확인하는 편이 빠르다.
 
 ## Undefined Behavior를 별도 범주로 다뤄야 하는 이유

@@ -1,8 +1,8 @@
-\# C++ STL Study
+# C++ STL Study
 
 
 
-C++의 \*\*STL(Standard Template Library)\*\*에서 제공하는 주요 컨테이너와 자료구조를 학습하며 작성한 예제 코드를 정리한 학습 기록입니다.
+C++의 <strong>STL(Standard Template Library)</strong>에서 제공하는 주요 컨테이너와 자료구조를 학습하며 작성한 예제 코드를 정리한 학습 기록입니다.
 
 
 
@@ -10,43 +10,33 @@ Sequence Container와 Associative Container의 차이를 이해하고, 각 컨�
 
 
 
-\---
+---
 
 
 
-\## 📚 학습 내용
+## 📚 학습 내용
 
 
 
 | 파일                  | 주제       | 주요 학습 내용                     |
-
 | ------------------- | -------- | ---------------------------- |
-
-| `1\_STL\_Vector.cpp`  | Vector   | 동적 배열, Iterator, 삽입/삭제, 순회   |
-
-| `2\_STL\_Deque.cpp`   | Deque    | 양방향 데이터 삽입/삭제                |
-
-| `3\_STL\_List.cpp`    | List     | 연결 리스트, 노드 기반 데이터 관리         |
-
-| `4\_STL\_Pair클래스.cpp` | Pair     | 두 데이터를 하나의 객체로 관리            |
-
-| `5\_STL\_셋.cpp`       | Set      | Unique Key, 자동 정렬, 검색        |
-
-| `6\_STL\_멀티셋.cpp`     | Multiset | 중복 Key, 범위 검색                |
-
-| `7\_STL\_맵.cpp`       | Map      | Key-Value 데이터 관리             |
-
-| `8\_STL\_멀티맵.cpp`     | Multimap | 중복 Key를 허용하는 Key-Value 관리    |
-
-| `9\_STL\_스택.cpp`      | Stack    | LIFO 자료구조, Adapter Container |
+| `1_STL_Vector.cpp`  | Vector   | 동적 배열, Iterator, 삽입/삭제, 순회   |
+| `2_STL_Deque.cpp`   | Deque    | 양방향 데이터 삽입/삭제                |
+| `3_STL_List.cpp`    | List     | 연결 리스트, 노드 기반 데이터 관리         |
+| `4_STL_Pair클래스.cpp` | Pair     | 두 데이터를 하나의 객체로 관리            |
+| `5_STL_셋.cpp`       | Set      | Unique Key, 자동 정렬, 검색        |
+| `6_STL_멀티셋.cpp`     | Multiset | 중복 Key, 범위 검색                |
+| `7_STL_맵.cpp`       | Map      | Key-Value 데이터 관리             |
+| `8_STL_멀티맵.cpp`     | Multimap | 중복 Key를 허용하는 Key-Value 관리    |
+| `9_STL_스택.cpp`      | Stack    | LIFO 자료구조, Adapter Container |
 
 
 
-\---
+---
 
 
 
-\# 🧩 STL Container
+# 🧩 STL Container
 
 
 
@@ -94,21 +84,21 @@ STL
 
 └─ Utility
 
-&#x20;   └─ pair
+    └─ pair
 
 ```
 
 
 
-\---
+---
 
 
 
-\# 📦 01. Vector
+# 📦 01. Vector
 
 
 
-`std::vector`를 이용하여 \*\*크기를 동적으로 변경할 수 있는 배열 형태의 컨테이너\*\*를 학습했습니다.
+`std::vector`를 이용하여 **크기를 동적으로 변경할 수 있는 배열 형태의 컨테이너**를 학습했습니다.
 
 
 
@@ -118,11 +108,11 @@ vector<int> v;
 
 
 
-v.push\_back(10);
+v.push_back(10);
 
-v.push\_back(20);
+v.push_back(20);
 
-v.push\_back(30);
+v.push_back(30);
 
 ```
 
@@ -164,7 +154,7 @@ end()
 
 
 
-\## Iterator
+## Iterator
 
 
 
@@ -182,7 +172,7 @@ for (iter = v.begin(); iter != v.end(); iter++)
 
 {
 
-&#x20;   cout << \*iter << endl;
+    cout << *iter << endl;
 
 }
 
@@ -194,15 +184,15 @@ for (iter = v.begin(); iter != v.end(); iter++)
 
 
 
-\---
+---
 
 
 
-\# ↔️ 02. Deque
+# ↔️ 02. Deque
 
 
 
-`std::deque`를 이용하여 컨테이너의 \*\*앞과 뒤 양쪽에서 데이터를 추가하거나 제거하는 방법\*\*을 학습했습니다.
+`std::deque`를 이용하여 컨테이너의 **앞과 뒤 양쪽에서 데이터를 추가하거나 제거하는 방법**을 학습했습니다.
 
 
 
@@ -212,9 +202,9 @@ deque<int> dq;
 
 
 
-dq.push\_front(10);
+dq.push_front(10);
 
-dq.push\_back(20);
+dq.push_back(20);
 
 ```
 
@@ -262,15 +252,15 @@ Vector와 비슷한 사용법을 가지면서도 앞쪽 데이터의 삽입과 �
 
 
 
-\---
+---
 
 
 
-\# 🔗 03. List
+# 🔗 03. List
 
 
 
-`std::list`를 통해 \*\*노드 기반 연결 리스트 컨테이너\*\*의 기본적인 사용 방법을 학습했습니다.
+`std::list`를 통해 **노드 기반 연결 리스트 컨테이너**의 기본적인 사용 방법을 학습했습니다.
 
 
 
@@ -280,11 +270,11 @@ list<string> lt;
 
 
 
-lt.push\_back("a");
+lt.push_back("a");
 
-lt.push\_back("b");
+lt.push_back("b");
 
-lt.push\_front("c");
+lt.push_front("c");
 
 ```
 
@@ -342,15 +332,15 @@ lt.sort();
 
 
 
-\---
+---
 
 
 
-\# 🔗 04. Pair
+# 🔗 04. Pair
 
 
 
-`std::pair`를 이용하여 \*\*서로 다른 두 데이터를 하나의 객체로 묶어 관리하는 방법\*\*을 학습했습니다.
+`std::pair`를 이용하여 **서로 다른 두 데이터를 하나의 객체로 묶어 관리하는 방법**을 학습했습니다.
 
 
 
@@ -374,7 +364,7 @@ p.second = "Player";
 
 ```cpp
 
-pair<int, string> p = make\_pair(1, "Player");
+pair<int, string> p = make_pair(1, "Player");
 
 ```
 
@@ -400,15 +390,15 @@ Pair 객체를 `std::sort()`로 정렬하면서 Pair에 정의되어 있는 비�
 
 
 
-\---
+---
 
 
 
-\# 🌳 05. Set
+# 🌳 05. Set
 
 
 
-`std::set`을 통해 \*\*고유한 Key를 정렬된 상태로 관리하는 연관 컨테이너\*\*를 학습했습니다.
+`std::set`을 통해 **고유한 Key를 정렬된 상태로 관리하는 연관 컨테이너**를 학습했습니다.
 
 
 
@@ -432,15 +422,15 @@ Set의 주요 특징:
 
 
 
-\* Key 기반 데이터 관리
+* Key 기반 데이터 관리
 
-\* 동일 Key 중복 불가
+* 동일 Key 중복 불가
 
-\* 정렬 기준에 따라 데이터 관리
+* 정렬 기준에 따라 데이터 관리
 
-\* Iterator를 이용한 순회
+* Iterator를 이용한 순회
 
-\* `find()`를 이용한 검색
+* `find()`를 이용한 검색
 
 
 
@@ -454,7 +444,7 @@ if (iter != s.end())
 
 {
 
-&#x20;   cout << \*iter << endl;
+    cout << *iter << endl;
 
 }
 
@@ -462,7 +452,7 @@ if (iter != s.end())
 
 
 
-\## insert 결과
+## insert 결과
 
 
 
@@ -482,15 +472,15 @@ pair<set<int>::iterator, bool> result = s.insert(10);
 
 
 
-\---
+---
 
 
 
-\# 🌲 06. Multiset
+# 🌲 06. Multiset
 
 
 
-`std::multiset`은 Set과 유사하지만 \*\*동일한 Key를 여러 개 저장할 수 있는 컨테이너\*\*입니다.
+`std::multiset`은 Set과 유사하지만 **동일한 Key를 여러 개 저장할 수 있는 컨테이너**입니다.
 
 
 
@@ -522,7 +512,7 @@ cout << ms.count(11);
 
 
 
-\## Range Search
+## Range Search
 
 
 
@@ -548,9 +538,9 @@ equal\_range()
 
 ```cpp
 
-auto start = ms.lower\_bound(11);
+auto start = ms.lower_bound(11);
 
-auto end = ms.upper\_bound(11);
+auto end = ms.upper_bound(11);
 
 ```
 
@@ -562,7 +552,7 @@ auto end = ms.upper\_bound(11);
 
 ```cpp
 
-auto range = ms.equal\_range(11);
+auto range = ms.equal_range(11);
 
 
 
@@ -570,7 +560,7 @@ for (auto iter = range.first; iter != range.second; ++iter)
 
 {
 
-&#x20;   cout << \*iter << endl;
+    cout << *iter << endl;
 
 }
 
@@ -578,15 +568,15 @@ for (auto iter = range.first; iter != range.second; ++iter)
 
 
 
-\---
+---
 
 
 
-\# 🗺 07. Map
+# 🗺 07. Map
 
 
 
-`std::map`을 이용하여 \*\*Key와 Value를 하나의 Pair로 관리하는 자료구조\*\*를 학습했습니다.
+`std::map`을 이용하여 **Key와 Value를 하나의 Pair로 관리하는 자료구조**를 학습했습니다.
 
 
 
@@ -634,9 +624,9 @@ for (auto iter = m.begin(); iter != m.end(); ++iter)
 
 {
 
-&#x20;   cout << iter->first;
+    cout << iter->first;
 
-&#x20;   cout << iter->second;
+    cout << iter->second;
 
 }
 
@@ -644,7 +634,7 @@ for (auto iter = m.begin(); iter != m.end(); ++iter)
 
 
 
-\## operator\[]
+## operator\[]
 
 
 
@@ -654,11 +644,11 @@ Map에서는 `operator\[]`를 이용해 Key를 기반으로 데이터에 접근�
 
 ```cpp
 
-m\[11] = 111;
+m[11] = 111;
 
 
 
-m\[11] = 999;
+m[11] = 999;
 
 ```
 
@@ -668,15 +658,15 @@ m\[11] = 999;
 
 
 
-\---
+---
 
 
 
-\# 🗺 08. Multimap
+# 🗺 08. Multimap
 
 
 
-`std::multimap`은 Map과 동일하게 \*\*Key-Value 형태의 데이터를 저장하면서 동일한 Key의 중복을 허용하는 컨테이너\*\*입니다.
+`std::multimap`은 Map과 동일하게 **Key-Value 형태의 데이터를 저장하면서 동일한 Key의 중복을 허용하는 컨테이너**입니다.
 
 
 
@@ -726,19 +716,19 @@ equal\_range()
 
 for (
 
-&#x20;   auto iter = mm.lower\_bound(40);
+    auto iter = mm.lower_bound(40);
 
-&#x20;   iter != mm.upper\_bound(40);
+    iter != mm.upper_bound(40);
 
-&#x20;   ++iter
+    ++iter
 
 )
 
 {
 
-&#x20;   cout << iter->first << " : "
+    cout << iter->first << " : "
 
-&#x20;        << iter->second << endl;
+         << iter->second << endl;
 
 }
 
@@ -746,49 +736,49 @@ for (
 
 
 
-\---
+---
 
 
 
-\# 📚 09. Stack
+# 📚 09. Stack
 
 
 
-`std::stack`을 이용하여 \*\*LIFO(Last In, First Out)\*\* 방식의 자료구조를 학습했습니다.
+`std::stack`을 이용하여 **LIFO(Last In, First Out)** 방식의 자료구조를 학습했습니다.
 
 
 
 ```text
 
-&#x20;      POP
+       POP
 
-&#x20;       ↑
+        ↑
 
-&#x20;   ┌───────┐
+    ┌───────┐
 
-&#x20;   │   50  │ ← TOP
+    │   50  │ ← TOP
 
-&#x20;   ├───────┤
+    ├───────┤
 
-&#x20;   │   40  │
+    │   40  │
 
-&#x20;   ├───────┤
+    ├───────┤
 
-&#x20;   │   30  │
+    │   30  │
 
-&#x20;   ├───────┤
+    ├───────┤
 
-&#x20;   │   20  │
+    │   20  │
 
-&#x20;   ├───────┤
+    ├───────┤
 
-&#x20;   │   10  │
+    │   10  │
 
-&#x20;   └───────┘
+    └───────┘
 
-&#x20;       ↑
+        ↑
 
-&#x20;      PUSH
+       PUSH
 
 ```
 
@@ -824,15 +814,15 @@ st.empty();
 
 
 
-Stack은 직접 데이터를 저장하는 독립적인 컨테이너라기보다 다른 컨테이너를 기반으로 제한된 인터페이스를 제공하는 \*\*Container Adapter\*\*라는 점도 학습했습니다.
+Stack은 직접 데이터를 저장하는 독립적인 컨테이너라기보다 다른 컨테이너를 기반으로 제한된 인터페이스를 제공하는 **Container Adapter**라는 점도 학습했습니다.
 
 
 
-\---
+---
 
 
 
-\## 🧪 Stack 활용 - 괄호 검사
+## 🧪 Stack 활용 - 괄호 검사
 
 
 
@@ -864,69 +854,60 @@ Stack의 LIFO 특성을 활용하여 입력된 괄호의 짝이 올바른지 검
 
 입력
 
-&#x20;↓
+ ↓
 
 여는 괄호?
 
-&#x20;├─ YES → push()
+ ├─ YES → push()
 
-&#x20;│
+ │
 
-&#x20;└─ NO
+ └─ NO
 
-&#x20;    ↓
+     ↓
 
-&#x20;  top()과 짝 비교
+   top()과 짝 비교
 
-&#x20;    │
+     │
 
-&#x20;    ├─ 일치 → pop()
+     ├─ 일치 → pop()
 
-&#x20;    └─ 불일치 → Error
+     └─ 불일치 → Error
 
 ```
 
 
 
-이를 통해 단순히 Stack의 멤버 함수를 사용하는 것을 넘어 \*\*자료구조의 특성을 문제 해결에 활용하는 기본적인 방법\*\*을 실습했습니다.
+이를 통해 단순히 Stack의 멤버 함수를 사용하는 것을 넘어 **자료구조의 특성을 문제 해결에 활용하는 기본적인 방법**을 실습했습니다.
 
 
 
-\---
+---
 
 
 
-\# ⚖️ Container 비교
+# ⚖️ Container 비교
 
 
 
 | Container  | 구조/분류       |    중복 | 주요 특징        |
-
 | ---------- | ----------- | ----: | ------------ |
-
 | `vector`   | Sequence    |     O | 동적 배열        |
-
 | `deque`    | Sequence    |     O | 앞/뒤 삽입 및 삭제  |
-
 | `list`     | Sequence    |     O | 노드 기반 연결 리스트 |
-
 | `set`      | Associative |     X | Unique Key   |
-
 | `multiset` | Associative |     O | 중복 Key       |
-
 | `map`      | Associative | Key X | Key-Value    |
-
 | `multimap` | Associative | Key O | 중복 Key-Value |
-
 | `stack`    | Adapter     |     O | LIFO         |
 
 
 
-\---
+---
 
 
 
-\# 🧠 학습 흐름
+# 🧠 학습 흐름
 
 
 
@@ -996,19 +977,19 @@ C++ STL
 
 └─ Container Adapter
 
-&#x20;   └─ stack
+    └─ stack
 
-&#x20;        └─ LIFO
+         └─ LIFO
 
 ```
 
 
 
-\---
+---
 
 
 
-\# 📁 File Structure
+# 📁 File Structure
 
 
 
@@ -1038,35 +1019,35 @@ CPP(STL)/
 
 
 
-\---
+---
 
 
 
-\# 🛠 Development Environment
+# 🛠 Development Environment
 
 
 
-\* \*\*Language\*\* : C++
+* **Language** : C++
 
-\* \*\*IDE\*\* : Visual Studio
+* **IDE** : Visual Studio
 
-\* \*\*Platform\*\* : Windows
+* **Platform** : Windows
 
-\* \*\*Library\*\* : C++ Standard Template Library (STL)
+* **Library** : C++ Standard Template Library (STL)
 
-\* \*\*Type\*\* : Console Application
-
-
-
-\---
+* **Type** : Console Application
 
 
 
-\# 🎯 학습 목표
+---
 
 
 
-C++ 표준 라이브러리에서 제공하는 주요 STL 컨테이너의 \*\*데이터 저장 방식과 사용 방법의 차이를 이해하고, 상황에 따라 적절한 자료구조를 선택하기 위한 기초를 학습하는 것\*\*을 목표로 했습니다.
+# 🎯 학습 목표
+
+
+
+C++ 표준 라이브러리에서 제공하는 주요 STL 컨테이너의 **데이터 저장 방식과 사용 방법의 차이를 이해하고, 상황에 따라 적절한 자료구조를 선택하기 위한 기초를 학습하는 것**을 목표로 했습니다.
 
 
 
@@ -1074,29 +1055,29 @@ C++ 표준 라이브러리에서 제공하는 주요 STL 컨테이너의 \*\*데
 
 
 
-\* STL Container의 기본 구조
+* STL Container의 기본 구조
 
-\* Iterator를 이용한 데이터 순회
+* Iterator를 이용한 데이터 순회
 
-\* Sequence Container의 특징
+* Sequence Container의 특징
 
-\* Associative Container의 특징
+* Associative Container의 특징
 
-\* Key와 Value를 이용한 데이터 관리
+* Key와 Value를 이용한 데이터 관리
 
-\* Unique Key와 Duplicate Key의 차이
+* Unique Key와 Duplicate Key의 차이
 
-\* `pair`를 이용한 데이터 조합
+* `pair`를 이용한 데이터 조합
 
-\* `lower\_bound()` / `upper\_bound()` / `equal\_range()`를 이용한 범위 탐색
+* `lower\_bound()` / `upper\_bound()` / `equal\_range()`를 이용한 범위 탐색
 
-\* Stack의 LIFO 구조
+* Stack의 LIFO 구조
 
-\* 자료구조를 이용한 간단한 문제 해결
+* 자료구조를 이용한 간단한 문제 해결
 
 
 
-이를 통해 C++에서 데이터를 단순 배열로만 관리하는 것을 넘어 \*\*데이터의 특성과 사용 목적에 맞는 STL 자료구조를 선택하고 활용하는 기본적인 방법\*\*을 학습했습니다.
+이를 통해 C++에서 데이터를 단순 배열로만 관리하는 것을 넘어 **데이터의 특성과 사용 목적에 맞는 STL 자료구조를 선택하고 활용하는 기본적인 방법**을 학습했습니다.
 
 ## 소스 찾아보기
 

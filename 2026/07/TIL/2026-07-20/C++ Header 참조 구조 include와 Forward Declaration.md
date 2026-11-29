@@ -32,14 +32,26 @@ Unreal `UObject`/`AActor`는 이 "값 Member Complete Type" 예시에 해당하�
 
 ## 코드 예시
 
+아래는 Unreal 모듈 안의 헤더와 소스 발췌다. `AWeapon`의 참조 멤버를 선언할 때는 전방 선언으로 충분하고, `Fire()`를 호출하는 소스에서는 해당 멤버가 선언된 `Weapon.h`가 필요하다.
+
 ```cpp
-// Character.h — Forward Declaration만으로 충분
+// MyCharacter.h — AWeapon 선언에는 전방 선언으로 충분
+#pragma once
+
+#include "CoreMinimal.h"
+#include "GameFramework/Character.h"
+#include "MyCharacter.generated.h"
+
 class AWeapon;
 
 UCLASS()
 class AMyCharacter : public ACharacter
 {
     GENERATED_BODY()
+
+public:
+    void FireWeapon();
+
 private:
     UPROPERTY()
     TObjectPtr<AWeapon> CurrentWeapon;
@@ -47,7 +59,8 @@ private:
 ```
 
 ```cpp
-// Character.cpp — 실제 API를 호출하는 지점에서 Include
+// MyCharacter.cpp — 실제 API를 호출하는 지점에서 Include
+#include "MyCharacter.h"
 #include "Weapon.h"
 
 void AMyCharacter::FireWeapon()
@@ -69,10 +82,12 @@ class AMyCharacter : public ABaseCharacter { };
 ## 언제 사용하는가
 
 ### Forward Declaration으로 충분한 경우
-`Type*`, `Type&` Member 선언, 함수 Signature에서 타입 이름만 필요한 경우. 실제 Member Function을 호출하는 지점(`.cpp`)에서는 그때 가서 Include한다.
+`Type*`, `Type&` Member 선언, 함수 Signature에서 타입 이름만 필요한 경우. 실제 Member Function을 호출하는 지점에서는 타입 정의가 보여야 한다. 보통 호출을 구현하는 `.cpp`에서 해당 헤더를 직접 포함한다.
 
-### #include가 필요한 경우
+### 완전 타입이 필요한 경우
 값 Member(`Type Value;`), 상속(Base Class), 그리고 Member Access(`Ptr->Function()`)를 실제로 호출하는 지점. `Ptr->Fire()`를 컴파일하려면 Compiler가 `AWeapon`에 `Fire()`가 있는지, Signature와 접근 권한이 무엇인지 알아야 하므로 Complete Definition이 필요하다.
+
+완전 타입의 정의는 사용 지점에서 보이면 된다. 직접 include는 필요한 정의를 간접 include에 의존하지 않고 가져오는 소스 구성 관례다.
 
 ### Circular Include를 완화하는 경우
 서로 Pointer 관계만 필요하다면 양쪽에서 Forward Declaration을 사용해 순환 참조를 약하게 만들 수 있다. 단, 두 클래스가 서로의 구현 세부까지 Header에서 필요로 한다면 "Forward Declaration으로 Compile만 통과시키는" 임시방편보다 책임 경계 자체를 재검토해야 한다.
@@ -81,11 +96,11 @@ class AMyCharacter : public ABaseCharacter { };
 
 | 사용 형태 | Forward Declaration만으로 충분? |
 |---|---|
-| `Type*`, `Type&` | O (실제 Member 사용 시점엔 Include 필요) |
-| 일반 C++ 값 Member(`Type Value;`) | X, Header에서 Include 필요 |
-| Base Class(상속) | X, Header에서 Include 필요 |
+| `Type*`, `Type&` | O (멤버 접근 시점에는 완전한 정의 필요) |
+| 일반 C++ 값 Member(`Type Value;`) | X, 선언 지점에서 완전한 정의 필요 |
+| Base Class(상속) | X, 선언 지점에서 완전한 정의 필요 |
 | `TObjectPtr<AUObjectType>` | 보통 O, `.cpp`에서 실제 API 사용 시 Include |
-| `Ptr->Function()` 호출부 | X, 그 지점에서 Include 필요 |
+| `Ptr->Function()` 호출부 | X, 호출 지점에서 완전한 정의 필요 |
 
 ## 헷갈리기 쉬운 부분
 
@@ -96,7 +111,7 @@ class AMyCharacter : public ABaseCharacter { };
 
 ## 정리
 
-Forward Declaration은 타입의 이름만 알려줄 뿐 Complete Definition을 제공하지 않으며, 값 Member·상속·실제 Member Access 지점에서는 반드시 `#include`가 필요하다. UObject Pointer Property는 Header에서 Forward Declaration, `.cpp`의 실제 API 호출 지점에서 Include하는 패턴이 Unreal에서 자연스럽다.
+Forward Declaration은 타입의 이름만 알려줄 뿐 Complete Definition을 제공하지 않으며, 값 멤버 선언, 상속, 멤버 접근 지점에서는 타입의 완전한 정의가 보여야 한다. 직접 `#include`는 그 정의를 가져오고 의존성을 명확히 하는 일반적인 방법이다. UObject Pointer Property는 Header에서 Forward Declaration, `.cpp`의 실제 API 호출 지점에서 Include하는 패턴이 Unreal에서 자연스럽다.
 
 ## 관련 문서
 

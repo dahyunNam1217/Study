@@ -16,7 +16,7 @@ Scope, Lifetime, Storage Duration, Linkage, Access Control을 모두 "접근 가
 | Linkage | 다른 Scope/Translation Unit의 선언이 같은 Entity를 가리킬 수 있는가? |
 | Access Control | 이 코드가 Class Member에 접근할 권한이 있는가? |
 
-Scope와 Lifetime은 종종 같이 끝나는 것처럼 보이지만(Block 종료 시 Local Variable 소멸) 항상 같지는 않다. `static` 변수는 이름의 Scope가 Block 안이어도 Object Lifetime은 프로그램 종료까지 유지된다. 반대로 Pointer/Reference 이름이 남아 있어도 대상 Lifetime이 이미 끝난 Dangling 상태일 수 있다.
+Scope와 Lifetime은 종종 같이 끝나는 것처럼 보이지만(Block 종료 시 Local Variable 소멸) 항상 같지는 않다. 블록 지역 `static`의 이름은 블록 범위에 있다. 저장 기간은 프로그램 전체지만, 동적 초기화는 선언에 처음 도달할 때 이루어지고 초기화된 객체는 정상 종료 때 소멸한다. 반대로 Pointer/Reference 이름이 남아 있어도 대상 Lifetime이 이미 끝난 Dangling 상태일 수 있다.
 
 Linkage는 Scope와 별개다. Namespace Scope에 있는 `static` 변수는 Internal Linkage를 가져 다른 Translation Unit에서 같은 Entity로 참조할 수 없다. "Global Variable = 어디서든 접근 가능"이라는 설명은 Scope/Linkage를 생략한 과도한 단순화다.
 

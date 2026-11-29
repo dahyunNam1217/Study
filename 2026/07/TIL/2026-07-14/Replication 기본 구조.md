@@ -41,6 +41,12 @@ Client가 Local Copy를 임의로 바꾸더라도 Server Truth를 변경하지 �
 > Epic Games - Replicate Actor Properties  
 > https://dev.epicgames.com/documentation/en-us/unreal-engine/replicate-actor-properties-in-unreal-engine
 
+## 복제에 필요한 세 가지
+
+1. Actor를 복제 대상으로 설정한다. Component의 상태를 보내려면 Component 복제도 설정한다.
+2. 속성에 `Replicated` 또는 `ReplicatedUsing`을 지정한다.
+3. 아래 C++ 발췌처럼 `GetLifetimeReplicatedProps`에서 `Super`를 호출하고 복제 속성과 조건을 등록한다.
+
 ## Actor 자체가 Replicate되어야 한다
 
 ```cpp
@@ -172,20 +178,7 @@ void OnRep_CurrentHP(
     float OldHP);
 ```
 
-Epic C++ Property Replication 문서에서 RepNotify는 **Property가 Client에 Replicate됐을 때 Client에서 호출되는 함수**로 설명된다.
-
-```cpp
-void AMyActor::OnRep_CurrentHP(
-    float OldHP)
-{
-    HandleHealthChanged(
-        OldHP,
-        CurrentHP
-    );
-}
-```
-
-`OldHP` Parameter를 사용하면 Client가 이전 Replicated Value와 새 값을 비교할 수 있다.
+클라이언트가 복제 속성을 수신하면 등록한 통지 정책에 따라 `OnRep`가 호출된다. `REPNOTIFY_OnChanged`는 수신 값이 로컬 값과 달라졌을 때 알리고, `REPNOTIFY_Always`는 값이 같아도 실제로 수신할 때마다 알린다. 두 정책은 `DOREPLIFETIME_CONDITION_NOTIFY`로 지정할 수 있다. `Always`는 서버가 매 틱 값을 보낸다는 뜻이 아니다. 전송 자체는 변경 감지, 복제 조건, Actor relevancy 등에 따른다. 이전 값을 인자로 받으면 새 값과 비교할 수 있다.
 
 ## Server와 Client의 동일 후속 처리를 분리한다
 
@@ -303,29 +296,11 @@ RPC는 **요청/Event**, Replication은 **결과 State**를 담당한다.
 
 이 조합이 Client-Server Gameplay의 기본 흐름이다.
 
-## Forward Declaration 오류와 Replication 개념을 분리한다
+## 복제 헤더와 선언 오류
 
-기존 문서의 `FLifetimeProperty` Forward Declaration / C4099 설명은 Replication 자체의 핵심 개념이 아니다.
+`FLifetimeProperty`의 선언에서 C4099가 발생하면 진단에 나온 `class`·`struct` 표기가 실제 선언과 일치하는지 먼저 본다. 이런 선언 문제는 복제 동작과 구분해 [빌드 오류를 읽는 방법](../2026-07-17/C++%20컴파일%20오류를%20읽는%20방법.md)으로 진단한다.
 
-따라서 이 문서에서는 제거하고:
-
-```text
-C4099
-→ Debugging / Build Error TIL
-
-Replication
-→ Network State Synchronization TIL
-```
-
-로 분리한다.
-
-필요한 Header는 실제 사용하는 Network Macro/API에 맞춰:
-
-```cpp
-#include "Net/UnrealNetwork.h"
-```
-
-를 포함한다.
+`DOREPLIFETIME` 계열 매크로를 사용하는 소스에는 `Net/UnrealNetwork.h`를 포함한다.
 
 ## 정리
 
@@ -339,3 +314,14 @@ Replication
 - `COND_OwnerOnly` 적용 전/후 Client별 수신 비교
 - Server 변경 시 Shared Handler와 Client OnRep 호출 로그 비교
 - Actor Relevancy가 Property Replication 범위에 미치는 영향 확인
+
+## 관련 문서
+
+- [Client-Server Architecture](Client-Server%20Architecture와%20서버%20권한.md)
+- [RPC: Server / Client / NetMulticast](RPC%20Server%20Client%20NetMulticast.md)
+- [Gameplay State와 UI Synchronization](../../../08/TIL/2026-08-21/Gameplay%20State와%20UI%20Synchronization.md)
+
+## 참고 자료
+
+- [Epic Games - Replicate Actor Properties](https://dev.epicgames.com/documentation/en-us/unreal-engine/replicate-actor-properties-in-unreal-engine)
+- [Epic Games - FRepLayout](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/FRepLayout)

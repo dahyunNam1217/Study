@@ -8,7 +8,7 @@
 
 - **Class(클래스)**: 객체가 어떤 설계도를 따르는지에 대한 메타 정보. `StaticClass()`가 반환하는 것이 바로 이 정보(`UClass`)다.
 - **Instance(인스턴스)**: `SpawnActor`/`NewObject`로 실제 메모리에 생성된 객체.
-- `TSubclassOf<T>`는 "T 또는 T의 파생 클래스 중 어떤 것인가"를 저장하는 Class Reference다. `UClass*`와 달리 컴파일 타임 타입 체크가 있어, `AWeapon`과 무관한 클래스를 대입하면 컴파일 에러가 나고, 에디터 드롭다운도 해당 파생 클래스만 표시한다.
+- `TSubclassOf<T>`는 `T` 또는 파생 클래스의 Class Reference다. 호환되지 않는 `TSubclassOf<U>` 변환은 컴파일 단계에서 걸리고, 원시 `UClass*`의 실제 상속 관계는 런타임에 검사해 호환되지 않으면 유효한 클래스 값으로 사용할 수 없다. 에디터에서는 해당 파생 클래스가 선택 후보다.
 - `TObjectPtr<T>`(또는 `T*`)는 이미 존재하는 구체적인 객체를 가리키는 Object Reference다.
 - 판단 기준: 이 변수가 "나중에 인스턴스를 새로 생성하기 위한 설계도"인가(TSubclassOf), 아니면 "이미 존재하는 특정 객체를 계속 참조"하는가(TObjectPtr).
 
@@ -35,7 +35,7 @@ CurrentWeapon = NewWeapon;
 
 - 언제 `TSubclassOf`? "어떤 종류를 쓸 것인가"를 저장하고, 그 정보로 나중에 인스턴스를 생성해야 할 때(예: `GameMode`의 `DefaultPawnClass`).
 - 언제 `TObjectPtr`? 이미 생성된 특정 객체(현재 들고 있는 무기, 부착된 Component 등)를 계속 참조해야 할 때.
-- `TSubclassOf`와 `UClass*`의 차이? 둘 다 클래스 정보를 담지만, `UClass*`는 타입 체크 없이 아무 클래스나 대입할 수 있고 에디터 드롭다운도 필터링되지 않는다. `TSubclassOf<AWeapon>`은 `AWeapon` 파생 클래스만 대입 가능하도록 컴파일 타임에 제한한다.
+- `TSubclassOf`와 `UClass*`의 차이? 범용 `UClass*`에는 `AWeapon` 계열이라는 제약이 없다. `TSubclassOf<AWeapon>`은 래퍼 간 타입 변환에 컴파일 시점 제약을 두고, 범용 `UClass*`로부터 받은 클래스는 런타임에 호환성을 검사한다. 에디터 선택 목록도 `AWeapon`과 그 파생 클래스로 제한된다.
 - 주의: "장검 클래스"를 저장할 자리에 `AWeapon*`(인스턴스 포인터)을 써서 특정 인스턴스 하나만 가리키게 되거나, 반대로 "지금 들고 있는 무기"를 `TSubclassOf`로 저장해서 실제 상태(내구도 등)에 접근할 방법이 없어지는 것.
 
 ## 정리

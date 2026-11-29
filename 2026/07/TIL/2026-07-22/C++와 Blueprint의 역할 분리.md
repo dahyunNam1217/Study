@@ -42,6 +42,8 @@ Designer-facing Defaults
 
 여러 Class에서 공통으로 사용하거나, 잘못된 호출을 제한해야 하거나, Network Rule과 연결되는 기능은 C++ API로 소유하는 편이 명확하다.
 
+아래 가드는 서버에서 생성한 복제 Actor를 전제로 한다. `HasAuthority()`는 Actor의 로컬 역할을 검사하므로 클라이언트가 직접 만든 비복제 Actor에서도 참일 수 있다.
+
 예:
 
 ```cpp

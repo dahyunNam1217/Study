@@ -192,7 +192,7 @@ Native Constructor Default
 
 ## Placed Instance Override는 또 별도다
 
-Level에 배치한 Actor Instance에서:
+앞의 `EditDefaultsOnly` 선언은 인스턴스 Details에서 편집할 수 없다. 아래는 같은 속성을 `EditAnywhere`로 선언한 별도 예로, Level에 배치한 Actor Instance에서:
 
 ```text
 Details

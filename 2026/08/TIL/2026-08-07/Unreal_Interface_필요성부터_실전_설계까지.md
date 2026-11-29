@@ -162,12 +162,12 @@ MyDoor->Interact_Implementation(this);
 
 | 구분 | 순수 가상 함수 (`= 0`) | BlueprintNativeEvent |
 |---|---|---|
-| 구현 강제 여부 | 반드시 구현해야 함 (안 하면 컴파일 에러) | 구현하지 않으면 빈 기본 동작(또는 별도 지정 가능) |
+| 구현 강제 여부 | 구체 파생 클래스에서 최종 재정의가 필요 | 구현하지 않으면 빈 기본 동작(또는 별도 지정 가능) |
 | Blueprint 구현 가능 여부 | 불가능 | 가능 |
 | 호출 방식 | 일반 가상 함수처럼 C++에서 직접 호출 가능 | C++/Blueprint Override를 모두 포함하려면 `Execute_` Wrapper 사용 |
-| 기본 구현 제공 | 불가능 (`= 0`은 정의 없음) | C++에서 기본 `_Implementation` 제공 가능 |
+| 기본 구현 제공 | 별도의 클래스 외부 정의는 가능하며 순수 가상 상태는 유지 | C++에서 기본 `_Implementation` 제공 가능 |
 
-- 순수 가상 함수는 **"반드시 C++로만 구현되고, 빠뜨리면 컴파일이 실패해야 하는" 강한 계약**이 필요할 때 적합하다.
+- 순수 가상 함수는 **"구체 C++ 인스턴스를 만들기 전에 구현을 요구하는" 강한 계약**이 필요할 때 적합하다.
 - `BlueprintNativeEvent`는 **"Blueprint에서도 구현 가능해야 하고, 기본 동작이 있어도 되는" 유연한 계약**이 필요할 때 적합하다.
 
 ## Interface와 상속의 차이
@@ -198,6 +198,8 @@ Unreal은 Blueprint 에디터만으로도 인터페이스(Blueprint Interface �
 - 이 전환 작업의 구체적인 절차(에디터에서 Blueprint Interface를 C++로 마이그레이션하는 정확한 방법)는 아직 실제로 수행해본 적이 없어 세부 단계까지는 확인하지 못했다.
 
 ## Interface 기반 Save/Load Actor 설계
+
+아래 코드는 Interface를 찾고 상태 이벤트를 전달하는 발췌다. 저장 데이터를 직렬화하고 Persistent ID에 매핑해 슬롯에 기록한 뒤 복원하는 과정은 별도다.
 
 `UPROPERTY와 Property System`에서 다룬 `SaveGame` 지정자와 Interface를 결합하면, "저장 가능한 모든 종류의 Actor"를 상속 관계와 무관하게 다룰 수 있는 설계가 가능하다.
 

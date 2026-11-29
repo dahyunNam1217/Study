@@ -149,6 +149,8 @@ void ACollectibleBase::BeginPlay()
 }
 ```
 
+이 발췌는 `BeginPlay()` 전에 저장 데이터가 준비된 경우다. 비동기 로드가 늦게 끝날 수 있다면 완료 콜백에서 같은 복원 절차를 다시 적용한다.
+
 SaveGame을 참조하는 판단은 Editor Construction 단계가 아니라 Runtime 초기화 흐름에서 처리한다.
 
 ---

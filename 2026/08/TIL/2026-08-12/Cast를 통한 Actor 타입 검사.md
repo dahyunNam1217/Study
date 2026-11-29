@@ -37,10 +37,13 @@ AMyCharacter* Character = static_cast<AMyCharacter*>(OtherActor); // 실제로 A
 AMyCharacter* Character = Cast<AMyCharacter>(OtherActor);
 if (Character)
 {
+    // 이 발췌는 AMyCharacter가 TakeDamage(float)를 별도로 정의한 경우다.
     Character->TakeDamage(10.0f);
 }
 // Character가 nullptr이면(다른 타입이었다면) 이 블록은 그냥 건너뛰어짐
 ```
+
+위의 한 인자 호출은 `AMyCharacter`에 별도 `TakeDamage(float)` 오버로드가 있을 때의 발췌다. 기본 `AActor::TakeDamage`는 `float DamageAmount`, `const FDamageEvent& DamageEvent`, `AController* EventInstigator`, `AActor* DamageCauser`를 받는다.
 
 - `Pointer와 Reference`에서 다룬 "값이 없을 수도 있는 상황"이 `Cast` 실패 시 그대로 나타난다. 이 nullptr 체크를 생략하면 `Character->TakeDamage()`가 nullptr 역참조로 이어져 크래시가 발생한다.
 

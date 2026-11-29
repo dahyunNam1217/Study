@@ -138,6 +138,8 @@ OnComponentDeactivated
 
 기간만 Event를 듣는 구조도 가능하다.
 
+`OnRegister`와 `OnUnregister`는 등록 수명에 맞춰 재정의하는 가상 함수다. `OnComponentActivated`와 `OnComponentDeactivated`는 활성 상태 변화를 구독하는 Delegate다. 구독 범위에 맞춰 해제 지점을 정한다.
+
 핵심:
 
 ```text
@@ -386,6 +388,6 @@ Callback 로그
 
 ## 추가로 확인할 내용
 
-* \[ ] Actor / Component / Widget별 실제 Bind/Unbind 로그 비교
-* \[ ] Host 재접속 테스트에서 Binding 수가 증가하는지 확인
-* \[ ] Widget Remove/Add 반복 시 Callback이 중복되는지 확인
+* [ ] Actor / Component / Widget별 실제 Bind/Unbind 로그 비교
+* [ ] Host 재접속 테스트에서 Binding 수가 증가하는지 확인
+* [ ] Widget Remove/Add 반복 시 Callback이 중복되는지 확인

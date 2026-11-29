@@ -20,6 +20,7 @@ Locomotion은 캐릭터의 기본 이동 애니메이션을 관리하는 영역�
 ## 간단한 예시
 
 ```cpp
+// Character와 CharacterMovement가 유효한 상황의 발췌
 Speed = Character->GetVelocity().Size2D();
 bIsInAir = Character->GetCharacterMovement()->IsFalling();
 ```

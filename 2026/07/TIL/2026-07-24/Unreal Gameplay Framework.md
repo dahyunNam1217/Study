@@ -15,7 +15,7 @@
 
 | 클래스 | 서버 | 클라이언트 | 복제 | 수명 | 책임 |
 |---|---|---|---|---|---|
-| `UGameInstance` | O | O | **안 됨** | 프로세스 | 맵을 넘어 유지되는 로컬 문맥 |
+| `UGameInstance` | O | O | **안 됨** | GameInstance 생성~Shutdown | 맵을 넘어 유지되는 로컬 문맥 |
 | `AGameModeBase` | O | X | 대상 아님 | World·경기 | 서버 규칙, 기본 클래스 선택 |
 | `AGameStateBase` | O | O | O | World·경기 | 모두가 알아야 하는 경기 상태 |
 | `APlayerController` | 모든 플레이어 것 | **자기 것만** | Ownership 중심 | 플레이어 연결 | 사람의 입력, 소유 클라이언트 제어 |
@@ -52,10 +52,12 @@
 
 이 기준은 이후 Don't Melt의 클래스 구조를 정할 때 그대로 썼다. 규칙 판정은 GameMode, 공개 상태는 GameState, 개인 상태는 PlayerState(소유자에게만 복제)에 두었다.
 
+일반적으로 `APlayerState`는 다른 클라이언트에도 복제된다. 특정 값만 소유자에게 보낸다는 설명은 필드별 복제 조건과 소유 연결이 확인된 경우에 해당한다.
+
 ## 정리
 
 - Gameplay Framework는 책임뿐 아니라 존재 범위, 복제, 수명을 함께 봐야 한다.
-- GameInstance는 서버와 클라이언트마다 따로 있고 복제되지 않는다.
+- GameInstance는 서버와 클라이언트마다 따로 있고 복제되지 않는다. 같은 프로세스의 여러 PIE 인스턴스도 각자 생성·종료될 수 있다.
 - GameMode는 서버 규칙, GameState는 모두가 알아야 하는 경기 상태다.
 - PlayerController는 사람, AIController는 AI의 Controller다.
 

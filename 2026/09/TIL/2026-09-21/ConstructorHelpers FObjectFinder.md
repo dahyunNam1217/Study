@@ -19,7 +19,7 @@
 ## 코드 예시
 
 ```cpp
-// UObject를 상속한 클래스의 생성자 안에서 사용하는 형태
+// UObject를 상속한 클래스의 생성자 안에서 사용하는 발췌. MeshComponent는 이미 생성되어 있어야 한다
 static ConstructorHelpers::FObjectFinder<UStaticMesh> MeshRef(
     TEXT("/Engine/BasicShapes/Cube.Cube"));
 if (MeshRef.Succeeded())

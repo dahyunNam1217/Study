@@ -28,7 +28,7 @@ C++ 함수가 2초간 멈춰있다가 같은 Stack Frame에서 이어지는 것�
 // C++ Timer는 Handle로 상태를 제어할 수 있다는 점이 Blueprint Delay와 다르다
 GetWorldTimerManager().SetTimer(CooldownHandle, this, &AWeapon::OnCooldownEnd, 3.0f, false);
 
-// 취소, 남은 시간 조회, 재시작이 모두 Handle 기준으로 가능
+// 별도 이벤트에서 취소할 때 호출. 등록 직후 바로 호출하면 콜백은 실행되지 않는다
 GetWorldTimerManager().ClearTimer(CooldownHandle);
 ```
 
