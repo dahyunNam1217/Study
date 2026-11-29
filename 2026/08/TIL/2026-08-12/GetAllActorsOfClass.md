@@ -2,7 +2,7 @@
 
 ## 공부하게 된 이유
 
-"필요한 Actor가 있으면 그때마다 `GetAllActorsOfClass`로 찾으면 된다"고 생각했다가, 이 함수가 World 전체를 순회하는 Global Query라서 호출 빈도에 따라 비용이 크게 달라진다는 것을 확인했다.
+필요한 Actor를 그때마다 `GetAllActorsOfClass`로 찾는 패턴에서 호출 빈도에 따른 비용을 고려하게 됐다.
 
 ## 개념과 원리
 
@@ -11,7 +11,7 @@ TArray<AActor*> FoundActors;
 UGameplayStatics::GetAllActorsOfClass(GetWorld(), AMyCharacter::StaticClass(), FoundActors);
 ```
 
-지정한 World에서 특정 Class(또는 그 파생 Class)에 해당하는 Actor를 전부 찾아 Output Array에 채운다. Epic 공식 문서도 Actor가 많으면 느릴 수 있다고 명시한다. 핵심은 "Actor를 찾는다"가 아니라 World 전체를 매번 순회하는 비용이 있다는 것이다.
+지정한 World에서 특정 Class 또는 파생 Class의 Actor를 찾아 Output Array에 채운다. 대상 수가 많으면 비용이 커질 수 있고, 내부 탐색 범위는 엔진 구현과 조건에 따라 달라진다.
 
 ## 코드 예시
 
@@ -21,7 +21,19 @@ UGameplayStatics::GetAllActorsOfClass(GetWorld(), AMyCharacter::StaticClass(), F
 void AMyGameMode::BeginPlay()
 {
     Super::BeginPlay();
-    UGameplayStatics::GetAllActorsOfClass(GetWorld(), ASpawnPoint::StaticClass(), CachedSpawnPoints);
+    TArray<AActor*> FoundSpawnActors;
+    UGameplayStatics::GetAllActorsOfClass(
+        GetWorld(), ASpawnPoint::StaticClass(), FoundSpawnActors);
+
+    CachedSpawnPoints.Reset();
+    for (AActor* Actor : FoundSpawnActors)
+    {
+        ASpawnPoint* SpawnPoint = Cast<ASpawnPoint>(Actor);
+        if (IsValid(SpawnPoint))
+        {
+            CachedSpawnPoints.Add(SpawnPoint);
+        }
+    }
 }
 ```
 
@@ -53,6 +65,8 @@ UPROPERTY()
 TArray<TObjectPtr<ASpawnPoint>> CachedSpawnPoints;
 ```
 
+검색 결과는 임시 `TArray<AActor*> FoundSpawnActors`로 받고, `Cast<ASpawnPoint>`와 `IsValid()`를 통과한 항목만 멤버 `CachedSpawnPoints`에 넣는다. 검색을 다시 실행할 때는 캐시를 비운 뒤 채운다.
+
 단, Actor가 Runtime에 Destroy될 수 있다면 Strong Reference가 맞는지, Weak Reference가 더 적절한지(`Pointer와 Reference` 참고)를 함께 판단해야 한다.
 
 ### Registry로 바꾸는 경우
@@ -77,7 +91,7 @@ Global Search 없이 등록된 대상만 관리하며, 추가/삭제 시점이 �
 | 지금 World의 특정 Interface 구현 Actor를 한 번 조회 | `GetAllActorsWithInterface` |
 | 같은 목록을 계속 사용해야 하는가? | Cache / Registry |
 
-`GetAllActorsOfClass`와 `GetAllActorsWithInterface`는 판별 기준(Class vs Capability)만 다를 뿐, 둘 다 동일하게 World 전체를 순회하는 비용을 가진다.
+Class 검색과 Interface 검색은 필터 기준과 내부 탐색 경로가 다를 수 있다. 같은 비용이라고 가정하지 않고 반복 호출 경로는 프로파일링으로 확인한다.
 
 ## 주의할 점
 
@@ -87,7 +101,7 @@ Global Search 없이 등록된 대상만 관리하며, 추가/삭제 시점이 �
 
 ## 정리
 
-`GetAllActorsOfClass`는 World 전체를 순회하는 Global Query이며, 초기화나 드문 이벤트처럼 호출 빈도가 낮을 때는 적합하지만 반복 호출이 필요하다면 Cache, Registry, Event 구조로 바꾸는 것을 먼저 검토해야 한다. 선택 기준은 API 이름이 아니라 검색 범위 × 호출 빈도 × 데이터 변화 빈도다.
+`GetAllActorsOfClass`는 World 범위의 검색 API이며, 초기화나 드문 이벤트처럼 호출 빈도가 낮을 때는 적합하지만 반복 호출이 필요하다면 Cache, Registry, Event 구조로 바꾸는 것을 먼저 검토해야 한다. 선택 기준은 API 이름이 아니라 검색 범위 × 호출 빈도 × 데이터 변화 빈도다.
 
 ## 관련 문서
 

@@ -13,7 +13,7 @@ UPROPERTY()
 int32 CurrentHealth;
 ```
 
-이것만으로는 아무 기능도 자동으로 켜지지 않는다. "UPROPERTY가 붙었다 → 자동 Replication / 자동 SaveGame / 자동 Editor 노출"은 성립하지 않으며, 각 기능은 별도의 Specifier를 요구한다. 그 위에 얹는 Specifier가 어떤 시스템을 켜는지에 따라 다음 여섯 축으로 나눠서 이해하는 것이 정확하다.
+빈 `UPROPERTY()`도 Reflection에 등록되어 일반 UObject 직렬화와 객체 참조 추적에 참여할 수 있다. 에디터 노출과 복제, SaveGame 속성 필터는 각 기능의 조건과 Specifier가 따로 있다.
 
 ```text
 1. Editor Exposure       — Details Panel에 언제 보이고 수정 가능한가
@@ -80,6 +80,8 @@ public:
 ```
 
 `UPROPERTY(SaveGame)`이 붙어 있다고 해서 `SaveGameToSlot`이 World의 모든 Actor를 자동으로 검색해서 저장해주지는 않는다. 어떤 Object를 Serialize할지, 어떤 ID로 복원할지, 어떤 Archive를 쓸지는 Save System을 직접 설계해야 한다.
+
+기본 `SaveGameToSlot`은 전달받은 SaveGame 객체의 non-transient 속성을 기록하며 `SaveGame` 플래그로 필터링하지 않는다. 해당 플래그를 이용한 저장은 커스텀 SaveGame 아카이브와 구분한다.
 
 ### 축 5: Replication
 

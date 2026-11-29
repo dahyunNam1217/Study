@@ -116,7 +116,7 @@ Epic 공식 문서에서 기본적으로 Seamless Travel 간 유지 가능한 Ac
 
 ```text
 Server:
-- GameMode Actor
+- 전환 맵으로 넘어가는 단계의 GameMode Actor
 - valid PlayerState를 가진 Controllers
 - 모든 PlayerControllers
 - GameMode가 GetSeamlessTravelActorList에 추가한 Actor
@@ -292,7 +292,7 @@ B. Server-side Persistent System에 저장 후
 
 ## 테스트 로그
 
-Travel 전후 Object Identity를 확인한다.
+Travel 전후 객체의 생성 식별자와 생성·종료 이벤트를 함께 기록해 동일 인스턴스인지 확인한다. 주소는 재사용될 수 있다.
 
 ```cpp
 UE_LOG(
@@ -330,11 +330,11 @@ Travel 방식별 실행 로그는 아직 기록하지 않았다.
 
 - `ServerTravel`은 Server가 Map을 전환하고 Connected Client를 따라오게 하는 Multiplayer Travel API다.
 - Non-Seamless와 Seamless Travel을 먼저 구분해야 Object Lifecycle을 정확히 설명할 수 있다.
-- Seamless Travel에서는 GameMode, Controllers, PlayerControllers 및 지정 Actor 등 일부 Actor가 Travel 간 유지될 수 있다.
+- Seamless Travel에서는 전환 맵으로 갈 때와 목적지로 갈 때의 유지 목록이 다르다. 목적지의 GameMode 초기화와 Controller 교체 가능성은 별도로 확인한다.
 - "`GameInstance만 살아남는다`"는 일반화는 Seamless Travel에서 틀리다.
 
 ## 추가로 확인할 내용
 
-- Non-Seamless / Seamless에서 Object Address 로그 비교
+- Non-Seamless / Seamless에서 Object Address를 생성 식별자, World 및 Travel 단계와 함께 비교
 - 실제 프로젝트의 `bUseSeamlessTravel` 값 기록
 - Match State 중 GameInstance에 잘못 저장한 Network Shared State가 없는지 점검

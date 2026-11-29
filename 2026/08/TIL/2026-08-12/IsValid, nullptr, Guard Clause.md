@@ -25,7 +25,7 @@ if (Target != nullptr) { Target->DoSomething(); }
 if (IsValid(Target)) { Target->DoSomething(); }
 ```
 
-`IsValid`는 Object가 non-null이면서 pending kill이 아닐 때 통과한다. 즉 `IsValid()`는 "Unreal용 nullptr 대체제"가 아니라, non-null 여부와 UObject Lifecycle상 사용 가능한 상태를 함께 확인하는 것이다.
+`IsValid`는 Object가 non-null이면서 garbage 상태로 표시되지 않았을 때 통과한다. 즉 `IsValid()`는 "Unreal용 nullptr 대체제"가 아니라, non-null 여부와 UObject Lifecycle상 사용 가능한 상태를 함께 확인하는 것이다.
 
 다만 모든 UObject 접근에 무조건 `IsValid`를 붙이는 것도 정답은 아니다. Constructor에서 반드시 생성되는 필수 Component라면 매 함수마다 `if (!IsValid(HealthComponent)) return;`만 반복하는 것이 오히려 구성 오류를 숨길 수 있다. 이런 경우 `ensureMsgf(HealthComponent, TEXT("..."))`처럼 개발 중 오류를 드러내는 방식이 더 적합할 수 있다. 검색 결과나 외부 Actor처럼 존재하지 않을 수 있는 값에는 `IsValid` 체크가 정상적인 방어 코드다. 판단은 "이 Reference가 Optional인가, Required인가"에서 시작한다.
 

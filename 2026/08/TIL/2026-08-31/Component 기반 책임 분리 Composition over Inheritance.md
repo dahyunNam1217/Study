@@ -101,6 +101,8 @@ private:
 };
 ```
 
+두 값의 초기값은 예시다. 인스턴스가 최대 체력으로 시작해야 한다면 최종 클래스 기본값이 적용된 뒤 초기화 단계에서 `CurrentHealth = MaxHealth`로 맞춘다. 이후 최대값 변경 시 현재값을 유지·제한·비율 조정할지는 런타임 정책이다.
+
 책임:
 
 ```text
@@ -179,6 +181,7 @@ void UDMWeaponComponent::BeginPlay()
 ```cpp
 void UDMWeaponComponent::Attack()
 {
+    // 이 발췌는 StateComponent가 선택 의존성인 경우다. 필수라면 누락 시에도 중단한다.
     if (StateComponent && !StateComponent->CanAttack())
     {
         return;
@@ -289,6 +292,8 @@ Component 분리는 **파일 개수를 늘리는 리팩터링**이 아니다.
 
 를 기준으로 해야 한다.
 
+Don't Melt에서 이 기준을 다시 쓴 것은 8천 줄이 넘은 GameMode를 정리할 때였다. 리스폰 수명주기는 독립된 상태와 타이머를 갖고 바뀌는 이유도 달라서 `UDMRespawnCoordinator`로 분리했다.
+
 ## 정리
 
 - C++은 다중 상속을 지원하므로 Component를 사용하는 이유를 "C++이 단일 상속만 가능해서"라고 설명하면 안 된다.
@@ -302,6 +307,7 @@ Component 분리는 **파일 개수를 늘리는 리팩터링**이 아니다.
 - [FindComponentByClass를 통한 Component 탐색](../2026-08-28/FindComponentByClass를%20통한%20Component%20탐색.md)
 - [C++ 상속과 다형성](../../../07/TIL/2026-07-17/C++%20%EC%83%81%EC%86%8D%EA%B3%BC%20%EB%8B%A4%ED%98%95%EC%84%B1.md)
 - [Scope와 접근 제어](../../../07/TIL/2026-07-13/Scope%EC%99%80%20%EC%A0%91%EA%B7%BC%20%EC%A0%9C%EC%96%B4.md)
+- [Unreal Interface: 필요성부터 실전 설계까지](../2026-08-07/Unreal_Interface_%ED%95%84%EC%9A%94%EC%84%B1%EB%B6%80%ED%84%B0_%EC%8B%A4%EC%A0%84_%EC%84%A4%EA%B3%84%EA%B9%8C%EC%A7%80.md)
 - HealthComponent
 - StateComponent
 - WeaponComponent

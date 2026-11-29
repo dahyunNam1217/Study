@@ -35,8 +35,7 @@
 
 - **이동과 충돌 반응** · UCollidingPawnMovementComponent는 스윕 이동 결과의 Hit를 읽고, 차단 충돌에서 표면을 따라 남은 이동량을 처리합니다. 충돌 질의의 결과를 쓰는 로컬 예제입니다. [U05_Coll.uproject](../2026/05/U05_Coll/U05_Coll.uproject) · [CollidingPawnMovementComponent.cpp](../2026/05/U05_Coll/Source/U05_Coll/CollidingPawnMovementComponent.cpp) · [FHitResult와 쿼리 파라미터](../2026/10/TIL/2026-10-09/FHitResult%EC%99%80%20%EC%BF%BC%EB%A6%AC%20%ED%8C%8C%EB%9D%BC%EB%AF%B8%ED%84%B0.md)
 
-직접 실습은 로컬 소스·설정·에셋 경로 기준입니다. Blueprint 그래프와 에디터 실행은 검증 범위 밖입니다.
-개발 사례는 TIL에 기록된 관찰입니다. Don’t Melt 구현 원본은 Study에 없으며 기록된 결과는 이번 작업에서 재현하지 않았습니다.
+Study 실습은 링크된 소스·설정·에셋에서 확인할 수 있습니다. Don’t Melt 사례는 날짜별 TIL에 기록한 관찰이며, 프로젝트 구현 원본은 별도 저장소에 있습니다.
 
 ## 관련 주제
 

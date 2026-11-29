@@ -23,9 +23,9 @@ Template 코드는 사용할 타입이 정해질 때 인스턴스화된다. `sta
 #include <type_traits>
 
 template <typename T>
-T ClampToPositive(T Value)
+T ClampToNonNegative(T Value)
 {
-    static_assert(std::is_arithmetic_v<T>, "숫자 타입만 사용 가능");
+    static_assert(std::is_arithmetic_v<T> && !std::is_same_v<T, bool>, "숫자 타입만 사용 가능");
     return Value < T{} ? T{} : Value;
 }
 ```

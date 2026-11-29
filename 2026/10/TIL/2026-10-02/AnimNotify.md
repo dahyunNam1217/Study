@@ -13,9 +13,13 @@
 
 C++에서는 `UAnimNotify`를 상속하고 `Notify()`를 오버라이드한다.
 
-## Notify는 모든 머신에서 실행된다
+## Notify가 로컬에서 실행되는 조건
 
-Notify는 그 애니메이션을 재생하는 모든 머신, 즉 서버와 각 클라이언트에서 각각 실행된다. 공격 판정을 Notify에서 바로 하면 클라이언트 수만큼 판정이 일어난다. 그래서 Notify는 **판정 시점을 알리는 신호**로만 쓰고, 판정은 서버가 한다.
+Notify는 각 머신에서 해당 애니메이션이 평가되고 Notify의 실행 조건을 충족할 때 로컬로 호출된다. Sync Group에서의 역할, Notify 필터, 블렌드 가중치 등이 호출에 영향을 준다.
+
+Dedicated Server에서 이 Notify를 서버 판정 시점으로 쓰려면, 화면에 렌더링되지 않는 서버의 Skeletal Mesh에서도 관련 애니메이션 또는 Montage를 진행하도록 메시 틱과 `VisibilityBasedAnimTickOption`을 설정하고, Notify의 **Trigger on Dedicated Server** 옵션도 확인해야 한다.
+
+클라이언트에서도 평가·호출 조건을 충족하면 로컬 Notify가 발생할 수 있다. 아래 예제의 `HasAuthority()`는 콜백이 들어온 뒤 소유 Actor의 네트워크 권한을 검사한다. 서버가 생성한 복제 Actor를 전제로 권한 있는 서버 쪽에서만 판정을 전달한다. 서버의 콜백 도착 여부는 위의 애니메이션·Notify 조건에 달려 있다.
 
 Don't Melt의 공격 Notify는 다음처럼 작성했다.
 
@@ -40,19 +44,19 @@ void UDMAnimNotify_AttackHit::Notify(
 }
 ```
 
-Notify는 서버에서만 CombatComponent에 전달하고, CombatComponent는 Notify가 도착한 시점에 다시 검증한다.
+아래 예제에서 서버가 Notify를 받으면 CombatComponent로 전달한다. CombatComponent는 받은 시점에 다음 조건을 다시 확인한다.
 
 - 공격자가 아직 살아 있는가
 - ActionState가 여전히 Attack인가. Montage가 중단된 뒤 늦게 들어온 Notify를 걸러낸다.
 - 이번 공격 Sequence의 Notify를 이미 처리했는가. Montage에 Notify가 실수로 두 개 들어가도 판정은 한 번만 일어난다.
 
-발소리 Notify는 반대로 각 머신에서 그대로 실행해도 된다. 게임 결과에 영향을 주지 않는 연출이기 때문이다.
+발소리처럼 게임 결과에 영향을 주지 않는 연출은 각 클라이언트에서 수신한 로컬 Notify로 처리할 수 있다.
 
 ## 정리
 
-- Notify는 애니메이션을 재생하는 모든 머신에서 실행된다.
-- 게임 결과에 영향을 주는 Notify는 서버에서만 처리하고, 도착 시점의 상태를 다시 검증한다.
-- 연출용 Notify는 각 머신에서 실행해도 된다.
+- Notify는 애니메이션을 평가하고 실행 조건을 충족한 머신에서 로컬로 호출된다.
+- 서버 판정에 Notify를 쓰려면 서버의 메시 틱과 Notify 실행 옵션을 확인한다. 콜백이 들어오면 Actor 권한과 게임플레이 상태를 검사한다.
+- 연출용 Notify는 호출 조건을 충족한 클라이언트에서 로컬로 처리할 수 있다.
 
 ## 관련 문서
 

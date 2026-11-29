@@ -14,6 +14,8 @@
 
 캐릭터 자체의 `bUseControllerRotationYaw`까지 켜면 다른 설정과 의도가 겹칠 수 있다. 세 옵션을 동시에 활성화하기보다 원하는 회전 기준을 먼저 정하는 편이 이해하기 쉽다.
 
+`CharacterMovementComponent`에서 두 이동 회전 옵션이 함께 켜지면 `bOrientRotationToMovement`가 `bUseControllerDesiredRotation`보다 우선한다. 이 회전 경로에서는 `RotationRate`가 회전 변화율을 정한다.
+
 ## 언제 사용하는가
 
 - TPS에서 이동 방향으로 몸을 돌리고 싶을 때.

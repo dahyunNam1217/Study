@@ -56,12 +56,12 @@ Blueprint의 `ForEachLoop`는 Array Element와 Index를 함께 제공하지만, 
 
 ```cpp
 // 요소만 필요
-for (UActorComponent\* Component : Components) { /\* ... \*/ }
+for (UActorComponent* Component : Components) { /* ... */ }
 
 // Index도 의미가 있음
 for (int32 Index = 0; Index < Components.Num(); ++Index)
 {
-    UActorComponent\* Component = Components\[Index];
+    UActorComponent* Component = Components[Index];
 }
 ```
 
@@ -72,7 +72,7 @@ for (int32 Index = 0; Index < Components.Num(); ++Index)
 Blueprint `Cast To`는 성공/실패 실행 경로가 시각적으로 구분되지만, C++의 `Cast<>`는 실패 시 `nullptr`을 반환할 뿐이므로 그 뒤 처리를 직접 작성해야 한다.
 
 ```cpp
-UHealthComponent\* HealthComponent = Cast<UHealthComponent>(Component);
+UHealthComponent* HealthComponent = Cast<UHealthComponent>(Component);
 if (!HealthComponent)
 {
     continue; // Loop 내부: 현재 요소만 건너뜀
@@ -114,18 +114,18 @@ Blueprint에서는 Object Pin 연결과 Cast 실패 흐름을 Graph가 시각적
 
 ```cpp
 void AMyActor::HandleBeginOverlap(
-    UPrimitiveComponent\* OverlappedComponent, AActor\* OtherActor,
-    UPrimitiveComponent\* OtherComp, int32 OtherBodyIndex,
+    UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,
+    UPrimitiveComponent* OtherComp, int32 OtherBodyIndex,
     bool bFromSweep, const FHitResult& SweepResult)
 {
     if (!IsValid(OtherActor)) return;
 
-    TArray<UActorComponent\*> Components;
+    TArray<UActorComponent*> Components;
     OtherActor->GetComponents(Components);
 
-    for (UActorComponent\* Component : Components)
+    for (UActorComponent* Component : Components)
     {
-        UHealthComponent\* HealthComponent = Cast<UHealthComponent>(Component);
+        UHealthComponent* HealthComponent = Cast<UHealthComponent>(Component);
         if (!HealthComponent) continue;
 
         HealthComponent->ApplyDamage(Damage);

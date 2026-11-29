@@ -36,8 +36,7 @@
 - **로컬 메뉴** · AUMGGameModeBase::ChangeMenuWidget에서 현재 위젯을 제거하고 새 위젯을 생성해 뷰포트에 추가합니다. [U07_UMG.uproject](../2026/05/U07_UMG/U07_UMG.uproject) · [UMGGameModeBase.cpp](../2026/05/U07_UMG/Source/U07_UMG/UMGGameModeBase.cpp) · [UMG Widget C++ 연결부터 표시까지](../2026/08/TIL/2026-08-19/UMG%20Widget%20C%2B%2B%20%EC%97%B0%EA%B2%B0%EB%B6%80%ED%84%B0%20%ED%91%9C%EC%8B%9C%EA%B9%8C%EC%A7%80.md)
 - **레벨 이동** · ALevelTransferVolume::NotifyActorBeginOverlap에서 조건을 검사한 뒤 지정한 레벨을 OpenLevel로 엽니다. [U13_OpenLV.uproject](../2026/05/U13_OpenLV/U13_OpenLV.uproject) · [LevelTransferVolume.cpp](../2026/05/U13_OpenLV/Source/U13_OpenLV/LevelTransferVolume.cpp) · [OnComponentBeginOverlap과 Overlap Delegate](../2026/08/TIL/2026-08-10/OnComponentBeginOverlap%EA%B3%BC%20Overlap%20Delegate.md)
 
-직접 실습은 로컬 소스·설정·에셋 경로 기준입니다. Blueprint 그래프와 에디터 실행은 검증 범위 밖입니다.
-개발 사례는 TIL에 기록된 관찰입니다. Don’t Melt 구현 원본은 Study에 없으며 기록된 결과는 이번 작업에서 재현하지 않았습니다.
+Study 실습은 링크된 소스·설정·에셋에서 확인할 수 있습니다. Don’t Melt 사례는 날짜별 TIL에 기록한 관찰이며, 프로젝트 구현 원본은 별도 저장소에 있습니다.
 
 ## 관련 주제
 

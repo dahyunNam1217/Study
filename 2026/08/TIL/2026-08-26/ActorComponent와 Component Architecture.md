@@ -121,6 +121,8 @@ Attachment는 Transform 계층의 관계이므로 `USceneComponent`부터 존재
 WeaponMesh->SetupAttachment(CharacterMesh);
 ```
 
+`SetupAttachment()`는 보통 생성자나 등록 전에 부모를 지정할 때 쓴다. 이미 등록한 컴포넌트를 런타임에 붙일 때는 `AttachToComponent()`와 원하는 Transform 규칙을 사용한다.
+
 즉 다음 표현은 구분해야 한다.
 
 ```text
@@ -148,7 +150,7 @@ InitializeComponent
         ↓
 BeginPlay
         ↓
-TickComponent (활성화한 경우)
+TickComponent (등록되어 있고 bCanEverTick 및 Tick 활성화 조건을 충족할 때)
         ↓
 EndPlay
         ↓
@@ -156,6 +158,8 @@ Unregister / Destroy
 ```
 
 여기서 중요한 것은 "`InitializeComponent()`는 무조건 모든 Component에서 호출된다"라고 단정하지 않는 것이다.
+
+Component 활성화 상태와 Tick 활성화는 구분한다. `Activate()`가 모든 컴포넌트의 Tick을 보장하지 않는다.
 
 Epic API 문서 기준으로 `InitializeComponent()`는:
 

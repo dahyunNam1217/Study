@@ -120,7 +120,7 @@ Epic API의 `GetOwningPlayer()`는 해당 UI와 연결된 PlayerController를 �
 ```cpp
 void AMyPlayerController::CreateHUD()
 {
-    if (!HUDWidgetClass)
+    if (!IsLocalController() || !HUDWidgetClass || IsValid(HUDWidget))
     {
         return;
     }
@@ -190,8 +190,6 @@ Epic 문서상 `AddToPlayerScreen`은 게임 Viewport에서 해당 Player 전용
 
 ## Widget Lifecycle: OnInitialized와 Construct를 구분한다
 
-Widget에서 가장 중요한 수정점 중 하나다.
-
 Epic 문서상:
 
 ```text
@@ -243,12 +241,12 @@ void UMyHUDWidget::NativeOnInitialized()
 
 Epic 문서도 one-time callback binding 같은 작업에 OnInitialized를 사용할 수 있다고 안내한다.
 
-### Hierarchy에 들어와 있는 동안만 필요한 Binding
+### Slate 위젯 수명에 맞춘 Binding
 
 Gameplay State Event를:
 
 ```text
-화면에 표시 중일 때만 구독
+Slate 위젯이 살아 있는 동안 구독
 ```
 
 하려면 `NativeConstruct / NativeDestruct`를 한 쌍으로 사용할 수 있다.
@@ -275,40 +273,9 @@ void UMyHUDWidget::NativeDestruct()
 
 ## NativeConstruct 중복 Binding 문제
 
-잘못된 예:
+Widget이 Viewport에 다시 추가되어 Construct가 반복될 수 있다. 이 예제에서는 같은 컴포넌트와 콜백의 중복 등록을 피하려고 `AddUniqueDynamic()`을 사용한다.
 
-```cpp
-void UMyHUDWidget::NativeConstruct()
-{
-    Super::NativeConstruct();
-
-    HealthComponent->OnHealthChanged.AddDynamic(
-        this,
-        &UMyHUDWidget::HandleHealthChanged
-    );
-}
-```
-
-Widget이 Viewport에서 제거됐다가 다시 추가되어 Construct가 다시 실행되는데 기존 Binding이 남아 있다면 같은 Callback이 여러 번 등록될 수 있다.
-
-따라서:
-
-```cpp
-void UMyHUDWidget::NativeDestruct()
-{
-    if (HealthComponent)
-    {
-        HealthComponent->OnHealthChanged.RemoveDynamic(
-            this,
-            &UMyHUDWidget::HandleHealthChanged
-        );
-    }
-
-    Super::NativeDestruct();
-}
-```
-
-처럼 Lifecycle을 맞춘다.
+앞 예제처럼 `NativeDestruct()`에서 `UnbindGameplayState()`를 호출하고, Pawn이 바뀔 때도 기존 구독을 먼저 해제한다. 아래 재바인딩 예제에서 두 경로가 같은 해제 함수를 쓴다.
 
 또는 "`이 Widget Object Lifetime 전체에서 딱 한 번 Bind`"가 실제 의도라면 `NativeOnInitialized()`를 사용하는 편이 더 자연스러울 수 있다.
 
@@ -322,30 +289,39 @@ void UMyHUDWidget::NativeDestruct()
 
 ## Owning Pawn에서 Gameplay State 찾기
 
+이 예제는 Widget이 Pawn의 컴포넌트를 소유하지 않는 경우다. 헤더에 `TWeakObjectPtr<UHealthComponent> BoundHealthComponent;`를 두고, 변경 알림 Delegate와 `UFUNCTION() void HandleHealthChanged(float CurrentHealth, float MaxHealth);`의 인자 순서를 맞춘다.
+
 ```cpp
 void UMyHUDWidget::BindGameplayState()
 {
-    APawn* Pawn =
-        GetOwningPlayerPawn();
-
-    if (!Pawn)
+    APawn* Pawn = GetOwningPlayerPawn();
+    UHealthComponent* Next = IsValid(Pawn)
+        ? Pawn->FindComponentByClass<UHealthComponent>()
+        : nullptr;
+    if (!IsValid(Next))
     {
+        UnbindGameplayState();
         return;
     }
 
-    HealthComponent =
-        Pawn->FindComponentByClass<
-            UHealthComponent>();
-
-    if (!HealthComponent)
+    if (BoundHealthComponent.Get() != Next)
     {
-        return;
+        UnbindGameplayState();
+        BoundHealthComponent = Next;
     }
 
-    HealthComponent->OnHealthChanged.AddDynamic(
-        this,
-        &UMyHUDWidget::HandleHealthChanged
-    );
+    Next->OnHealthChanged.AddUniqueDynamic(this, &UMyHUDWidget::HandleHealthChanged);
+    HandleHealthChanged(Next->GetCurrentHealth(), Next->GetMaxHealth());
+}
+
+void UMyHUDWidget::UnbindGameplayState()
+{
+    if (UHealthComponent* Previous = BoundHealthComponent.Get())
+    {
+        Previous->OnHealthChanged.RemoveDynamic(this, &UMyHUDWidget::HandleHealthChanged);
+    }
+
+    BoundHealthComponent.Reset();
 }
 ```
 
@@ -359,24 +335,11 @@ Widget 생성 시 Pawn 1회 검색
 
 만으로 충분하지 않을 수 있다.
 
-그 경우 PlayerController의 Possession 변경이나 HUD 재바인딩 정책까지 별도로 설계해야 한다.
+그 경우 Owning Player의 Pawn 변경을 알리는 경로에서 `BindGameplayState()`를 다시 호출한다. 같은 컴포넌트라면 구독을 중복 등록하지 않고 현재 값만 다시 표시한다. 아직 Pawn이나 컴포넌트가 없다면 기존 구독을 해제한다. Pawn이 준비되기 전 HUD가 보여야 한다면 빈 상태의 표시 정책도 정한다.
 
 ## 처음 표시할 때 현재 State를 직접 동기화한다
 
-Delegate Binding만 하면 과거 이벤트는 받을 수 없다.
-
-```cpp
-HealthComponent->OnHealthChanged.AddDynamic(...);
-```
-
-후 현재 값을 한 번 읽는다.
-
-```cpp
-HandleHealthChanged(
-    HealthComponent->GetCurrentHealth(),
-    HealthComponent->GetMaxHealth()
-);
-```
+Delegate를 등록하기 전에 발생한 변경 알림은 소급해서 받지 않는다. 위의 `BindGameplayState()`는 대상이 바뀌면 이전 구독을 해제한 뒤 `BoundHealthComponent`를 교체한다. 이어서 새 대상에 `AddUniqueDynamic()`으로 등록하고 해당 대상의 현재 체력과 최대 체력을 읽어 `HandleHealthChanged()`를 한 번 호출한다. 같은 대상에 다시 연결해도 구독을 늘리지 않고 표시 값은 갱신한다.
 
 이렇게 해야 Widget 생성 전에 이미 Health가 변경된 경우에도 UI가 최신 State를 표시한다.
 
@@ -425,33 +388,10 @@ HUDWidget = nullptr;
 
 ## 전체 흐름 정리
 
-```text
-PlayerController
-    ↓
-HUDWidgetClass 확인
-    ↓
-CreateWidget(this, HUDWidgetClass)
-    ↓
-Owning Player 설정
-    ↓
-NativeOnInitialized
-    ↓
-NativeConstruct
-    ↓
-Gameplay State Bind
-    ↓
-현재 State 1회 동기화
-    ↓
-AddToPlayerScreen
-    ↓
-State Event → Widget Update
-    ↓
-RemoveFromParent
-    ↓
-NativeDestruct
-    ↓
-Delegate Unbind
-```
+- **Widget 객체 초기화** — `CreateWidget(this, HUDWidgetClass)`로 Owning Player가 있는 UUserWidget을 초기화한다. 런타임의 `NativeOnInitialized()`는 Widget 인스턴스당 한 번의 초기화에 사용한다.
+- **화면 배치** — `AddToPlayerScreen()`으로 해당 플레이어 화면에 배치하고, `RemoveFromParent()`로 부모에서 제거한다.
+- **Slate 수명** — 내부 Slate 위젯이 구성될 때 `NativeConstruct()`, 해제될 때 `NativeDestruct()`가 호출된다. 화면에 다시 배치하는 과정에서 Slate가 재구성되면 Construct가 반복될 수 있다. 화면 배치·제거 호출이 언제나 Slate 구성·해제의 고정 시점을 뜻하지는 않는다.
+- **게임플레이 구독** — 이 예제는 Construct에서 바인딩하고 현재 값을 한 번 읽는다. Pawn이 바뀌면 재바인딩하고 Destruct에서 현재 구독을 해제한다.
 
 단, `NativeOnInitialized`와 `NativeConstruct`의 정확한 사용은 "`어떤 Lifetime 동안 Binding이 유효해야 하는가`"를 기준으로 선택한다.
 

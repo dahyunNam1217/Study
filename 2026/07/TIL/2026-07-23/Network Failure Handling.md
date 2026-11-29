@@ -42,13 +42,20 @@ Handle을 보관해 두면 종료할 때 정확히 그 연결 하나만 지울 �
 
 Handler에서 바로 메인 메뉴를 여는 `OpenLevel`만 호출하면 모든 실패를 똑같이 처리하게 된다. 먼저 `FailureType`과 `ErrorString`을 로그로 남기고, 현재 상태를 확인한 뒤 정책을 고른다.
 
-```cpp
-void UMyGameInstance::HandleNetworkFailure(UWorld* World, UNetDriver* NetDriver,
-                                           ENetworkFailure::Type FailureType, const FString& ErrorString)
-{
-    UE_LOG(LogTemp, Error, TEXT("[NetworkFailure] Type=%s Error=%s"),
-           *UEnum::GetValueAsString(FailureType), *ErrorString);
+```text
+HandleNetworkFailure(World, NetDriver, FailureType, ErrorString) 진입 단계
+1. 이 GameInstance의 World Context와 전달된 World·NetDriver를 대조한다.
+2. 현재 연결이나 이 Context의 접속 준비 중인 연결에 속하지 않으면 반환한다.
+3. 이미 처리 중인 동일 실패라면 반환한다.
+4. 실패 정보를 기록한 뒤 ApplyNetworkFailurePolicy(FailureType, ErrorString)에 전달한다.
+```
 
+위 진입부는 조건을 보여 주는 의사코드다. 아래 C++ 발췌는 진입부의 검사를 통과한 경우에만 호출하는 복구 정책이다.
+
+```cpp
+void UMyGameInstance::ApplyNetworkFailurePolicy(
+    ENetworkFailure::Type FailureType, const FString& ErrorString)
+{
     switch (FailureType)
     {
     case ENetworkFailure::ConnectionLost:
@@ -74,13 +81,17 @@ void UMyGameInstance::HandleNetworkFailure(UWorld* World, UNetDriver* NetDriver,
 
 `OnNetworkFailure`는 `UEngine`의 이벤트인데, PIE에서는 인스턴스마다 GameInstance가 따로 만들어진다. `Run Under One Process`에서는 여러 PIE 인스턴스가 한 엔진 프로세스를 공유하므로, 전달된 `World`와 `NetDriver`가 정말 내 GameInstance의 것인지 확인해야 한다.
 
+World가 없더라도 전달된 NetDriver가 자신의 Pending 연결에 속하는지 확인할 수 있어야 한다. 반대로 World가 일치하더라도 실패한 NetDriver가 현재 처리하려는 연결의 드라이버인지 확인한다. 소속을 확인할 수 없는 이벤트는 자동 복구로 넘기지 않는다.
+
+UE 5.5 API에는 World Context와 PendingNetGame을 조회하는 경로가 있다. 5.3이나 5.6에서 구현할 때는 프로젝트가 사용하는 엔진 헤더에서 접근 가능한 API와 포인터 수명을 확인한다. 위 의사코드는 그 조회 구현이나 PIE·Travel에서의 호출 순서를 가정하지 않는다. [UE 5.5 UEngine API](https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/Engine/UEngine?application_version=5.5)
+
 ## 이후 프로젝트에서 확인한 것
 
 이 구조를 Don't Melt의 `UDMGameInstance`에 적용하면서 세 가지를 실제로 겪었다.
 
 | 상황 | 원인 | 처리 |
 |---|---|---|
-| 로비 → 경기 이동 중 일부 클라이언트가 "호스트 연결 끊김"으로 튕김 | Non-Seamless Travel의 정상적인 재접속이 실패 이벤트로 올라옴 | `TravelURL` 또는 `PendingNetGame`이 있으면 이동 중으로 보고 무시 |
+| 로비 → 경기 이동 중 일부 클라이언트가 "호스트 연결 끊김"으로 튕김 | Non-Seamless Travel의 정상적인 재접속이 실패 이벤트로 올라옴 | 실패 종류·드라이버·전환 단계로 이전 연결의 예상된 종료인지 확인. Pending 연결·Travel 자체의 실패는 별도 안내 |
 | 접속 준비 단계 실패에서 안내가 사라짐 | Pending 단계의 실패 이벤트에는 `World`가 없음 | 자기 Pending NetDriver인지로 판별 |
 | PIE에서 다른 인스턴스의 실패를 내 실패로 처리 | 위에서 걱정한 대로 인스턴스들이 이벤트를 공유 | NetDriver 소유 여부로 거름 |
 

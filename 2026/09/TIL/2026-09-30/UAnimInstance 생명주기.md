@@ -24,7 +24,11 @@ void UMyAnimInstance::NativeUpdateAnimation(float DeltaSeconds)
 {
     Super::NativeUpdateAnimation(DeltaSeconds);
     APawn* Pawn = TryGetPawnOwner();
-    if (!Pawn) return;
+    if (!Pawn)
+    {
+        Speed = 0.0f;
+        return;
+    }
 
     Speed = Pawn->GetVelocity().Size2D();
 }

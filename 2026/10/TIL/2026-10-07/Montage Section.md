@@ -9,14 +9,17 @@
 Section은 Montage 안에 이름을 붙인 구간이다. 기본적으로 Section은 순서대로 이어지지만, Montage 에디터나 코드에서 다음 Section을 지정할 수 있다.
 
 ```cpp
+// 즉시 이동하고 싶을 때
 AnimInstance->Montage_JumpToSection(TEXT("Attack2"), AttackMontage);
+
+// 위 호출과 별개의 예: Attack1의 다음 연결을 Attack2로 설정
 AnimInstance->Montage_SetNextSection(TEXT("Attack1"), TEXT("Attack2"), AttackMontage);
 ```
 
 | 함수 | 동작 |
 |---|---|
 | `Montage_JumpToSection` | 지금 바로 해당 Section으로 이동 |
-| `Montage_SetNextSection` | 현재 Section이 끝나면 지정한 Section으로 이어짐 |
+| `Montage_SetNextSection` | 첫 인자로 지정한 Section의 다음 연결을 둘째 인자로 설정 |
 
 콤보는 `Attack1`, `Attack2`, `Attack3`을 Section으로 두고, 입력 허용 구간에 입력이 들어오면 다음 Section을 지정하는 방식으로 만든다. 입력 허용 구간은 [AnimNotifyState](../2026-10-02/AnimNotify.md)로 표시한다.
 

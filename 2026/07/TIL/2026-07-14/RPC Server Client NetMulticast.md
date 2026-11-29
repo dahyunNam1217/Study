@@ -58,7 +58,7 @@ Multicast는 "접속한 모든 클라이언트"가 아니다. 호출 순간 Rele
 
 RPC는 기본이 Unreliable이다. Reliable은 Ack가 올 때까지 재전송하고, 앞선 Reliable RPC가 처리되지 않으면 뒤의 RPC도 밀린다. "중요하니까 전부 Reliable"은 좋은 기준이 아니고, 자주 호출되는 RPC에 쓰면 네트워크 큐를 압박한다.
 
-- 반드시 한 번 전달돼야 하는 저빈도 명령 → Reliable
+- 현재 연결에서 신뢰 전송이 필요한 저빈도 명령 → Reliable
 - 다음 갱신이 이전 것을 대체하는 연출 → Unreliable
 - 계속 유지되는 상태 → RPC가 아니라 Property Replication
 

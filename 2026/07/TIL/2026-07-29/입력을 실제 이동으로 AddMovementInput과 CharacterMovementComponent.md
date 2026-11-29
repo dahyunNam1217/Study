@@ -348,6 +348,8 @@ Character Transform 갱신
 
 ## 멀티플레이와의 연결
 
+
+`MaxWalkSpeed`를 한 머신에서 바꾼다고 다른 머신에 그 변경이 자동 적용되지는 않는다. Sprint는 서버의 상태 결정과 소유 클라이언트 예측을 맞추는 입력·상태 전달 정책이 필요하다.
 `UCharacterMovementComponent`는 Character 이동에 대한 Network Prediction과 Server Correction 구조도 기본적으로 제공한다.
 
 따라서 멀티플레이 Character 이동을 구현할 때 단순히:

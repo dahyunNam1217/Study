@@ -34,6 +34,8 @@ UPROPERTY(ReplicatedUsing = OnRep_MatchPhase)
 EMatchPhase MatchPhase = EMatchPhase::Lobby;
 ```
 
+이 선언은 발췌다. 기본 복제 경로에서는 해당 Actor가 복제되어야 하며, 예제 속성들을 `GetLifetimeReplicatedProps`에서 `Super` 호출 후 `DOREPLIFETIME` 계열 매크로로 등록한다.
+
 GameMode는 상태를 따로 보관하지 않고, 필요할 때 서버의 GameState를 읽고 바꾼다. GameMode는 결정하고, GameState는 저장하고 복제한다.
 
 ```cpp
@@ -76,6 +78,8 @@ void ADMPlayerController::ServerSetReady_Implementation(bool bReady)
 
 Ready는 한 플레이어에 속하면서 다른 플레이어도 알아야 하는 값이라 PlayerState가 맞다. GameMode는 서버의 PlayerState들을 보고 전원 Ready를 판단한다.
 
+이 코드는 Ready 판정의 발췌다. 서버가 현재 Phase와 참가 명단·최소 인원을 확인하고, 이미 시작한 카운트다운은 다시 시작하지 않도록 해야 한다. 참가·이탈이나 Travel 이후에는 명단과 시작 조건을 재평가한다.
+
 ## Countdown: 남은 시간을 매초 보낼 필요는 없다
 
 남은 시간을 매초 복제하는 대신, 서버가 **끝나는 시각**을 한 번만 복제하면 클라이언트가 남은 시간을 계산할 수 있다.
@@ -87,6 +91,8 @@ double CountdownEndServerTime;
 // 클라이언트 UI
 const double Remaining = CountdownEndServerTime - GameState->GetServerWorldTimeSeconds();
 ```
+
+UI가 처음 연결될 때도 현재 상태를 읽어 같은 갱신 경로를 호출한다. 남은 시간을 표시할 때는 0 미만을 잘라내고, Phase와 종료 시각이 같은 경기의 값인지 확인한 뒤 계산한다. 여러 복제 속성의 통지 순서에는 의존하지 않는다.
 
 이 종료 시각 방식은 이후 Don't Melt에서 카운트다운, 쿨다운, 상호작용 진행바에 그대로 썼다.
 
@@ -118,7 +124,7 @@ void AMyGameMode::EndMatch()
 | 모두가 알아야 하는 경기 결과 | GameState의 복제 Property (`ReplicatedUsing = OnRep_MatchResult`) |
 | 한 플레이어만 필요한 개인 결과 | 그 PlayerController의 Client RPC |
 
-GameState 복제를 쓰면 늦게 들어오거나 재접속한 클라이언트도 현재 결과를 다시 받는다.
+GameState 복제를 쓰면 늦게 들어오거나 재접속한 클라이언트도 현재 GameState에 결과가 남아 있는 같은 경기에 연결되면 복제된 결과를 받을 수 있다. Travel로 GameState가 교체되는 경우에는 별도로 저장하고 복원해야 한다.
 
 ## 상태와 일회성 사건을 나눈다
 

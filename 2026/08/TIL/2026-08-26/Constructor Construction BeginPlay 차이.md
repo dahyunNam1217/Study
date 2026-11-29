@@ -11,7 +11,7 @@
 | 구분 | Constructor | OnConstruction | BeginPlay |
 |---|---|---|---|
 | CDO 생성에 관여 | O | X | X |
-| 반복 실행 가능성 | CDO/Instance 생성 시 | Editor에서 여러 번 재실행 가능 | Play 시작마다 1회 |
+| 반복 실행 가능성 | CDO/Instance 생성 시 | Editor에서 여러 번 재실행 가능 | 해당 Actor가 플레이에 진입할 때 |
 | World/Game 상태 의존 | 피하는 것이 안전 | 신중하게 사용 | Runtime 초기화에 적합 |
 | 대표 용도 | Default Subobject, 기본값 | Construction 결과 갱신 | Gameplay 관계 설정 |
 
@@ -78,4 +78,4 @@ Constructor는 이 흐름이 시작되기 전, CDO 또는 Instance가 만들어�
 
 ## 참고 자료
 
-- https://dev.epicgames.com/documentation/unreal-engine/actor-lifecycle-in-unreal-engine
+- [Epic Games - actor lifecycle in unreal engine](https://dev.epicgames.com/documentation/unreal-engine/actor-lifecycle-in-unreal-engine)

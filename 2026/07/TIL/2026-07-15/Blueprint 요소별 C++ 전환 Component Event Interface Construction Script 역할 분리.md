@@ -154,6 +154,8 @@ void ServerInteract();
 
 Blueprint의 Replicated Custom Event와 C++ RPC는 같은 Server/Client/NetMulticast 실행 모델을 사용한다.
 
+클라이언트가 Server RPC를 보내려면 해당 복제 Actor를 소유하는 연결에서 호출해야 한다. 컴포넌트의 RPC라면 컴포넌트도 복제 대상이어야 한다. 서버가 호출한 NetMulticast의 원격 수신 범위에는 Actor의 relevancy가 적용된다.
+
 > 참고:  
 > https://dev.epicgames.com/documentation/en-us/unreal-engine/remote-procedure-calls-in-unreal-engine
 

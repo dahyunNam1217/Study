@@ -36,7 +36,7 @@ auto Callback = [this]() { HP -= 10; };
 // [*this]: 현재 객체를 복사 Capture (C++17)
 auto Callback2 = [*this]() { /* 복사된 상태 사용 */ };
 
-// Unreal UObject를 안전하게 지연 Capture
+// 게임 스레드에서 실행되는 UObject 콜백 예시
 TWeakObjectPtr<AMyActor> WeakThis(this);
 SomeCallback = [WeakThis]()
 {
@@ -57,6 +57,8 @@ Lambda가 원본과 같은 Scope 안에서 즉시(또는 원본이 확실히 살
 
 ### [this] 대신 TWeakObjectPtr를 쓰는 경우
 Unreal Timer/Delegate/Async Callback처럼 Lambda 실행 시점에 Actor가 이미 Destroy되었을 수 있는 상황. `[this]`의 Pointer 값은 남아있어도 실제 UObject가 유효하다는 보장이 없으므로, `WeakThis.Get()`으로 실행 시점에 유효성을 확인한다.
+
+이 예시는 게임 스레드용이다. 워커 작업에서는 결과 데이터만 넘기고, 게임 스레드에서 객체의 유효성을 확인한 뒤 Actor를 갱신한다. Weak/Soft 참조 자체는 객체 수명을 연장하지 않는다.
 
 ### [*this]를 쓰는 경우
 현재 객체 상태의 스냅샷이 필요하고, 그 타입이 복사 가능할 때. Unreal UObject를 이 방식으로 복사하려는 접근과는 구분해야 한다 — UObject Lifetime 문제는 Pointer 정책(Weak/Soft)으로 풀어야 한다.

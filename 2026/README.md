@@ -17,15 +17,15 @@ Blueprint 프로젝트와 멀티플레이 실습에서 출발해 Actor·입력·
 
 ## 날짜별 TIL
 
-원본 수는 각 월 `TIL`의 날짜 폴더에 있는 Markdown 파일을 세며, 동일 제목 판본을 포함합니다. 대표 수는 월별 README에서 실제 원본으로 연결되는 고유 TIL 문서 수입니다.
+각 월 `TIL`의 날짜 폴더에 있는 Markdown을 집계합니다. 월별 README에서 해당 TIL로 이동할 수 있습니다.
 
-| 월 | 학습 주제 | 원본 파일 | 대표 문서 |
-| --- | --- | ---: | ---: |
-| [7월](07/README.md) | C++ 기초, 서버 권한·복제·RPC, Blueprint에서 C++로, 빌드·모듈·Reflection | 53 | 51 |
-| [8월](08/README.md) | Delegate·Timer, Interface, 충돌, SaveGame, UMG, Actor·Component 수명 | 29 | 27 |
-| [9월](09/README.md) | 디버깅·Config, 타입·컨테이너, 객체 참조, Pawn·입력·카메라·AnimInstance | 41 | 39 |
-| [10월](10/README.md) | State Machine·Montage·Notify, Ragdoll, Collision 질의 | 16 | 16 |
-| 합계 | | 139 | 133 |
+| 월 | 학습 주제 | TIL |
+| --- | --- | ---: |
+| [7월](07/README.md) | C++ 기초, 서버 권한·복제·RPC, Blueprint에서 C++로, 빌드·모듈·Reflection | 51 |
+| [8월](08/README.md) | Delegate·Timer, Interface, 충돌, SaveGame, UMG, Actor·Component 수명 | 27 |
+| [9월](09/README.md) | 디버깅·Config, 타입·컨테이너, 객체 참조, Pawn·입력·카메라·AnimInstance | 39 |
+| [10월](10/README.md) | State Machine·Montage·Notify, Ragdoll, Collision 질의 | 16 |
+| 합계 | | 133 |
 
 ## 먼저 볼 문서
 

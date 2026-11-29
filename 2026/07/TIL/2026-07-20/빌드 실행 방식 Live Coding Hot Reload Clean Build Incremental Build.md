@@ -48,8 +48,8 @@ Header/Generated Code를 수정했는데 기존 Build 결과와 현재 Source �
 |---|---|---|
 | 함수 Body 수정 | Live Coding | 동작 확인 후 계속 개발 |
 | `.cpp` Constructor Default 변경 | Live Coding 가능 | 기존 Instance 값은 별도 확인 |
-| `UPROPERTY` 추가/타입 변경 | Live Coding + Reinstancing 가능 | Blueprint/CDO 영향 때문에 재시작 Build 권장 |
-| `UFUNCTION` Signature 변경 | Live Coding 가능 | Blueprint Node/Generated State 재검증 |
+| `UPROPERTY` 추가/타입 변경 | Enable Reinstancing이 켜진 환경에서 가능 | Blueprint/CDO 영향 때문에 재시작 Build 권장 |
+| `UFUNCTION` Signature 변경 | Enable Reinstancing이 켜진 환경에서 가능 | Blueprint Node/Generated State 재검증 |
 | `UCLASS` 상속/구조 변경 | 일반 Build 우선 | Editor 재시작 후 확인 |
 | Default Subobject 구조 변경 | 일반 Build 우선 | CDO/Blueprint Component Tree 확인 |
 | `.Build.cs` Dependency 변경 | 일반 Build | UBT Module Graph 재평가 필요 |
@@ -60,7 +60,7 @@ Header/Generated Code를 수정했는데 기존 Build 결과와 현재 Source �
 
 ```text
 1. 단순 함수 구현 변경인가? → Yes: Live Coding 우선
-2. Reflection/Class Layout이 바뀌는가? → Yes: Reinstancing 영향 고려, 깨끗한 Editor Restart Build로 최종 확인
+2. Reflection/Class Layout이 바뀌는가? → Yes: Enable Reinstancing 설정과 지원 범위 확인, 깨끗한 Editor Restart Build로 최종 확인
 3. Module Dependency가 바뀌었는가? → Yes: 일반 Build
 4. Source는 맞는데 Generated/Intermediate State가 의심되는가? → Yes: Clean/Regen을 진단 수단으로 사용
 ```

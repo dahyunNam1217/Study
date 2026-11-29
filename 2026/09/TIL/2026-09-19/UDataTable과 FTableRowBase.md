@@ -34,6 +34,6 @@ struct FItemRow : public FTableRowBase
 
 [UDataAsset](UDataAsset.md)은 개별 에셋 단위의 구성이 편리하다. 두 방식 모두 게임 규칙 코드와 변경 가능한 데이터를 분리한다는 공통점이 있다.
 
-## 정리하면서 확인할 점
+## 정리
 
-첨부 텍스트에서 `DataTable` 마지막 항목은 비어 있다. 따라서 아래 코드는 실습 완료 기록이 아니라 API 형태를 이해하기 위한 예제다.
+DataTable의 행은 Row Name으로 찾아 지정한 행 구조체로 읽는다. 테이블이나 행을 찾지 못하는 경우도 호출부에서 처리한다.

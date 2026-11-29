@@ -216,8 +216,8 @@ UHT Error
 
 | 로그 / Error | 우선 분류 | 먼저 확인 |
 |---|---|---|
-| UHT Parsing / Generated Code Error | UHT | Reflection Macro, `.generated.h`, UFUNCTION/UPROPERTY 선언 |
-| `C1083` | Compiler / Include Resolution | Include 경로, Header 존재, Module Dependency |
+| UHT로 확인된 파싱·생성 오류 | UHT | Reflection Macro, `.generated.h`, UFUNCTION/UPROPERTY 선언 |
+| `C1083` | Compiler / 파일 열기 실패 | 진단의 파일 종류와 경로, 검색 경로 및 의존성 |
 | `C3668` | Compiler | Base Signature, `override`, `_Implementation` |
 | `C4458` | Compiler Diagnostic | Name Hiding |
 | `LNK2001` | Linker | Definition, Signature, Module/Export |
@@ -227,6 +227,8 @@ UHT Error
 | `MSB3073 / Exit Code 6` | Wrapper Result | **앞선 실제 Error부터 확인** |
 
 이 표의 목적은 Error Code를 암기하는 것이 아니라 **어느 종류의 원인 후보부터 볼지 제한하는 것**이다.
+
+`.generated.h`가 진단에 나오는 것만으로 UHT 실패라고 판단할 수 없다. 최초 실패 액션과 도구 접두사로 UHT의 생성 실패와 C++ 컴파일 단계의 include 실패를 구분한다.
 
 ## "첫 Error"도 기계적으로 한 줄만 보면 안 된다
 

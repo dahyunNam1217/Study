@@ -29,6 +29,9 @@ MovementComponent는 움직임 처리의 공통 기반을 제공하며 목적에
 
 기존 `Pawn 컴포넌트 구성`, `AddMovementInput` 관련 TIL과 연결된다. 특히 `CharacterMovementComponent`는 Character의 기본 이동 시스템이다.
 
+- [Pawn 컴포넌트 구성](../2026-09-01/Pawn%20컴포넌트%20구성%20-%20Capsule,%20SkeletalMesh,%20FloatingPawnMovement,%20SpringArm,%20Camera.md)
+- [입력을 실제 이동으로: AddMovementInput과 CharacterMovementComponent](../../../07/TIL/2026-07-29/입력을%20실제%20이동으로%20AddMovementInput과%20CharacterMovementComponent.md)
+
 ## 헷갈리기 쉬운 점
 
 `AddMovementInput()`만 호출한다고 모든 Pawn이 자동 이동하는 것은 아니다. 실제 입력 누적을 어떻게 이동에 반영하는지는 MovementComponent와 Pawn 구현에 따라 다르다.

@@ -20,6 +20,7 @@ FPS에서는 카메라 시점과 캐릭터가 같은 방향을 바라보기도 �
 ## 간단한 예시
 
 ```cpp
+// 유효한 Controller로 Possess된 상태를 전제로 한 발췌
 FRotator ViewRotation = Controller->GetControlRotation();
 FRotator CharacterRotation = GetActorRotation();
 ```

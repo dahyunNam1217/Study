@@ -35,7 +35,9 @@ DECLARE_MULTICAST_DELEGATE_OneParam(FOnDied, AActor*);        // Multicast + 매
 Delegate가 실행(`Execute`/`Broadcast`)될 때, 실제로는 등록된 함수에 정해진 인자를 넘겨서 호출하는 것이다.
 
 ```cpp
-OnDamageTaken.Execute(10.0f); // float 10.0f를 실제로 그 함수에 전달
+// 위 float 오버로드의 시그니처를 명시해 등록한 뒤 호출한다.
+OnDamageTaken.BindStatic(static_cast<void (*)(float)>(&HandleDamage));
+OnDamageTaken.ExecuteIfBound(10.0f);
 ```
 
 만약 시그니처가 강제되지 않는다면, `Execute(10.0f)`로 호출했는데 바인딩된 함수가 `(AActor*, float)`를 요구하는 상황이 생길 수 있고, 이 경우 어떤 값을 어떻게 채워 넣을지 알 수 없는 문제가 생긴다. 컴파일 타임에 시그니처를 고정해두면, `함수의 선언·정의·호출`에서 다룬 타입 체크와 마찬가지로 이런 불일치를 컴파일 에러로 미리 잡을 수 있다.

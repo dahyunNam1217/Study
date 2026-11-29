@@ -33,7 +33,7 @@ int32 FindItemIndex(const TArray<FName>& Items, const FName Target)
 - 검색과 동시에 복합 조건 처리가 필요할 때.
 - 중복 여부만 중요하고 동일 Key를 한 번만 보관하면 될 때.
 - 구분: "배열을 잘 순회하는 법"과 "이 데이터에 배열이 정말 맞는가"는 다른 질문이다.
-- 주의: `Find()`/`Contains()`의 실패 결과(`INDEX_NONE` 등)를 확인하지 않고 바로 인덱싱하는 것, 검색·상태변경·삭제·UI갱신을 한 Loop에 다 섞는 것, 순회 중 Container를 변경하는 것.
+- 주의: `Find()`의 인덱스는 `INDEX_NONE`인지 확인하고, `Contains()`의 결과는 bool로 판단한다. 한 Loop에 검색·상태 변경·삭제·UI 갱신을 섞거나 순회 중 Container를 바꾸는 것도 주의한다.
 
 ## 정리
 

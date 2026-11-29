@@ -36,8 +36,8 @@ Unreal 프로젝트 파일은 세 범주로 나누는 것이 더 정확하다.
 
 ## 언제 사용하는가
 
-### 바로 삭제해도 되는 것
-`Intermediate/`, `Binaries/` — Source와 Build Environment로 완전히 재생성 가능하다.
+### 재생성·복구 가능성을 확인할 것
+`Intermediate/`, `Binaries/` — 소스와 빌드 환경이 있으면 재생성할 수 있다. 소스가 없는 플러그인이나 배포 바이너리는 복구 경로를 먼저 확인한다.
 
 ### 삭제 전 반드시 확인할 것
 `Saved/Logs`(기존 Debug Log 필요 여부), `Saved/Autosaves`(복구할 작업 존재 여부), `.sln/.vcxproj`(Project-specific IDE Preference 일부가 손실될 수 있음).
@@ -50,7 +50,7 @@ Unreal 프로젝트 파일은 세 범주로 나누는 것이 더 정확하다.
 | 대상 | 다시 생성 가능 | 삭제 전 확인 |
 |---|---:|---|
 | `Intermediate/` | O | 현재 Build/IDE Process 종료 여부 |
-| `Binaries/` | O | 필요한 로컬 실행 Binary가 있는지 |
+| `Binaries/` | 조건부 | 필요한 로컬 실행 Binary가 있는지 |
 | `.sln`/`.vcxproj` | O | IDE Local Setting 영향 가능 |
 | `DerivedDataCache` | O | 재생성 시간/현재 Backend |
 | `Saved/Logs` | 새 로그 생성 가능 | 기존 Debug Log 필요 여부 |

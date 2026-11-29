@@ -60,7 +60,7 @@ GetWorldTimerManager().SetTimer(Handle, this, &AMyActor::HandleTimer, 1.0f, true
 GetWorldTimerManager().SetTimerForNextTick(this, &AMyActor::HandleNextTick);
 ```
 
-또한 Epic `SetTimer` 문서는 `Rate <= 0.f`를 "기존 Timer를 Clear하는 것과 동일"하다고 명시한다. 즉 `Rate=0`을 "즉시 실행" 용도로 쓰면 안 되며, 즉시/다음 Frame 실행 의도는 `SetTimerForNextTick()`으로 표현한다.
+또한 Epic `SetTimer` 문서는 `Rate <= 0.f`를 "기존 Timer를 Clear하는 것과 동일"하다고 명시한다. 즉 `Rate=0`을 "즉시 실행" 용도로 쓰면 안 되며, 동기 실행이 필요하면 직접 호출하고, 다음 틱에 예약하려면 `SetTimerForNextTick()`을 쓴다.
 
 ### FTimerDelegate와 다른 Callable 형태
 
@@ -85,9 +85,12 @@ GetWorldTimerManager().SetTimer(TimerHandle, [this]() { HandleTimer(); }, 2.0f, 
 같은 Object가 여러 Timer를 등록해서 그중 하나만 선택적으로 제어(Pause/Query/Clear)해야 할 때, 또는 등록과 제거 시점이 코드 상 멀리 떨어져 있을 때. Handle은 "Timer를 취소하기 위한 값"이라기보다 "특정 Timer Entry를 정확히 조회·제어하기 위한 식별자"로 이해하는 것이 정확하다.
 
 ```cpp
-GetWorldTimerManager().ClearTimer(RespawnTimerHandle);
-GetWorldTimerManager().PauseTimer(RespawnTimerHandle);
+// 활성 타이머에서 남은 시간을 먼저 읽는다.
 const float Remaining = GetWorldTimerManager().GetTimerRemaining(RespawnTimerHandle);
+// 일시정지가 필요할 때
+GetWorldTimerManager().PauseTimer(RespawnTimerHandle);
+// 이후 취소가 필요할 때. 이 호출 뒤 같은 타이머를 조회하거나 Pause할 수 없다.
+GetWorldTimerManager().ClearTimer(RespawnTimerHandle);
 ```
 
 ### Handle 없이도 취소할 수 있는 경우

@@ -1,8 +1,8 @@
-\# C 심화학습
+# C 심화학습
 
 
 
-C 언어 기초 학습 이후 \*\*파일 입출력, 메모리 구조, 전처리기, 매크로, 인라인 함수, `typedef` 등 추가적인 C 언어 문법과 기능\*\*을 학습하며 작성한 예제 코드입니다.
+C 언어 기초 학습 이후 **파일 입출력, 메모리 구조, 전처리기, 매크로, 인라인 함수, `typedef` 등 추가적인 C 언어 문법과 기능**을 학습하며 작성한 예제 코드입니다.
 
 
 
@@ -10,85 +10,77 @@ C 언어 기초 학습 이후 \*\*파일 입출력, 메모리 구조, 전처리�
 
 
 
-\---
+---
 
 
 
-\## 📚 학습 내용
+## 📚 학습 내용
 
 
 
 | 파일                 | 주제             | 주요 학습 내용                                                            |
-
 | ------------------ | -------------- | ------------------------------------------------------------------- |
-
-| `1\_파일입출력.cpp`      | 파일 입출력         | 텍스트/바이너리 파일, `FILE\*`, `fopen`, `fclose`, `fread`, `fwrite`, `fseek` |
-
-| `2\_공용체\_열거형.cpp`    | Union / Enum   | 공용체의 메모리 공유 방식, 열거형을 이용한 값의 의미 표현                                   |
-
-| `3\_변수의생존여건.cpp`    | 변수의 생존 기간      | 지역 변수, 전역 변수, 정적 변수의 범위와 생존 기간                                      |
-
-| `4\_파일 나누기.cpp/.h`  | 소스 코드 분리       | 헤더와 소스 파일의 역할, 선언과 구현 분리                                            |
-
-| `5\_전처리기\_선행처리문.cpp` | 전처리기           | `#include`, `#define`, 조건부 컴파일, `#pragma`                           |
-
-| `6\_매크로\_인라인함수.cpp`  | Macro / Inline | 함수형 매크로, 매크로 연산자, 인라인 함수                                            |
-
-| `7\_각종키워드.cpp`      | typedef        | 타입 별칭, 배열 타입, 함수 포인터 타입 정의                                          |
+| `1_파일입출력.cpp`      | 파일 입출력         | 텍스트/바이너리 파일, `FILE*`, `fopen`, `fclose`, `fread`, `fwrite`, `fseek` |
+| `2_공용체_열거형.cpp`    | Union / Enum   | 공용체의 메모리 공유 방식, 열거형을 이용한 값의 의미 표현                                   |
+| `3_변수의생존여건.cpp`    | 변수의 생존 기간      | 지역 변수, 전역 변수, 정적 변수의 범위와 생존 기간                                      |
+| `4_파일 나누기.cpp/.h`  | 소스 코드 분리       | 헤더와 소스 파일의 역할, 선언과 구현 분리                                            |
+| `5_전처리기_선행처리문.cpp` | 전처리기           | `#include`, `#define`, 조건부 컴파일, `#pragma`                           |
+| `6_매크로_인라인함수.cpp`  | Macro / Inline | 함수형 매크로, 매크로 연산자, 인라인 함수                                            |
+| `7_각종키워드.cpp`      | typedef        | 타입 별칭, 배열 타입, 함수 포인터 타입 정의                                          |
 
 
 
-\---
+---
 
 
 
-\## 📂 01. File I/O
+## 📂 01. File I/O
 
 
 
-C의 `FILE\*` 스트림을 이용한 \*\*텍스트 및 바이너리 파일 입출력\*\*을 학습했습니다.
+C의 `FILE\*` 스트림을 이용한 **텍스트 및 바이너리 파일 입출력**을 학습했습니다.
 
 
 
-\### 주요 내용
+### 주요 내용
 
 
 
-\* 텍스트 파일과 바이너리 파일의 차이
+* 텍스트 파일과 바이너리 파일의 차이
 
-\* `fopen()`을 통한 파일 열기
+* `fopen()`을 통한 파일 열기
 
-\* `fclose()`를 통한 파일 닫기
+* `fclose()`를 통한 파일 닫기
 
-\* `fputs()`, `fgetc()` 등을 이용한 텍스트 처리
+* `fputs()`, `fgetc()` 등을 이용한 텍스트 처리
 
-\* `fread()`, `fwrite()`를 이용한 바이너리 데이터 처리
+* `fread()`, `fwrite()`를 이용한 바이너리 데이터 처리
 
-\* `fseek()`를 이용한 파일 포인터 위치 제어
+* `fseek()`를 이용한 파일 포인터 위치 제어
 
-\* `SEEK\_SET`, `SEEK\_CUR`, `SEEK\_END`
+* `SEEK\_SET`, `SEEK\_CUR`, `SEEK\_END`
 
-\* `EOF`를 이용한 파일 끝 판별
-
-
-
-파일을 읽으면서 ASCII 코드 값을 이용해 \*\*영문 대문자와 소문자를 서로 변환한 뒤 다시 파일에 기록하는 예제\*\*도 구현했습니다.
+* `EOF`를 이용한 파일 끝 판별
 
 
 
-\---
+파일을 읽으면서 ASCII 코드 값을 이용해 **영문 대문자와 소문자를 서로 변환한 뒤 다시 파일에 기록하는 예제**도 구현했습니다.
 
 
 
-\## 🧩 02. Union \& Enum
+---
 
 
 
-\### Union
+## 🧩 02. Union \& Enum
 
 
 
-`union`을 이용해 여러 멤버가 \*\*동일한 메모리 공간을 공유하는 방식\*\*을 확인했습니다.
+### Union
+
+
+
+`union`을 이용해 여러 멤버가 **동일한 메모리 공간을 공유하는 방식**을 확인했습니다.
 
 
 
@@ -96,7 +88,7 @@ C의 `FILE\*` 스트림을 이용한 \*\*텍스트 및 바이너리 파일 입�
 
 
 
-\### Enum
+### Enum
 
 
 
@@ -110,19 +102,19 @@ enum Days
 
 {
 
-&#x20;   Sunday,
+    Sunday,
 
-&#x20;   Monday,
+    Monday,
 
-&#x20;   Tuesday,
+    Tuesday,
 
-&#x20;   Wednesday,
+    Wednesday,
 
-&#x20;   Thursday,
+    Thursday,
 
-&#x20;   Friday,
+    Friday,
 
-&#x20;   Saturday
+    Saturday
 
 };
 
@@ -134,27 +126,27 @@ enum Days
 
 
 
-\---
+---
 
 
 
-\## ⏱ 03. Variable Lifetime \& Scope
+## ⏱ 03. Variable Lifetime \& Scope
 
 
 
-변수가 선언되는 위치와 저장 방식에 따른 \*\*접근 범위와 생존 기간의 차이\*\*를 학습했습니다.
+변수가 선언되는 위치와 저장 방식에 따른 **접근 범위와 생존 기간의 차이**를 학습했습니다.
 
 
 
-\### 학습한 변수
+### 학습한 변수
 
 
 
-\* Local Variable
+* Local Variable
 
-\* Global Variable
+* Global Variable
 
-\* Static Variable
+* Static Variable
 
 
 
@@ -164,13 +156,13 @@ enum Days
 
 ```cpp
 
-int\* function()
+int* function()
 
 {
 
-&#x20;   static int value = 2;
+    static int value = 2;
 
-&#x20;   return \&value;
+    return &value;
 
 }
 
@@ -178,19 +170,19 @@ int\* function()
 
 
 
-이를 통해 변수의 \*\*Scope와 Lifetime이 서로 다른 개념\*\*이라는 점을 학습했습니다.
+이를 통해 변수의 **Scope와 Lifetime이 서로 다른 개념**이라는 점을 학습했습니다.
 
 
 
-\---
+---
 
 
 
-\## 🗂 04. Header / Source Separation
+## 🗂 04. Header / Source Separation
 
 
 
-프로그램의 규모가 커졌을 때 하나의 파일에 모든 코드를 작성하지 않고 \*\*선언과 구현을 여러 파일로 분리하는 기본적인 구조\*\*를 학습했습니다.
+프로그램의 규모가 커졌을 때 하나의 파일에 모든 코드를 작성하지 않고 **선언과 구현을 여러 파일로 분리하는 기본적인 구조**를 학습했습니다.
 
 
 
@@ -198,13 +190,13 @@ int\* function()
 
 Header (.h)
 
-&#x20;└─ 함수 선언
+ └─ 함수 선언
 
 
 
 Source (.cpp)
 
-&#x20;└─ 함수 구현
+ └─ 함수 구현
 
 ```
 
@@ -218,37 +210,37 @@ Source (.cpp)
 
 
 
-\---
+---
 
 
 
-\## ⚙️ 05. Preprocessor
+## ⚙️ 05. Preprocessor
 
 
 
-컴파일 이전 단계에서 처리되는 C/C++의 \*\*전처리 지시문\*\*을 학습했습니다.
+컴파일 이전 단계에서 처리되는 C/C++의 **전처리 지시문**을 학습했습니다.
 
 
 
-\### 주요 전처리 지시문
+### 주요 전처리 지시문
 
 
 
 ```cpp
 
-\#include
+#include
 
-\#define
+#define
 
-\#ifdef
+#ifdef
 
-\#ifndef
+#ifndef
 
-\#else
+#else
 
-\#endif
+#endif
 
-\#pragma
+#pragma
 
 ```
 
@@ -262,23 +254,23 @@ Source (.cpp)
 
 
 
-\### Memory Alignment
+### Memory Alignment
 
 
 
-`#pragma pack` 예제를 통해 구조체 멤버의 크기 합계와 실제 `sizeof()` 결과가 항상 동일하지 않을 수 있다는 점을 확인하고 \*\*구조체 패딩과 메모리 정렬\*\*의 기초를 학습했습니다.
+`#pragma pack` 예제를 통해 구조체 멤버의 크기 합계와 실제 `sizeof()` 결과가 항상 동일하지 않을 수 있다는 점을 확인하고 **구조체 패딩과 메모리 정렬**의 기초를 학습했습니다.
 
 
 
-\---
+---
 
 
 
-\## 🚀 06. Macro \& Inline Function
+## 🚀 06. Macro \& Inline Function
 
 
 
-\### Function-like Macro
+### Function-like Macro
 
 
 
@@ -288,17 +280,17 @@ Source (.cpp)
 
 ```cpp
 
-\#define SQUARE(x) ((x) \* (x))
+#define SQUARE(x) ((x) * (x))
 
 ```
 
 
 
-특히 매크로는 함수 호출이 아니라 \*\*전처리 과정에서 코드가 치환되는 방식\*\*이라는 점과 연산자 우선순위로 인해 예상하지 못한 결과가 발생할 수 있다는 점을 실습했습니다.
+특히 매크로는 함수 호출이 아니라 **전처리 과정에서 코드가 치환되는 방식**이라는 점과 연산자 우선순위로 인해 예상하지 못한 결과가 발생할 수 있다는 점을 실습했습니다.
 
 
 
-\### Macro Operators
+### Macro Operators
 
 
 
@@ -306,9 +298,9 @@ Source (.cpp)
 
 
 
-\* `#` : 매크로 인자를 문자열로 변환
+* `#` : 매크로 인자를 문자열로 변환
 
-\* `##` : 여러 토큰을 하나로 결합
+* `##` : 여러 토큰을 하나로 결합
 
 
 
@@ -332,7 +324,7 @@ Source (.cpp)
 
 
 
-\### Inline Function
+### Inline Function
 
 
 
@@ -340,11 +332,11 @@ Source (.cpp)
 
 
 
-\---
+---
 
 
 
-\## 🔤 07. typedef
+## 🔤 07. typedef
 
 
 
@@ -352,17 +344,17 @@ Source (.cpp)
 
 
 
-기본 자료형뿐만 아니라 \*\*배열과 함수 포인터 타입에도 별칭을 정의하는 방법\*\*을 실습했습니다.
+기본 자료형뿐만 아니라 **배열과 함수 포인터 타입에도 별칭을 정의하는 방법**을 실습했습니다.
 
 
 
 ```cpp
 
-typedef int CAL\_TYPE;
+typedef int CAL_TYPE;
 
-typedef int Arrays\[10];
+typedef int Arrays[10];
 
-typedef int (\*Padd)(int, int);
+typedef int (*Padd)(int, int);
 
 ```
 
@@ -384,11 +376,11 @@ ptr(3, 5);
 
 
 
-\---
+---
 
 
 
-\## 🧠 학습 흐름
+## 🧠 학습 흐름
 
 
 
@@ -396,39 +388,39 @@ ptr(3, 5);
 
 C 기본 문법
 
-&#x20;   ↓
+    ↓
 
 파일 입출력
 
-&#x20;   ↓
+    ↓
 
 Union / Enum
 
-&#x20;   ↓
+    ↓
 
 변수 Scope \& Lifetime
 
-&#x20;   ↓
+    ↓
 
 Header / Source 분리
 
-&#x20;   ↓
+    ↓
 
 Preprocessor
 
-&#x20;   ↓
+    ↓
 
 Macro
 
-&#x20;   ↓
+    ↓
 
 Inline Function
 
-&#x20;   ↓
+    ↓
 
 typedef
 
-&#x20;   ↓
+    ↓
 
 Function Pointer
 
@@ -436,11 +428,11 @@ Function Pointer
 
 
 
-\---
+---
 
 
 
-\## 📁 File Structure
+## 📁 File Structure
 
 
 
@@ -474,33 +466,33 @@ C(add)/
 
 
 
-\---
+---
 
 
 
-\## 🛠 Development Environment
+## 🛠 Development Environment
 
 
 
-\* \*\*Language\*\* : C / C++
+* **Language** : C / C++
 
-\* \*\*IDE\*\* : Visual Studio
+* **IDE** : Visual Studio
 
-\* \*\*Platform\*\* : Windows
+* **Platform** : Windows
 
-\* \*\*Type\*\* : Console Application
-
-
-
-\---
+* **Type** : Console Application
 
 
 
-\## 🎯 학습 목표
+---
 
 
 
-C 언어의 기본 문법에서 한 단계 더 나아가 \*\*파일 처리, 메모리 구조, 코드 분리, 전처리 과정 등 프로그램이 구성되고 처리되는 방식\*\*을 이해하는 것을 목표로 학습했습니다.
+## 🎯 학습 목표
+
+
+
+C 언어의 기본 문법에서 한 단계 더 나아가 **파일 처리, 메모리 구조, 코드 분리, 전처리 과정 등 프로그램이 구성되고 처리되는 방식**을 이해하는 것을 목표로 학습했습니다.
 
 
 
@@ -508,19 +500,19 @@ C 언어의 기본 문법에서 한 단계 더 나아가 \*\*파일 처리, 메�
 
 
 
-\* 변수의 Scope와 Lifetime
+* 변수의 Scope와 Lifetime
 
-\* 메모리 공유와 정렬
+* 메모리 공유와 정렬
 
-\* Header / Source 분리
+* Header / Source 분리
 
-\* 조건부 컴파일
+* 조건부 컴파일
 
-\* Macro와 Inline Function
+* Macro와 Inline Function
 
-\* `typedef`
+* `typedef`
 
-\* Function Pointer
+* Function Pointer
 
 ## 소스 찾아보기
 
